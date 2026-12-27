@@ -1,0 +1,78 @@
+{
+  "version": "1",
+  "updated": "",
+  "site": {
+    "name": "Z-Studio",
+    "url": "__SITE_ORIGIN__",
+    "tagline": "",
+    "description": "",
+    "tagline_en": "",
+    "description_en": ""
+  },
+  "categories": [
+    {
+      "id": "voice",
+      "name": "语音与语言",
+      "en": "VOICE & LANGUAGE",
+      "description": "从文字到声音、从录音到文本，再到本地翻译与中文处理；本地运行、数据可控。",
+      "icon": "wave",
+      "name_en": "Voice & Language",
+      "description_en": "From text to speech, recordings to transcripts, and local translation and Chinese NLP; runs locally with data under your control."
+    },
+    {
+      "id": "vision",
+      "name": "图像与视觉",
+      "en": "VISION & IMAGING",
+      "description": "图像理解、目标分割与计算机视觉算法，从通用图像处理到产线检测。",
+      "icon": "eye",
+      "name_en": "Vision & Image",
+      "description_en": "Image understanding, object segmentation and computer vision algorithms, from general image processing to production-line inspection."
+    },
+    {
+      "id": "data",
+      "name": "数据与采集",
+      "en": "DATA & ACQUISITION",
+      "description": "图表可视化、业务数据应用、项目决策计算与多源网页采集，让数据从获取到结论都在本地完成。",
+      "icon": "chart",
+      "name_en": "Data & Acquisition",
+      "description_en": "Chart visualisation, business data applications, project decision models and multi-source web acquisition — from collection to conclusions, locally."
+    },
+    {
+      "id": "media",
+      "name": "媒体与流媒体",
+      "en": "MEDIA & STREAMING",
+      "description": "音视频编解码、容器、流媒体推拉流、音频合成与 FFmpeg 绑定，覆盖采集、处理、播放与推流。",
+      "icon": "play",
+      "name_en": "Media & Streaming",
+      "description_en": "Audio/video codecs, containers, RTSP/RTMP streaming, audio synthesis and FFmpeg bindings across capture, processing, playback and publishing."
+    },
+    {
+      "id": "industry",
+      "name": "工业与行业",
+      "en": "INDUSTRY SOLUTIONS",
+      "description": "面向制造、质检与工程管理的行业套件，用真实算法与桌面工具承载业务流程。",
+      "icon": "factory",
+      "name_en": "Industry & Solutions",
+      "description_en": "Industry kits for manufacturing, quality inspection and engineering management, carrying real workflows with real algorithms and desktop tools."
+    },
+    {
+      "id": "systems",
+      "name": "系统与网络",
+      "en": "SYSTEMS & NETWORK",
+      "description": "MQTT 消息、网络与分布式基础组件，为设备接入和数据链路提供稳定底座。",
+      "icon": "nodes",
+      "name_en": "Systems & Network",
+      "description_en": "MQTT messaging, networking and distributed building blocks that provide a stable base for device access and data pipelines."
+    },
+    {
+      "id": "dev",
+      "name": "工程与桌面",
+      "en": "ENGINEERING & DESKTOP",
+      "description": "Z-Studio 本机工作台、表达式引擎、构建与安装工具，支撑从开发到交付的完整工程链路。",
+      "icon": "cube",
+      "name_en": "Engineering & Desktop",
+      "description_en": "Z-Studio desktop hub, expression engine, build and installer tooling supporting the full path from development to delivery."
+    }
+  ],
+  "items": []
+}
