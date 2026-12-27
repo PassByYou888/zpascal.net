@@ -88,7 +88,7 @@ const DERIVE_RULES = [
   ['dev', /开发|编程|代码|编译|构建|表达式|脚本|pascal|lazarus|delphi|\bfpc\b|\bide\b|\blfm\b|编辑器|\bsdk\b|\bapi\b|工程|安装器|installer|安装包|桌面|控制台|工作台|desktop|\bcli\b|命令行|工具链/i],
   ['mobile', /移动端|手机|android|\bios\b|响应式|\bmobile\b|390\s*[×x*]\s*844|竖屏/i],
   ['web', /网站|网页|前端|浏览器|\bweb\b|html|css|javascript|\bwiki\b|在线文档|站点|\bforum\b|\bbbs\b/i],
-  ['platform', /社区|论坛|站点|公告|注册|邀请码|qq\s*群|群友|运营|投稿|审核|通知|账号|用户体系|推送|站内|消息|好友|联系站长|zpascal/i],
+  ['platform', /社区|论坛|站点|公告|注册|邀请码|qq\s*群|群友|运营|投稿|审核|通知|账号|用户体系|推送|站内|消息|好友|联系站长|zsite/i],
   ['tools', /工具|应用|套件|工具箱|tool|installer|studio|工作台|控制台|编辑器|查看器|播放器|管理器|\bcli\b|命令行|桌面应用|实用/i]
 ];
 

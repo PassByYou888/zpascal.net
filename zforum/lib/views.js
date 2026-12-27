@@ -1116,7 +1116,7 @@ function nntpPage(ctx) {
     '<li>完成订阅后，可在新闻组列表中看到上表 7 个新闻组，选择任意一个即可浏览主题与回复。</li>' +
     '<li>查找某篇文章：用新闻组客户端的搜索功能，或在下方的命令行示例中使用 <code>XPAT</code>。</li>' +
     '</ol></div>' +
-    '<div class="panel"><h2>命令行快速体验</h2><pre class="code-block"># 连接 news 服务（Windows 可用 telnet / PuTTY，Linux / macOS 用 nc）\ntelnet __SITE_HOST__ 119\n# 若 119 不可达（部分云服务器安全组未放行 119）：改用备用端口 80 或 443（NNTPS）\n#   nc __SITE_HOST__ 80\n#   openssl s_client -connect __SITE_HOST__:443 -quiet\n\n# 服务器会先返回 200 欢迎语，然后依次输入：\nLIST ACTIVE\nGROUP zpascal.announce\nOVER 1-20\nXPAT subject * pascal\nAUTHINFO USER test\nAUTHINFO PASS test\nPOST\nQUIT</pre>' +
+    '<div class="panel"><h2>命令行快速体验</h2><pre class="code-block"># 连接 news 服务（Windows 可用 telnet / PuTTY，Linux / macOS 用 nc）\ntelnet __SITE_HOST__ 119\n# 若 119 不可达（部分云服务器安全组未放行 119）：改用备用端口 80 或 443（NNTPS）\n#   nc __SITE_HOST__ 80\n#   openssl s_client -connect __SITE_HOST__:443 -quiet\n\n# 服务器会先返回 200 欢迎语，然后依次输入：\nLIST ACTIVE\nGROUP zsite.announce\nOVER 1-20\nXPAT subject * pascal\nAUTHINFO USER test\nAUTHINFO PASS test\nPOST\nQUIT</pre>' +
     '<p class="panel-note"><code>AUTHINFO</code> 会收到 <code>502</code>（注册与认证已关闭）；<code>POST</code> 会收到 <code>440</code>（只读服务器，禁止发帖）。需要发帖请回到网页版 <a class="text-link" href="/forum/login">登录</a> 后操作。</p></div>' +
     '\n    </div>\n    <aside class="forum-side">\n' + qqCard(ctx) + inviteCard(ctx) + '\n    </aside>\n  </div>\n</section>';
   return layout(ctx, { title: 'news（NNTP）只读镜像', canonical: '/forum/nntp', desc: 'Z-Studio 社区论坛的 news（NNTP）只读镜像：只允许浏览与搜索，注册与发帖均已关闭。', body });

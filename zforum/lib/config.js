@@ -28,13 +28,13 @@ const QQ_GROUP = {
 
 // 板块即 NNTP 新闻组：一个板块对应一个新闻组
 const BOARDS = [
-  { id: 'announce', name: '站务公告', newsgroup: 'zpascal.announce', desc: '论坛公告、社区规则与官方动态', adminOnly: true },
-  { id: 'general', name: '综合讨论', newsgroup: 'zpascal.general', desc: 'Pascal、AI、软件工程与日常交流', adminOnly: false },
-  { id: 'pascal', name: 'Pascal 开发', newsgroup: 'zpascal.pascal', desc: 'Free Pascal / Lazarus / Delphi 与 Pascal 生态', adminOnly: false },
-  { id: 'ai', name: 'AI 与智能体', newsgroup: 'zpascal.ai', desc: '本地模型、机器学习、MCP、Agent 与自动化', adminOnly: false },
-  { id: 'lingofuse', name: 'LingoFuse 跨语言', newsgroup: 'zpascal.lingofuse', desc: '跨语言 ABI、代码生成器与多语言桥接', adminOnly: false },
-  { id: 'zstudio', name: 'Z-Studio 与项目', newsgroup: 'zpascal.zstudio', desc: 'Z-Studio 工作台、Z 系开源项目与 Demo', adminOnly: false },
-  { id: 'feedback', name: '站务与反馈', newsgroup: 'zpascal.feedback', desc: '问题反馈、功能建议与论坛建设', adminOnly: false }
+  { id: 'announce', name: '站务公告', newsgroup: 'zsite.announce', desc: '论坛公告、社区规则与官方动态', adminOnly: true },
+  { id: 'general', name: '综合讨论', newsgroup: 'zsite.general', desc: 'Pascal、AI、软件工程与日常交流', adminOnly: false },
+  { id: 'pascal', name: 'Pascal 开发', newsgroup: 'zsite.pascal', desc: 'Free Pascal / Lazarus / Delphi 与 Pascal 生态', adminOnly: false },
+  { id: 'ai', name: 'AI 与智能体', newsgroup: 'zsite.ai', desc: '本地模型、机器学习、MCP、Agent 与自动化', adminOnly: false },
+  { id: 'lingofuse', name: 'LingoFuse 跨语言', newsgroup: 'zsite.lingofuse', desc: '跨语言 ABI、代码生成器与多语言桥接', adminOnly: false },
+  { id: 'zstudio', name: 'Z-Studio 与项目', newsgroup: 'zsite.zstudio', desc: 'Z-Studio 工作台、Z 系开源项目与 Demo', adminOnly: false },
+  { id: 'feedback', name: '站务与反馈', newsgroup: 'zsite.feedback', desc: '问题反馈、功能建议与论坛建设', adminOnly: false }
 ];
 
 const BOARD_MAP = Object.fromEntries(BOARDS.map((b) => [b.id, b]));

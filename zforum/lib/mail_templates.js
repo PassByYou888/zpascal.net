@@ -10,7 +10,7 @@ function htmlShell(title, bodyHtml, footerExtra) {
     escapeHtml(title) + '</title></head><body style="margin:0;padding:0;background:#f3f5f2;font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',\'Microsoft YaHei\',sans-serif;color:#18211c;">' +
     '<div style="max-width:620px;margin:0 auto;padding:28px 18px;">' +
     '<div style="background:#0c1210;color:#f4f7f4;padding:18px 22px;border-radius:14px 14px 0 0;">' +
-    '<div style="font-size:12px;letter-spacing:.14em;color:#8fe3ba;">Z-STUDIO · ZPASCAL.NET</div>' +
+    '<div style="font-size:12px;letter-spacing:.14em;color:#8fe3ba;">Z-STUDIO</div>' +
     '<h1 style="margin:8px 0 0;font-size:20px;line-height:1.4;">' + escapeHtml(title) + '</h1></div>' +
     '<div style="background:#ffffff;padding:22px;border-radius:0 0 14px 14px;border:1px solid #e2e8e3;border-top:0;">' +
     bodyHtml +

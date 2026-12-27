@@ -731,7 +731,7 @@ class SiteData {
 <nav class="main-nav" aria-label="主导航"><a href="/index.html">首页</a><a href="/capabilities.html">能力目录</a><a href="/solutions.html">行业方案</a><a href="/platform.html">平台技术</a><a href="/zstudio.html">本机工作台</a><a class="active" href="/updates.html">动态</a><a href="/about.html">关于</a><a href="/forum/">论坛</a></nav>
 </div></header>
 ${bodyHtml}
-<footer class="site-footer"><div class="wrap"><p class="sd-muted">Zpascal.net · Z-Studio 运营主入口 · 本页由 zforum 按数据文件实时渲染（自动运营，无需重建静态页）</p></div></footer>
+<footer class="site-footer"><div class="wrap"><p class="sd-muted">Z-Studio 运营主入口 · 本页由 zforum 按数据文件实时渲染（自动运营，无需重建静态页）</p></div></footer>
 <script>${extraScript || ''}</script>
 </body>
 </html>`;
