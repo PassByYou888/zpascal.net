@@ -1,0 +1,50 @@
+# Local configuration & secrets
+.env
+.env.*
+!.env.example
+
+# Runtime data, logs, certificates and generated credentials
+zforum/data/
+zforum/logs/
+zforum/cert/
+zforum/runtime/
+zforum/run/
+zforum/*.log
+*.pfx
+*.pem
+*.key
+*.crt
+keystorePass.txt
+initial_credentials.txt
+admin-console-initial.txt
+ops_token.txt
+
+# Build outputs / compiled binaries
+site-engine/build/
+site-engine/zsite_engine
+site-engine/zsite_engine.exe
+site-engine/*.o
+site-engine/*.ppu
+zforum/bin/
+zforum/service/bin/
+zforum/service/obj/
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Dependencies
+node_modules/
+
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
