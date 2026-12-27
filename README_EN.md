@@ -160,7 +160,7 @@ All screenshots below were captured from this repository's empty site running lo
 
 <img src="docs/screenshots/16-search.jpg" alt="Search" width="720">
 
-**Platform**
+**Platform (empty template)**
 
 <img src="docs/screenshots/12-platform.jpg" alt="Platform" width="720">
 
@@ -180,15 +180,15 @@ All screenshots below were captured from this repository's empty site running lo
 
 <img src="docs/screenshots/15-submission.jpg" alt="Submission" width="720">
 
-**Screenshot corridor**
+**Screenshot corridor (empty)**
 
 <img src="docs/screenshots/25-corridor.jpg" alt="Corridor" width="720">
 
-**Z-Studio page**
+**Z-Studio page (empty template)**
 
 <img src="docs/screenshots/26-zstudio.jpg" alt="Z-Studio" width="720">
 
-**Z-AgentHub page**
+**Z-AgentHub page (empty template)**
 
 <img src="docs/screenshots/27-zagenthub.jpg" alt="Z-AgentHub" width="720">
 

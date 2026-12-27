@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Z-Studio 本机工作台 · 把能力目录装进桌面</title>
-  <meta name="description" content="Z-Studio 2.15 本机工作台：Flux Workbench 全量 UI 重设计（76px 图标导航轨、64px 顶部命令栏、62px 行高列表卡、Hero 详情卡与 3 列预览图库、28px 状态栏），全部 5 个弹窗统一为 84px 渐变图标头 + 圆角卡片 + 图标按钮，并引入 24 套 / 72 个 SDCPP GPU 生成图标。网站数据驱动的 Lazarus / FPC 桌面应用，启动时从 __SITE_HOST__ 同步 SQLite Schema 6（81 仓库 / 935 Demo / 120 模型 / 110 知识 / 35 项目 / 60 动态），1588 张预览图在线加载并缓存；安装包 57.7 MB，自带 Git、curl、7-Zip、Python 3.12、pmmake 与 Z-AgentHub，保留联系人中心、原生 MCP、依赖库中心、独立 Python / PyTorch 环境、PascalMake 项目接入、一键传播与三通道下载。">
+  <title>Z-Studio 工作台（空白模板） · Z-Studio</title>
+  <meta name="description" content="Z-Studio 工作台空白模板页：无预置产品文案、截图或安装包下载。">
   <link rel="canonical" href="__SITE_ORIGIN__/zstudio.html">
   <meta name="theme-color" content="#0c1210" id="theme-color-meta">
   <script>(function(){try{var k="zstudio-theme",t=localStorage.getItem(k);if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();(function(){try{var q=new URLSearchParams(location.search).get("lang"),s=null;try{s=localStorage.getItem("zstudio-lang");}catch(e0){}var l=null;if(q==="zh"||q==="en"){l=q;try{localStorage.setItem("zstudio-lang",l);}catch(e1){}}else if(s==="zh"||s==="en"){l=s;}else{var p="";try{p=(navigator.languages&&navigator.languages.length&&navigator.languages[0])||navigator.language||"";}catch(e2){}p=String(p||"").toLowerCase().replace(/_/g,"-");var z=p==="zh"||p==="zh-cn"||p==="zh-hans"||p.indexOf("zh-hans-")===0||p==="zh-sg"||p==="zh-my";l=z?"zh":"en";}document.documentElement.lang=l==="en"?"en":"zh-CN";document.documentElement.setAttribute("data-lang",l);document.documentElement.setAttribute("data-lang-auto",(q==="zh"||q==="en"||s==="zh"||s==="en")?"manual":"auto");}catch(e3){document.documentElement.setAttribute("data-lang","en");document.documentElement.lang="en";}})();</script>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Z-Studio">
-  <meta property="og:title" content="Z-Studio 2.15 本机工作台 · Flux Workbench 全量 UI 重设计">
-  <meta property="og:description" content="Z-Studio 2.15 Flux Workbench：76px 图标导航轨、64px 顶部命令栏、62px 行高列表与 Hero 详情卡、28px 状态栏；设置 / 向导 / 依赖库 / AI·MCP / 图片查看器 5 个弹窗统一 84px 渐变图标头 + 圆角卡片 + 图标按钮，并引入 24 套 / 72 个 SDCPP GPU 生成图标；保留联系人中心、原生 MCP、Z-AgentHub、依赖库中心、独立 Python / PyTorch 环境、项目接入与三渠道下载。">
+  <meta property="og:title" content="Z-Studio 工作台（空白模板） · Z-Studio">
+  <meta property="og:description" content="Z-Studio 工作台空白模板页：无预置产品文案、截图或安装包下载。">
   <meta property="og:url" content="__SITE_ORIGIN__/zstudio.html">
   <meta property="og:image" content="__SITE_ORIGIN__/data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='640'%3E%3Crect width='100%25' height='100%25' fill='%23eaf0f7'/%3E%3Crect x='24' y='24' width='912' height='592' rx='24' fill='none' stroke='%23c9d6e6' stroke-width='4' stroke-dasharray='12 10'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%237f93ab' font-family='Arial,sans-serif' font-size='34'%3EZ-Series Preview Placeholder%3C/text%3E%3C/svg%3E">
   <meta name="twitter:card" content="summary_large_image">
@@ -47,228 +47,18 @@
 </header>
   
 <main>
-  <section class="detail-hero">
+  <section class="page-hero">
     <div class="wrap">
-      <div class="breadcrumb"><a href="index.html">首页</a><i>/</i><a href="capabilities.html">能力目录</a><i>/</i><span>Z-Studio 本机工作台</span></div>
-      <div class="detail-grid zstudio-hero-grid">
-        <div>
-          <div class="product-line">Z-STUDIO DESKTOP · 工程与桌面 <span>Windows x64 / 原生 LCL 窗体</span></div>
-          <h1>把能力目录装进桌面，<br>从浏览到启动一步完成</h1>
-          <p class="detail-summary">Z-Studio 2.15 是 __SITE_HOST__ 的网站数据驱动本地体验启动器，采用 Flux Workbench 全量重设计：76px 图标导航轨、64px 顶部命令栏（动态 ticker、Ctrl+K 搜索胶囊、联系人未读徽标、主题 / 刷新 / 菜单图标按钮）、62px 行高列表卡与 Hero 详情卡（3 列预览图库 + 结构化 Inspector + 66px 图标动作栏）、28px 状态栏；设置、项目接入向导、依赖库中心、AI 助手 / MCP 与预览图查看器 5 个弹窗统一为 84px 渐变图标头 + 圆角卡片 + 图标按钮，并引入 SDCPP GPU 生成的 24 套 / 72 个图标。浅色靛蓝 / 青绿、深色午夜蓝双主题。联系人中心升级为 64px 命令头 + 176px 白卡导航，保留消息、好友、在线、动态推送、联系站长、文件互传与推送卡片；原生 MCP 服务（18 个 zstudio_* 工具 / 3 个资源）、随装 Z-AgentHub、依赖库下载中心、每项目独立 Python / PyTorch 环境与三渠道下载全部保留；运行数据由网站 bootstrap 驱动（SQLite Schema 6：81 仓库 / 935 Demo / 120 模型 / 110 知识 / 35 项目 / 60 动态，1588 张预览图在线按需加载并缓存）。</p>
-          <p style="margin:10px 0 0;display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='640'%3E%3Crect width='100%25' height='100%25' fill='%23eaf0f7'/%3E%3Crect x='24' y='24' width='912' height='592' rx='24' fill='none' stroke='%23c9d6e6' stroke-width='4' stroke-dasharray='12 10'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%237f93ab' font-family='Arial,sans-serif' font-size='34'%3EZ-Series Preview Placeholder%3C/text%3E%3C/svg%3E" alt="Z-Studio 应用图标" width="40" height="40" style="border-radius:10px"><span>应用图标已嵌入 ZStudio.exe、安装器、开始菜单与桌面快捷方式</span></p>
-          <div class="detail-actions">
-            <a class="btn btn-primary" href="https://github.com/PassByYou888/Z-Studio/releases/download/v2.15.0/ZStudio-Setup-2.15.0.exe" target="_blank" rel="noopener">GitHub Releases 下载 Z-Studio 2.15 安装包（Windows x64） <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></a>
-            <a class="btn btn-ghost" href="https://github.com/PassByYou888/Z-Studio/releases/download/v2.15.0/ZStudio-Setup-2.15.0.exe" target="_blank" rel="noopener">GitHub Release 下载</a>
-            <a class="btn btn-ghost" href="https://gitee.com/passbyyou888/Z-Studio/releases/download/v2.15.0/ZStudio-Setup-2.15.0.exe" target="_blank" rel="noopener">Gitee Release 下载</a>
-            <a class="btn btn-ghost" href="https://github.com/PassByYou888/Z-Studio" target="_blank" rel="noopener">打开 GitHub 仓库 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-            <a class="btn btn-ghost" href="capabilities.html">查看能力详情</a>
-          </div>
-          <p style="margin:12px 0 0;color:var(--muted);font-size:13px;line-height:1.7">Windows x64 · 安装版 57,747,412 B · SHA-256 <code style="word-break:break-all">ebbbba02d56cfd1d1e28ebf2aa99de9e8da281eeadbe8afcbff3440aea281712</code></p>
-          <div class="detail-meta-bar">
-            <div class="detail-meta-item"><small>运行平台</small><b>Windows x64</b></div>
-            <div class="detail-meta-item"><small>界面技术</small><b>Lazarus / FPC · .lfm 宿主 + GDI+ 渲染主壳</b></div>
-            <div class="detail-meta-item"><small>工作模式</small><b>GUI + CLI + MCP</b></div>
-            <div class="detail-meta-item"><small>数据来源</small><b>网站数据驱动 · SQLite Schema 6</b></div>
-          </div>
-          <div class="quickstart-steps" style="margin-top:28px;padding-top:24px;border-top:1px solid var(--line,#e3eae6)">
-            <div class="section-kicker">FIRST RUN · <b data-zh="第一次跑通" data-en="Your first run">第一次跑通</b></div>
-            <h3 style="margin:0 0 14px;font-size:18px;line-height:1.5" data-zh="跟着三步完成第一次上手（目标引导，不承诺用时）" data-en="Follow three steps for your first run (guidance, not a time promise)">跟着三步完成第一次上手（目标引导，不承诺用时）</h3>
-            <div class="sol-steps">
-              <div class="sol-step">
-                <i>01</i>
-                <div>
-                  <b data-zh="下载并安装" data-en="Download &amp; install">下载并安装</b>
-                  <p data-zh="点击上方「本站下载 Z-Studio 2.15 安装包」，Windows x64 按向导完成安装；也可选用 GitHub 或 Gitee Release 同款安装包。" data-en="Use the local installer button above for Windows x64, or grab the same package from GitHub / Gitee Release.">点击上方「本站下载 Z-Studio 2.15 安装包」，Windows x64 按向导完成安装；也可选用 GitHub 或 Gitee Release 同款安装包。</p>
-                </div>
-              </div>
-              <div class="sol-step">
-                <i>02</i>
-                <div>
-                  <b data-zh="搜索 Z-Chart，打开一个图表 Demo" data-en="Search Z-Chart and open a chart demo">搜索 Z-Chart，打开一个图表 Demo</b>
-                  <p data-zh="启动后在资料库搜索「Z-Chart」，打开 Chart Trends（趋势图）或 Chart Distribution（分布图）等 Demo 预览，也可一键运行快速入门包；AI 助手弹窗调用的是同一套搜索与运行工具。" data-en="After launch, search “Z-Chart” in the library and open a demo such as Chart Trends or Chart Distribution, or run the quickstart package; the AI assistant popup uses the same search and run tools.">启动后在资料库搜索「Z-Chart」，打开 Chart Trends（趋势图）或 Chart Distribution（分布图）等 Demo 预览，也可一键运行快速入门包；AI 助手弹窗调用的是同一套搜索与运行工具。</p>
-                </div>
-              </div>
-              <div class="sol-step">
-                <i>03</i>
-                <div>
-                  <b data-zh="遇到卡点：论坛发帖或联系站长" data-en="Stuck? Forum post or contact the site owner">遇到卡点：论坛发帖或联系站长</b>
-                  <p data-hub-i18n-html
-                     data-zh-html="安装、环境或 Demo 跑不起来时，到<a href=&quot;/forum/&quot;>社区论坛</a>发帖，或在<a href=&quot;/contact.html&quot;>联系页</a>留言，站长会跟进。"
-                     data-en-html="If installation, runtime or a demo fails, post in the <a href=&quot;/forum/&quot;>forum</a> or leave a message on the <a href=&quot;/contact.html&quot;>contact page</a>; the site owner will follow up.">安装、环境或 Demo 跑不起来时，到<a href="/forum/">社区论坛</a>发帖，或在<a href="/contact.html">联系页</a>留言，站长会跟进。</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="detail-media">
-          <div class="shot-frame">
-            <div class="shot-topbar"><i></i><i></i><i></i><span>Z-STUDIO DESKTOP · MAIN WINDOW</span></div>
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='640'%3E%3Crect width='100%25' height='100%25' fill='%23eaf0f7'/%3E%3Crect x='24' y='24' width='912' height='592' rx='24' fill='none' stroke='%23c9d6e6' stroke-width='4' stroke-dasharray='12 10'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%237f93ab' font-family='Arial,sans-serif' font-size='34'%3EZ-Series Preview Placeholder%3C/text%3E%3C/svg%3E" alt="Z-Studio 2.15 Flux Workbench 主界面真实截图">
-          </div>
-        </div>
-      </div>
+      <div class="breadcrumb"><a href="index.html" data-zh="首页" data-en="Home">首页</a><i>/</i><span data-zh="能力目录 / Z-Studio" data-en="Capabilities / Z-Studio">能力目录 / Z-Studio</span></div>
+      <span class="eyebrow">Z-STUDIO DESKTOP · EMPTY TEMPLATE</span>
+      <h1 data-zh="Z-Studio 工作台（空白模板）" data-en="Z-Studio Desktop (Empty Template)">Z-Studio 工作台（空白模板）</h1>
+      <p data-zh="当前为空白站点，未预置产品介绍、截图或安装包下载。站点管理员可自行补充。" data-en="This is an empty site. No product introduction, screenshots or installer downloads are included. The site owner can add them here.">当前为空白站点，未预置产品介绍、截图或安装包下载。站点管理员可自行补充。</p>
     </div>
   </section>
-
-  <section class="section section-white" id="interface">
+  <section class="section section-tight section-paper">
     <div class="wrap">
-      <div class="section-head">
-        <div>
-          <div class="section-kicker">01 / INTERFACE <b>真实界面</b></div>
-          <h2 class="section-title">2.15 Flux Workbench：整轮 UI 重设计 + SDCPP 图标按钮</h2>
-<p class="section-desc">2.15 依据最新 Z 系 UI 设计体系，对主壳与全部 5 个弹窗做了一次从结构、令牌到交互的完整重设计：76px 图标导航轨 + 64px 顶部命令栏 + 62px 行高列表卡 + Hero 详情卡（3 列预览图库 + Inspector + 66px 动作栏）+ 28px 状态栏；设置 / 项目接入向导 / 依赖库中心 / AI·MCP / 图片查看器统一 84px 渐变图标头 + 圆角卡片 + 图标按钮。24 个图标母版由 SDCPP GPU 生成并后处理为白 / 深 / 浅三套共 72 个 PNG。以下截图来自 2.15.0 实际运行桌面端，完整 23 张 2.15 截图随仓库 docs/screenshots/ 发布。</p>
-</div>
-</div>
-<div class="zstudio-feature-row">
-<div class="zshot-card"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='640'%3E%3Crect width='100%25' height='100%25' fill='%23eaf0f7'/%3E%3Crect x='24' y='24' width='912' height='592' rx='24' fill='none' stroke='%23c9d6e6' stroke-width='4' stroke-dasharray='12 10'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%237f93ab' font-family='Arial,sans-serif' font-size='34'%3EZ-Series Preview Placeholder%3C/text%3E%3C/svg%3E" alt="Z-Studio 2.15 Flux Workbench 浅色主壳" loading="lazy"><div><h3>Flux Workbench 主壳</h3><p>76px 图标导航轨、64px 顶部命令栏（Live ticker、Ctrl+K 搜索胶囊、联系人未读徽标、主题 / 刷新 / 菜单图标按钮）、62px 行高列表卡与 Hero 详情卡；正文约 12–13px、说明 10–11px，按钮随文案实测宽度排布。</p></div></div>
-<div class="zshot-card"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='640'%3E%3Crect width='100%25' height='100%25' fill='%23eaf0f7'/%3E%3Crect x='24' y='24' width='912' height='592' rx='24' fill='none' stroke='%23c9d6e6' stroke-width='4' stroke-dasharray='12 10'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%237f93ab' font-family='Arial,sans-serif' font-size='34'%3EZ-Series Preview Placeholder%3C/text%3E%3C/svg%3E" alt="Z-Studio 2.15 深色主题" loading="lazy"><div><h3>深色主壳</h3><p>午夜蓝分层（#0B1120 / #111A2E / #17233C）+ 靛蓝强调色 #818CF8，卡片、文字、状态胶囊与图标在深色下保持清晰对比。</p></div></div>
-<div class="zshot-card"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='640'%3E%3Crect width='100%25' height='100%25' fill='%23eaf0f7'/%3E%3Crect x='24' y='24' width='912' height='592' rx='24' fill='none' stroke='%23c9d6e6' stroke-width='4' stroke-dasharray='12 10'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%237f93ab' font-family='Arial,sans-serif' font-size='34'%3EZ-Series Preview Placeholder%3C/text%3E%3C/svg%3E" alt="Z-Studio 2.15 Hero 详情卡与 3 列预览图库" loading="lazy"><div><h3>Hero 详情卡与预览图库</h3><p>详情卡顶部为渐变 Hero（类型胶囊、就绪状态、标题、副标题与大图标），下方 3 列最多 6 张预览图，再往下是结构化 Inspector 键值块与 66px 带图标动作栏；点击查看器可放大、切换与保存。</p></div></div>
-<div class="zshot-card"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='640'%3E%3Crect width='100%25' height='100%25' fill='%23eaf0f7'/%3E%3Crect x='24' y='24' width='912' height='592' rx='24' fill='none' stroke='%23c9d6e6' stroke-width='4' stroke-dasharray='12 10'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%237f93ab' font-family='Arial,sans-serif' font-size='34'%3EZ-Series Preview Placeholder%3C/text%3E%3C/svg%3E" alt="Z-Studio 2.15 新版预览图查看器" loading="lazy"><div><h3>新版图片查看器</h3><p>1000×760 弹窗：demos 图标渐变头、深色舞台、圆角图片区与底部“上一张 / 下一张 / 保存图片 / 关闭”图标按钮。</p></div></div>
-<div class="zshot-card"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='640'%3E%3Crect width='100%25' height='100%25' fill='%23eaf0f7'/%3E%3Crect x='24' y='24' width='912' height='592' rx='24' fill='none' stroke='%23c9d6e6' stroke-width='4' stroke-dasharray='12 10'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%237f93ab' font-family='Arial,sans-serif' font-size='34'%3EZ-Series Preview Placeholder%3C/text%3E%3C/svg%3E" alt="Z-Studio 2.15 设置弹窗" loading="lazy"><div><h3>设置弹窗</h3><p>84px settings 渐变图标头；7 组路径输入框改为圆角卡片 + 图标浏览按钮，pip 镜像与“重新检测环境”并排，底栏为“准备模型环境 / 保存 / 关闭”。</p></div></div>
-<div class="zshot-card"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='640'%3E%3Crect width='100%25' height='100%25' fill='%23eaf0f7'/%3E%3Crect x='24' y='24' width='912' height='592' rx='24' fill='none' stroke='%23c9d6e6' stroke-width='4' stroke-dasharray='12 10'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%237f93ab' font-family='Arial,sans-serif' font-size='34'%3EZ-Series Preview Placeholder%3C/text%3E%3C/svg%3E" alt="Z-Studio 2.15 依赖库中心" loading="lazy"><div><h3>依赖库中心 · 自绘页签与圆角列表</h3><p>隐藏 PageControl 默认页签，改为三个 32px 自绘卡片页签按钮 + 自绘圆角列表（无网格线、选中行强调色左条），递归统一深色主题嵌套标签，空闲时隐藏进度条；23 项资产覆盖 LingoFuse 多平台与 Z-Raster FFmpeg。</p></div></div>
-<div class="zshot-card"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='640'%3E%3Crect width='100%25' height='100%25' fill='%23eaf0f7'/%3E%3Crect x='24' y='24' width='912' height='592' rx='24' fill='none' stroke='%23c9d6e6' stroke-width='4' stroke-dasharray='12 10'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%237f93ab' font-family='Arial,sans-serif' font-size='34'%3EZ-Series Preview Placeholder%3C/text%3E%3C/svg%3E" alt="Z-Studio 2.15 依赖库中心 · Python / Torch" loading="lazy"><div><h3>依赖库中心 · Python / Torch</h3><p>每个项目独立 .venv、.zstudio/env.json 与 .zstudio/deps，支持指定 Python 版本与 Torch 后端，PyTorch 与 pip 走国内镜像测速与自动回退。</p></div></div>
-<div class="zshot-card"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='640'%3E%3Crect width='100%25' height='100%25' fill='%23eaf0f7'/%3E%3Crect x='24' y='24' width='912' height='592' rx='24' fill='none' stroke='%23c9d6e6' stroke-width='4' stroke-dasharray='12 10'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%237f93ab' font-family='Arial,sans-serif' font-size='34'%3EZ-Series Preview Placeholder%3C/text%3E%3C/svg%3E" alt="Z-Studio 2.15 AI 助手 / MCP 弹窗" loading="lazy"><div><h3>AI 助手 / MCP 弹窗</h3><p>ai 图标渐变头、状态胶囊与配置代码卡片；底部“打开 Z-AgentHub / 复制 MCP 配置 / 复制 stdio / 复制 HTTP / 关闭”五个图标按钮。原生 MCP（18 个 zstudio_* 工具 / 3 个资源）与随装 Z-AgentHub 保留。</p></div></div>
-<div class="zshot-card"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='640'%3E%3Crect width='100%25' height='100%25' fill='%23eaf0f7'/%3E%3Crect x='24' y='24' width='912' height='592' rx='24' fill='none' stroke='%23c9d6e6' stroke-width='4' stroke-dasharray='12 10'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%237f93ab' font-family='Arial,sans-serif' font-size='34'%3EZ-Series Preview Placeholder%3C/text%3E%3C/svg%3E" alt="Z-Studio 2.15 项目接入向导" loading="lazy"><div><h3>项目接入向导</h3><p>wizard 图标头；三段圆角表单卡与仓库列表；底部“一键接入并生成配置 / 打开工程目录 / 复制 uses / 关闭”图标按钮组。</p></div></div>
-<div class="zshot-card"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='640'%3E%3Crect width='100%25' height='100%25' fill='%23eaf0f7'/%3E%3Crect x='24' y='24' width='912' height='592' rx='24' fill='none' stroke='%23c9d6e6' stroke-width='4' stroke-dasharray='12 10'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%237f93ab' font-family='Arial,sans-serif' font-size='34'%3EZ-Series Preview Placeholder%3C/text%3E%3C/svg%3E" alt="Z-Studio 2.15 联系人工作区" loading="lazy"><div><h3>联系人工作区</h3><p>64px 命令头（contacts 渐变瓦片、标题、状态胶囊、刷新 / 网页版 / 返回应用）+ 176px 白卡导航（消息、好友、在线、动态推送、联系站长与账号卡）；保留站内消息、好友请求、文件互传与推送卡片。</p></div></div>
-<div class="zshot-card"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='640'%3E%3Crect width='100%25' height='100%25' fill='%23eaf0f7'/%3E%3Crect x='24' y='24' width='912' height='592' rx='24' fill='none' stroke='%23c9d6e6' stroke-width='4' stroke-dasharray='12 10'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%237f93ab' font-family='Arial,sans-serif' font-size='34'%3EZ-Series Preview Placeholder%3C/text%3E%3C/svg%3E" alt="Z-Studio 2.15 联系人 · 动态推送" loading="lazy"><div><h3>动态推送与投稿</h3><p>官方公告与站点动态免登录可读；登录后可同意推送许可协议并提交 Demo / 工具 / 文章投稿，进入网站 COO 审核流。</p></div></div>
-<div class="zshot-card"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='640'%3E%3Crect width='100%25' height='100%25' fill='%23eaf0f7'/%3E%3Crect x='24' y='24' width='912' height='592' rx='24' fill='none' stroke='%23c9d6e6' stroke-width='4' stroke-dasharray='12 10'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%237f93ab' font-family='Arial,sans-serif' font-size='34'%3EZ-Series Preview Placeholder%3C/text%3E%3C/svg%3E" alt="Z-Studio 2.15 搜索与过滤" loading="lazy"><div><h3>搜索与过滤</h3><p>顶部搜索胶囊（放大镜 + Ctrl+K 提示）仅在聚焦或有查询时显示原生输入框；冒烟以“语音”搜索返回 125 项。</p></div></div>
-<div class="zshot-card"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='640'%3E%3Crect width='100%25' height='100%25' fill='%23eaf0f7'/%3E%3Crect x='24' y='24' width='912' height='592' rx='24' fill='none' stroke='%23c9d6e6' stroke-width='4' stroke-dasharray='12 10'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%237f93ab' font-family='Arial,sans-serif' font-size='34'%3EZ-Series Preview Placeholder%3C/text%3E%3C/svg%3E" alt="Z-Studio 2.15 任务 Dock" loading="lazy"><div><h3>任务 Dock 与流光进度条</h3><p>下载、构建与启动在后台线程执行；底部 Dock 显示阶段、百分比、流光进度条与取消图标按钮，完成后自动收起。</p></div></div>
-<div class="zshot-card"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='640'%3E%3Crect width='100%25' height='100%25' fill='%23eaf0f7'/%3E%3Crect x='24' y='24' width='912' height='592' rx='24' fill='none' stroke='%23c9d6e6' stroke-width='4' stroke-dasharray='12 10'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%237f93ab' font-family='Arial,sans-serif' font-size='34'%3EZ-Series Preview Placeholder%3C/text%3E%3C/svg%3E" alt="Z-Studio 2.15 模型资源" loading="lazy"><div><h3>模型资源</h3><p>120 个 ModelScope 模型统一检索；详情展示模型 ID、大小、任务类型与所属仓库，支持一键下载或随项目组合下载。</p></div></div>
-<div class="zshot-card"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='640'%3E%3Crect width='100%25' height='100%25' fill='%23eaf0f7'/%3E%3Crect x='24' y='24' width='912' height='592' rx='24' fill='none' stroke='%23c9d6e6' stroke-width='4' stroke-dasharray='12 10'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%237f93ab' font-family='Arial,sans-serif' font-size='34'%3EZ-Series Preview Placeholder%3C/text%3E%3C/svg%3E" alt="Z-Studio 2.15 知识文档" loading="lazy"><div><h3>知识文档</h3><p>110 条 Z 系知识统一入库检索，详情展示要点、来源与关联条目，可打开原文或复制要点。</p></div></div>
-<div class="zshot-card"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='640'%3E%3Crect width='100%25' height='100%25' fill='%23eaf0f7'/%3E%3Crect x='24' y='24' width='912' height='592' rx='24' fill='none' stroke='%23c9d6e6' stroke-width='4' stroke-dasharray='12 10'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%237f93ab' font-family='Arial,sans-serif' font-size='34'%3EZ-Series Preview Placeholder%3C/text%3E%3C/svg%3E" alt="Z-Studio 2.15 启动同步遮罩" loading="lazy"><div><h3>启动同步遮罩</h3><p>启动时显示图标瓦片 + 旋转弧的同步遮罩，后台从 __SITE_HOST__ 拉取 bootstrap 数据，完成后刷新并进入主壳。</p></div></div>
-</div>
-<div class="info-panel" style="margin-top:24px">
-        <h3>更多 2.15 实机截图</h3>
-        <p style="margin:0 0 12px;color:var(--muted);font-size:14px;line-height:1.8">以下为 2.15.0 其余实机页面：仓库 / 站点项目 / 更新动态、依赖库任意 URL 下载、联系站长与项目接入向导 / 结果页；全部 23 张 2.15 截图与旧版联系人登录态截图均保留在仓库 <code>docs/screenshots/</code>。</p>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px">
-          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='640'%3E%3Crect width='100%25' height='100%25' fill='%23eaf0f7'/%3E%3Crect x='24' y='24' width='912' height='592' rx='24' fill='none' stroke='%23c9d6e6' stroke-width='4' stroke-dasharray='12 10'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%237f93ab' font-family='Arial,sans-serif' font-size='34'%3EZ-Series Preview Placeholder%3C/text%3E%3C/svg%3E" alt="Z-Studio 2.15 仓库列表" loading="lazy" style="width:100%;height:auto;border-radius:12px;display:block">
-          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='640'%3E%3Crect width='100%25' height='100%25' fill='%23eaf0f7'/%3E%3Crect x='24' y='24' width='912' height='592' rx='24' fill='none' stroke='%23c9d6e6' stroke-width='4' stroke-dasharray='12 10'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%237f93ab' font-family='Arial,sans-serif' font-size='34'%3EZ-Series Preview Placeholder%3C/text%3E%3C/svg%3E" alt="Z-Studio 2.15 站点项目" loading="lazy" style="width:100%;height:auto;border-radius:12px;display:block">
-          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='640'%3E%3Crect width='100%25' height='100%25' fill='%23eaf0f7'/%3E%3Crect x='24' y='24' width='912' height='592' rx='24' fill='none' stroke='%23c9d6e6' stroke-width='4' stroke-dasharray='12 10'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%237f93ab' font-family='Arial,sans-serif' font-size='34'%3EZ-Series Preview Placeholder%3C/text%3E%3C/svg%3E" alt="Z-Studio 2.15 更新动态" loading="lazy" style="width:100%;height:auto;border-radius:12px;display:block">
-          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='640'%3E%3Crect width='100%25' height='100%25' fill='%23eaf0f7'/%3E%3Crect x='24' y='24' width='912' height='592' rx='24' fill='none' stroke='%23c9d6e6' stroke-width='4' stroke-dasharray='12 10'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%237f93ab' font-family='Arial,sans-serif' font-size='34'%3EZ-Series Preview Placeholder%3C/text%3E%3C/svg%3E" alt="Z-Studio 2.15 依赖库 · 任意 URL 下载" loading="lazy" style="width:100%;height:auto;border-radius:12px;display:block">
-          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='640'%3E%3Crect width='100%25' height='100%25' fill='%23eaf0f7'/%3E%3Crect x='24' y='24' width='912' height='592' rx='24' fill='none' stroke='%23c9d6e6' stroke-width='4' stroke-dasharray='12 10'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%237f93ab' font-family='Arial,sans-serif' font-size='34'%3EZ-Series Preview Placeholder%3C/text%3E%3C/svg%3E" alt="Z-Studio 2.15 联系人 · 联系站长" loading="lazy" style="width:100%;height:auto;border-radius:12px;display:block">
-          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='640'%3E%3Crect width='100%25' height='100%25' fill='%23eaf0f7'/%3E%3Crect x='24' y='24' width='912' height='592' rx='24' fill='none' stroke='%23c9d6e6' stroke-width='4' stroke-dasharray='12 10'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%237f93ab' font-family='Arial,sans-serif' font-size='34'%3EZ-Series Preview Placeholder%3C/text%3E%3C/svg%3E" alt="Z-Studio 2.15 项目接入向导" loading="lazy" style="width:100%;height:auto;border-radius:12px;display:block">
-          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='640'%3E%3Crect width='100%25' height='100%25' fill='%23eaf0f7'/%3E%3Crect x='24' y='24' width='912' height='592' rx='24' fill='none' stroke='%23c9d6e6' stroke-width='4' stroke-dasharray='12 10'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%237f93ab' font-family='Arial,sans-serif' font-size='34'%3EZ-Series Preview Placeholder%3C/text%3E%3C/svg%3E" alt="Z-Studio 2.15 项目接入结果" loading="lazy" style="width:100%;height:auto;border-radius:12px;display:block">
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-paper">
-    <div class="wrap detail-two">
-      <div class="detail-block">
-        <div class="section-kicker">02 / CAPABILITIES <b>工作台能力</b></div>
-        <ul class="detail-list">
-          <li>原生 MCP 与 AI 助手（2.12 起，2.15 重设计弹窗）：zstudio-cli.exe --mcp（stdio）或 --mcp-http --mcp-port=18765 --mcp-host=127.0.0.1 [--mcp-token=...]（Streamable HTTP，POST /mcp、GET /healthz，协议 2025-06-18）；18 个 zstudio_* 工具（status/search/check_environment/list_dependencies/prepare_environment/download_repo/run_repo/run_demo/download_model/download_bundle/download_dependency/download_url/prepare_project_env/integrate_project/sync_data/import_knowledge/probe_pip/open_gui）与 3 个资源（zstudio://guide|status|dependencies），与 GUI/CLI 共用核心；安装包随装 Z-AgentHub（agenthub/ 含桌面端与预置 z_agenthub.json），自动指向安装目录 zstudio-cli.exe --mcp；顶栏菜单图标按钮 → AI 助手 / MCP 接入… 弹窗展示就绪状态与可复制配置；CLI 补齐 --version、--run-demo、--mcp、--mcp-http、--mcp-host、--mcp-port、--mcp-token、--offline。</li>
-          <li>Demo 预览图库（在线，2.11）：935/935 个 Demo 均有预览图，共 1588 张唯一图片、3808 条 Demo-图片关联（平均 4.07 张/个）；图片不随安装包分发，改为按需从 __SITE_ORIGIN__/data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='640'%3E%3Crect width='100%25' height='100%25' fill='%23eaf0f7'/%3E%3Crect x='24' y='24' width='912' height='592' rx='24' fill='none' stroke='%23c9d6e6' stroke-width='4' stroke-dasharray='12 10'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%237f93ab' font-family='Arial,sans-serif' font-size='34'%3EZ-Series Preview Placeholder%3C/text%3E%3C/svg%3E 在线加载并缓存到本机 image-cache；右侧详情最多显示 6 张缩略图（3 列排布、末行居中），点击打开 1000×720 放大查看器，支持 ←/→ 切换、Esc 关闭与保存 JPG。</li>
-          <li>数据库驱动：SQLite Schema 6 统一索引 81 个仓库、935 个 Demo、120 个模型、110 条知识，以及 35 个站点项目与 60 条更新动态；2.11 起安装包不再携带 <code>data/zstudio.db</code>，启动时从 <code>__SITE_ORIGIN__/api/zstudio/bootstrap.json</code> 同步并缓存 <code>runtime-cache.json</code>，<code>--offline</code> 使用缓存。</li>
-          <li>Flux Workbench 主壳与弹窗（2.15 全量重设计）：主窗 1340×880 采用 LCL <code>.lfm</code> 宿主 + GDI+ 渲染主壳，76px 图标导航轨、64px 命令栏、62px 行高列表卡、Hero 详情卡（3 列最多 6 张预览图 + Inspector + 66px 图标动作栏）、28px 状态栏；设置 800×708、项目接入向导 880×720、依赖库中心 1080×820、预览图查看器 1000×760、AI 助手 / MCP 860×612 均为 <code>.lfm + .pas</code> 成对窗体，共用 <code>TZDialogHeader / TZCardPanel / TZFlatButton</code>。全面收紧字号（正文约 12–13px、说明 10–11px），按钮按实测文字宽度排布，浅色 / 深色双主题可切换并持久化。</li>
-          <li>安装版与内嵌工具：Inno Setup 安装包 57,747,412 B，随附 MinGit、curl、7-Zip、Python 3.12（含 venv/pip）、pmmake 与 Z-AgentHub，并携带 <code>assets/icons/ui/</code> 的 72 个 2.15 UI 图标；程序自动优先使用安装目录下工具，安装后即可刷新目录、下载并一键运行 Demo。</li>
-          <li>应用图标与 UI 图标体系：紫蓝渐变圆角 Z 徽章（16–256 px）以 MAINICON 嵌入 ZStudio.exe，同时用于安装器、开始菜单与桌面快捷方式；2.15 新增 SDCPP GPU 生成的 24 个 64px 线条图标（白 / 深 / 浅三套共 72 个 PNG），用于导航轨、详情 Hero、动作按钮与各弹窗渐变图标头。</li>
-          <li>依赖库下载中心（2.8 起，2.15 重设计）：<code>.lfm</code> 三页窗口（LingoFuse 动态库 / C/C++ 运行库、Python / PyTorch 独立环境、任意 URL 下载）改为三个自绘卡片页签按钮 + 自绘圆角列表，深色主题递归主题化并隐藏空闲进度条；23 项资产覆盖 Windows x64/x86、Linux x64/ARM64/ARM32/LoongArch64/RISC-V64、FreeBSD x64、macOS x64/arm64 预编译包与 Z-Raster FFmpeg 9.0.2 十平台包及合集；每项走站内 / GitHub / Gitee 三通道自动回退，任意 URL 支持多源与 <code>|</code> 备用直链。</li>
-          <li>项目独立环境（2.8 起）：每项目独立 <code>.venv</code>、<code>.zstudio/env.json</code>、<code>.zstudio/deps</code>、<code>run-project.cmd</code> 与 <code>run-project.sh</code>；不同项目可指定不同 Python 版本互不污染；PyTorch 支持自动 / CPU / cu118 / cu121 / cu124，大包走国内镜像测速，CUDA 失败自动回退 CPU。</li>
-          <li>PascalMake 项目接入（2.8 起，2.15 重设计向导）：输入工程名与工程目录，选择或自动识别本机已下载仓库与 pmmake；一键生成引用、<code>pmmake.pms</code> 与 <code>uses</code>，完成后提示“已接入，现在可以用仓库代码了。”；支持新工程与现有工程，路径变更后可重新接入。</li>
-          <li>一键传播（2.8 起，2.9 原生实现）：点击菜单“一键传播”生成当前方案实机截图与分享落地页链接；目标用户打开后可看截图、直达官网查看实时运营动态与更新，并一键下载 Z-Studio 安装包或目标项目。</li>
-          <li>下载源与组合下载：Demo / 仓库详情右上角一键切换 GitHub / Gitee 下载源，克隆失败自动清理残留并切到另一源；仓库主按钮“项目+模型”一次下载仓库与 ModelScope 配套模型，模型就绪写入 <code>.zstudio-ready</code>。</li>
-          <li>搜索筛选与一键运行：关键词多词 AND 全文搜索，支持六类条目与分类筛选；一键运行 Demo、下载 / 更新仓库、构建代表 Demo、从 ModelScope 下载模型；缺少 <code>modelscope</code> 时用内嵌 Python 自动创建托管 venv。</li>
-          <li>站点同步与知识导入：WinHTTP 在线抓取 __SITE_HOST__ 的站点项目与更新动态，也可用 <code>--sync-site</code> 更新本机 SQLite 数据库；导入本机 Markdown 知识目录并在界面中检索阅读。</li>
-          <li>设置与 CLI：2.15 设置弹窗为圆角卡片输入框 + 图标浏览按钮，7 组本机路径均带浏览按钮，pip 镜像、主题与下载源持久化；支持 <code>--check</code>、<code>--list</code>、<code>--search</code>、<code>--launch</code>、<code>--run-repo</code>、<code>--download-model</code>、<code>--download-bundle</code>、<code>--source</code>、<code>--include</code>、<code>--tools-dir</code>、<code>--import-kb</code>、<code>--check-env</code>、<code>--prepare-env</code>、<code>--python</code>、<code>--sync-site</code>、<code>--deps</code>、<code>--download-dep</code>、<code>--download-url</code>、<code>--project-env</code>、<code>--pmmake</code>、<code>--reset-db</code>、<code>--smoke</code>。</li>
-        </ul>
-        <div class="hero-actions" style="margin-top:26px">
-          <a class="btn btn-dark" href="capabilities.html">查看完整能力说明 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
-        </div>
-      </div>
-      <div class="cli-panel">
-        <div class="cli-title"><i></i><i></i><i></i></div>
-        <pre><span class="c"># 检查运行数据、计数、内嵌工具与 72 个 UI 图标（2.15）</span>
-<span class="k">ZStudio.exe</span> --check --out=check.json
-
-<span class="c"># 列出站点项目与更新动态</span>
-<span class="k">ZStudio.exe</span> --list --kind=project --limit=20 --out=projects.json
-<span class="k">ZStudio.exe</span> --list --kind=update --limit=20 --out=updates.json
-
-<span class="c"># 查看依赖库目录与多通道下载（2.8 起）</span>
-<span class="k">ZStudio.exe</span> --deps --out=deps.json
-<span class="k">ZStudio.exe</span> --download-dep=lingo-windows-x64 --out=dep.json
-
-<span class="c"># 为项目创建独立 Python / Torch 环境（2.8 起）</span>
-<span class="k">ZStudio.exe</span> --project-env=<span style="color:#9cdcfe"><ProjectDir></span> --python-version=3.12 --torch-variant=auto --out=env.json
-
-<span class="c"># 检查 Python / C++ / ModelScope 运行环境</span>
-<span class="k">ZStudio.exe</span> --check-env --out=env.json
-
-<span class="c"># 一键下载项目与配套模型（优先 Gitee 源）</span>
-<span class="k">ZStudio.exe</span> --download-bundle zTTS-Kokoro --source=gitee
-
-<span class="c"># 从 __SITE_HOST__ 同步站点数据到本机 SQLite</span>
-<span class="k">ZStudio.exe</span> --sync-site --out=sync.json
-
-<span class="c"># 搜索数据库并携带可打开链接</span>
-<span class="k">ZStudio.exe</span> --search 语音 --limit=10 --out=search.json
-
-<span class="c"># 2.12 原生 MCP 服务（stdio / Streamable HTTP）</span>
-<span class="k">zstudio-cli.exe</span> --mcp
-<span class="k">zstudio-cli.exe</span> --mcp-http --mcp-host=127.0.0.1 --mcp-port=18765
-<span class="k">zstudio-cli.exe</span> --run-demo tts-studio --out=rundemo.json
-
-<span class="c"># 运行界面冒烟并输出结果</span>
-<span class="k">ZStudio.exe</span> --smoke --shot-dir=shots --out=smoke.json</pre>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-paper-2">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <div class="section-kicker">03 / SPECIFICATIONS <b>版本信息</b></div>
-          <h2 class="section-title">当前构建规格</h2>
-        </div>
-      </div>
-      <div class="spec-grid">
-        <div class="spec-item"><small>构建环境</small><b>Lazarus 4.8 + FPC 3.2.2，Release 构建</b></div>
-        <div class="spec-item"><small>版本</small><b>Z-Studio 2.15.0（Flux Workbench · 全量 UI 重设计 + SDCPP 图标体系 + 原生 MCP / Z-AgentHub）</b></div>
-        <div class="spec-item"><small>桌面平台</small><b>Windows x64（LCL .lfm 宿主 + GDI+ 渲染主壳，浅色 / 深色双主题，72 个 SDCPP 图标）</b></div>
-        <div class="spec-item"><small>窗体结构</small><b>6 个 .lfm + .pas 成对窗体 + GDI+ 渲染主壳：主窗 1340×880、设置 800×708、项目接入向导 880×720、依赖库中心 1080×820、预览图查看器 1000×760、AI 助手 / MCP 弹窗 860×612；5 个弹窗共用 TZDialogHeader / TZCardPanel / TZFlatButton</b></div>
-        <div class="spec-item"><small>数据体系</small><b>网站数据驱动 · SQLite Schema 6：81 仓库 / 935 Demo / 120 模型 / 110 知识 / 35 站点项目 / 60 更新动态；1588 张在线预览图 / 3808 条关联（按需从 __SITE_HOST__ 加载并缓存）</b></div>
-        <div class="spec-item"><small>命令行</small><b>--check / --list / --search / --launch / --run-demo / --run-repo / --download-repo / --download-model / --download-bundle / --source / --include / --tools-dir / --import-kb / --check-env / --prepare-env / --probe-pip / --python / --sync-site / --deps / --download-dep / --download-url / --project-env / --pmmake / --reset-db / --smoke / --mcp / --mcp-http / --mcp-host / --mcp-port / --mcp-token / --offline / --version / --out</b></div>
-        <div class="spec-item"><small>下载与校验</small><b>GitHub Releases / Gitee Releases 提供 ZStudio-Setup-2.15.0.exe · SHA-256 <span style="word-break:break-all">ebbbba02d56cfd1d1e28ebf2aa99de9e8da281eeadbe8afcbff3440aea281712</span></b></div>
-        <div class="spec-item"><small>三渠道直链</small><b><a href="https://github.com/PassByYou888/Z-Studio/releases/download/v2.15.0/ZStudio-Setup-2.15.0.exe" target="_blank" rel="noopener">__SITE_HOST__ 站内</a> · <a href="https://github.com/PassByYou888/Z-Studio/releases/download/v2.15.0/ZStudio-Setup-2.15.0.exe" target="_blank" rel="noopener">GitHub Release</a> · <a href="https://gitee.com/passbyyou888/Z-Studio/releases/download/v2.15.0/ZStudio-Setup-2.15.0.exe" target="_blank" rel="noopener">Gitee Release</a></b></div>
-        <div class="spec-item"><small>在线同步</small><b>Windows 自带 WinHTTP（winhttp.dll），无需额外 OpenSSL 运行库</b></div>
-        <div class="spec-item"><small>本地服务</small><b>TTS、ASR、Caption 等能力按需提示本机服务；仓库与模型按需下载</b></div>
-      </div>
-      <div class="info-panel" style="margin-top:24px">
-        <h3>开源发布说明</h3>
-        <p style="margin:0;color:var(--muted);font-size:14px;line-height:1.8">Z-Studio 2.15.0 按最新 Z 系 UI 设计体系完成 Flux Workbench 全量重设计：主壳 76px 图标导航轨、64px 命令栏、62px 行高列表卡、Hero 详情卡与 28px 状态栏；设置 / 项目接入向导 / 依赖库中心 / AI·MCP / 预览图查看器 5 个弹窗统一 84px 渐变图标头 + 圆角卡片 + 图标按钮；启用 SDCPP GPU 生成的 24 套 / 72 个图标，并同步 ModelScope 适用模型目录至 40 个。实测：Release 构建 2/2 通过（0 errors）、GUI 冒烟 23 张截图且 <code>ok=true, errors=[]</code>、安装版 <code>--check</code> 与 <code>--smoke</code> 通过。安装包 57,747,412 B，SHA-256 <span style="word-break:break-all">ebbbba02d56cfd1d1e28ebf2aa99de9e8da281eeadbe8afcbff3440aea281712</span>，三渠道直链：<a href="https://github.com/PassByYou888/Z-Studio/releases/download/v2.15.0/ZStudio-Setup-2.15.0.exe" target="_blank" rel="noopener">本站 download/ZStudio-Setup-2.15.0.exe</a> · <a href="https://github.com/PassByYou888/Z-Studio/releases/tag/v2.15.0" target="_blank" rel="noopener">GitHub Release v2.15.0</a> · <a href="https://gitee.com/passbyyou888/Z-Studio/releases/tag/v2.15.0" target="_blank" rel="noopener">Gitee Release v2.15.0</a>。</p>
-      </div>
-    </div>
-  </section>
-  
-  <section class="section section-paper" id="downloads">
-    <div class="wrap">
-      <div class="section-head"><div>
-        <div class="section-kicker">04 / DOWNLOADS <b data-zh="下载与依赖" data-en="Downloads &amp; dependencies">下载与依赖</b></div>
-        <h2 data-zh="本站 / GitHub / Gitee 三通道与运行依赖" data-en="Local / GitHub / Gitee channels and runtime dependencies">本站 / GitHub / Gitee 三通道与运行依赖</h2>
-        <p data-zh="主程序、Demo 成品包与平台动态库提供本站镜像、GitHub、Gitee 三个通道；同时列出所需 Python、PyTorch / CUDA 国内源、C++ 运行库、FFmpeg 等依赖与下载源，缺少 Gitee 镜像的项目会如实标注。" data-en="Primary downloads, packaged demos and platform libraries are offered through this site, GitHub and Gitee; the same panel lists Python, PyTorch / CUDA China mirrors, C++ runtimes, FFmpeg and other dependencies. Projects without a Gitee mirror are labelled honestly.">主程序、Demo 成品包与平台动态库提供本站镜像、GitHub、Gitee 三个通道；同时列出所需 Python、PyTorch / CUDA 国内源、C++ 运行库、FFmpeg 等依赖与下载源，缺少 Gitee 镜像的项目会如实标注。</p>
-      </div></div>
-      <div data-download-matrix data-download-project="zstudio-desktop"></div>
-    </div>
-  </section>
-
-<section class="section section-paper-2 rec-section">
-    <div class="wrap">
-      <div class="rec-head">
-        <div>
-          <div class="section-kicker">RECOMMEND / Z 系推荐引擎</div>
-          <h2>推荐引擎：看完工作台，下一步看什么？</h2>
-          <p>推荐引擎已排除当前工作台，会按你的画像推荐下一项最相关的能力；切换画像即可看到不同的技术路线。</p>
-        </div>
-        <span class="rec-engine-badge">POWERED BY Z.LEARN.RECOMMEND · OBJECT PASCAL</span>
-      </div>
-      <div class="rec-shell" data-rec-shell data-kind="capability">
-        <div class="rec-engine-line" data-rec-note>由 Z 系推荐引擎 Z.Learn.Recommend 实时推荐 · 当前默认画像：技术探索者（初次访问者） — 为你推荐：真实可运行的能力、行业方案、项目进展与界面截图</div>
-        <div class="rec-persona-bar" data-persona-bar role="group" aria-label="选择用户画像"></div>
-        <div class="rec-grid" data-recommend data-kind="capability" data-limit="4" data-context="zstudio-desktop" data-exclude="zstudio-desktop" aria-live="polite"><div class="rec-state"><span class="rec-loading-dot"></span>Z 系推荐引擎正在计算…</div></div>
-      </div>
+      
+      <div style="padding:56px 0;text-align:center;color:var(--muted);font-size:15px;line-height:1.8" data-zh="当前为空白站点，暂无内容。站点管理员可自行添加。" data-en="This is an empty site. Nothing has been added yet. The site owner can add content here.">当前为空白站点，暂无内容。站点管理员可自行添加。</div>
     </div>
   </section>
 </main>

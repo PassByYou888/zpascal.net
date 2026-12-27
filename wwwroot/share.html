@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Z-Studio 推荐 · 一键传播</title>
-  <meta name="description" content="来自 Z-Studio 桌面端的一键传播页：查看方案截图、直达官网了解最新进展，并一键下载 Z-Studio 安装包或打开目标项目。">
+  <title>分享 · Z-Studio</title>
+  <meta name="description" content="Z-Studio 空白站点分享页：无预置下载内容。">
   <link rel="canonical" href="__SITE_ORIGIN__/share.html">
   <meta name="theme-color" content="#0c1210" id="theme-color-meta">
   <script>(function(){try{var k="zstudio-theme",t=localStorage.getItem(k);if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();(function(){try{var q=new URLSearchParams(location.search).get("lang"),s=null;try{s=localStorage.getItem("zstudio-lang");}catch(e0){}var l=null;if(q==="zh"||q==="en"){l=q;try{localStorage.setItem("zstudio-lang",l);}catch(e1){}}else if(s==="zh"||s==="en"){l=s;}else{var p="";try{p=(navigator.languages&&navigator.languages.length&&navigator.languages[0])||navigator.language||"";}catch(e2){}p=String(p||"").toLowerCase().replace(/_/g,"-");var z=p==="zh"||p==="zh-cn"||p==="zh-hans"||p.indexOf("zh-hans-")===0||p==="zh-sg"||p==="zh-my";l=z?"zh":"en";}document.documentElement.lang=l==="en"?"en":"zh-CN";document.documentElement.setAttribute("data-lang",l);document.documentElement.setAttribute("data-lang-auto",(q==="zh"||q==="en"||s==="zh"||s==="en")?"manual":"auto");}catch(e3){document.documentElement.setAttribute("data-lang","en");document.documentElement.lang="en";}})();</script>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Z-Studio">
-  <meta property="og:title" content="Z-Studio 推荐 · 一键传播">
-  <meta property="og:description" content="来自 Z-Studio 桌面端的一键传播页：查看方案截图、直达官网了解最新进展，并一键下载 Z-Studio 安装包或打开目标项目。">
+  <meta property="og:title" content="分享 · Z-Studio">
+  <meta property="og:description" content="Z-Studio 空白站点分享页：无预置下载内容。">
   <meta property="og:url" content="__SITE_ORIGIN__/share.html">
   <meta property="og:image" content="__SITE_ORIGIN__/assets/og-cover.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -91,80 +91,18 @@
 </header>
 
 <main>
-  <section class="page-hero" id="hero" hidden>
+  <section class="page-hero">
     <div class="wrap">
-      <div class="breadcrumb"><a href="/index.html">首页</a><i>/</i><span>推荐分享</span></div>
-      <span class="eyebrow" id="kindPill">Z-STUDIO · SHARE</span>
-      <h1 id="titleEl">正在打开分享…</h1>
-      <p id="summaryEl"></p>
-      <div class="detail-actions share-actions">
-        <a class="btn btn-primary" id="downloadBtn" href="https://github.com/PassByYou888/Z-Studio/releases/download/v2.15.0/ZStudio-Setup-2.15.0.exe" target="_blank" rel="noopener">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
-          <span>一键下载 Z-Studio 安装包</span>
-        </a>
-        <a class="btn btn-ghost" id="siteBtn" href="/index.html" target="_blank" rel="noopener">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 4 5.7 4 9s-1.4 6.4-4 9c-2.6-2.6-4-5.7-4-9s1.4-6.4 4-9z"/></svg>
-          <span>打开网站看详情</span>
-        </a>
-        <a class="btn btn-ghost" id="projectBtn" href="#" target="_blank" rel="noopener" hidden>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
-          <span>打开项目地址</span>
-        </a>
-        <button class="btn btn-ghost" id="copyBtn" type="button">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
-          <span>复制本页链接</span>
-        </button>
-      </div>
-      <div class="page-hero-meta share-meta">
-        <span class="meta-pill">Windows x64 原生桌面端</span>
-        <span class="meta-pill">Lazarus / FPC · 原生 LCL 界面</span>
-        <span class="meta-pill">截图由 Z-Studio 实时生成</span>
-      </div>
+      <div class="breadcrumb"><a href="index.html" data-zh="首页" data-en="Home">首页</a><i>/</i><span data-zh="推荐分享" data-en="Share">推荐分享</span></div>
+      <span class="eyebrow">Z-STUDIO · SHARE</span>
+      <h1 data-zh="分享" data-en="Share">分享</h1>
+      <p data-zh="这是空白站点的分享页，不包含任何预置下载内容。" data-en="This is the share page of an empty site and contains no preset download content.">这是空白站点的分享页，不包含任何预置下载内容。</p>
     </div>
   </section>
-
-  <section class="section section-paper share-section" id="lower" hidden>
-    <div class="wrap share-grid">
-      <div class="share-main">
-        <div class="share-shot-card" id="shotCard" hidden>
-          <div class="share-shot-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="share-shot-label" id="shotLabel">Z-STUDIO LIVE CAPTURE</span></div>
-          <div class="share-shot-body" id="shotBody">
-            <div class="share-shimmer" id="shimmer"></div>
-            <img id="shotImg" alt="Z-Studio 分享截图" loading="eager">
-            <div class="share-shot-empty">本次分享未附带截图，可打开网站查看项目图库与真实界面。</div>
-          </div>
-        </div>
-      </div>
-      <aside class="share-side">
-        <div class="share-card">
-          <div class="share-card-head">
-            <h2>网站实时进展</h2>
-            <a href="/updates.html">查看全部动态 →</a>
-          </div>
-          <div class="share-live-list" id="liveList"><div class="share-live-fallback">正在读取最新进展…</div></div>
-        </div>
-        <div class="share-card">
-          <div class="share-card-head">
-            <h2>关于 Z-Studio</h2>
-            <a href="/zstudio.html">了解本机工作台 →</a>
-          </div>
-          <ul class="share-about-list">
-            <li><span class="share-about-num">1</span><span><b>一个入口，装下 Z 系项目。</b>把开源仓库、Demo、模型、知识、站点项目与更新动态统一进本地数据库。</span></li>
-            <li><span class="share-about-num">2</span><span><b>一键下载、一键运行。</b>Windows 原生桌面端，自动发现本机就绪 Demo，支持后台下载、进度提示与一键启动。</span></li>
-            <li><span class="share-about-num">3</span><span><b>截图真实，信息实时。</b>截图由桌面端在点击“一键传播”时生成；本页进展实时读取自站点。</span></li>
-          </ul>
-        </div>
-      </aside>
-    </div>
-  </section>
-
-  <section class="section section-paper share-section" id="errorBox" hidden>
+  <section class="section section-tight section-paper">
     <div class="wrap">
-      <div class="share-error">
-        <h2 id="errorTitle">分享内容不可用</h2>
-        <p id="errorText">这个分享链接可能已失效，或分享编号不正确。</p>
-        <a class="btn btn-primary" href="/index.html">打开 Z-Studio 官网</a>
-      </div>
+      
+      <div style="padding:56px 0;text-align:center;color:var(--muted);font-size:15px;line-height:1.8" data-zh="当前为空白站点，暂无内容。站点管理员可自行添加。" data-en="This is an empty site. Nothing has been added yet. The site owner can add content here.">当前为空白站点，暂无内容。站点管理员可自行添加。</div>
     </div>
   </section>
 </main>
@@ -205,152 +143,6 @@
 </footer>
 
 <div class="share-toast" id="toast" role="status" aria-live="polite"></div>
-<script>
-(function(){
-  var $ = function(id){ return document.getElementById(id); };
-  var id = '';
-  try { id = new URLSearchParams(location.search).get('id') || ''; } catch(e) {}
-  var toastTimer = null;
-  function toast(msg){
-    var el = $('toast');
-    el.textContent = msg;
-    el.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 2200);
-  }
-  function safeHttp(url){
-    try { var u = new URL(url, location.href); return (u.protocol === 'http:' || u.protocol === 'https:') ? u.href : ''; } catch(e){ return ''; }
-  }
-  function safeSite(url){
-    if (!url) return '';
-    if (/^\/(?!\/)/.test(url)) return url;
-    return /^https?:\/\//i.test(url) ? url : '';
-  }
-  function showError(title, text){
-    $('hero').hidden = true; $('shotCard').hidden = true; $('lower').hidden = true;
-    $('errorBox').hidden = false;
-    $('errorTitle').textContent = title;
-    $('errorText').textContent = text;
-  }
-  function fmtTime(v){
-    if (!v) return '';
-    var d = new Date(v);
-    if (isNaN(d.getTime())) return String(v).slice(0, 16);
-    var p = function(n){ return n < 10 ? '0' + n : '' + n; };
-    return d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
-  }
-  function renderLive(items, fallbackHeadline){
-    var box = $('liveList');
-    box.textContent = '';
-    var list = Array.isArray(items) ? items.slice(0, 4) : [];
-    if (!list.length) {
-      var d = document.createElement('div');
-      d.className = 'share-live-fallback';
-      d.textContent = fallbackHeadline ? ('最新进展：' + fallbackHeadline) : '官网持续更新中，点击“查看全部动态”了解最新进展。';
-      box.appendChild(d);
-      return;
-    }
-    list.forEach(function(it){
-      if (!it || typeof it !== 'object') return;
-      var a = document.createElement('a');
-      a.className = 'share-live-item';
-      var href = safeSite(it.link) || safeSite(it.url) || '/updates.html';
-      a.href = href;
-      if (/^https?:/i.test(href)) { a.target = '_blank'; a.rel = 'noopener'; }
-      var bullet = document.createElement('span'); bullet.className = 'share-live-bullet';
-      var main = document.createElement('div');
-      var title = document.createElement('div'); title.className = 'share-live-title';
-      var rawTitle = String(it.title || it.title_en || it.text || '站点动态');
-      title.textContent = rawTitle.length > 76 ? rawTitle.slice(0, 76) + '…' : rawTitle;
-      var meta = document.createElement('div'); meta.className = 'share-live-meta';
-      if (it.tag) { var tag = document.createElement('span'); tag.className = 'share-live-tag'; tag.textContent = String(it.tag); meta.appendChild(tag); }
-      if (it.time) { var tm = document.createElement('span'); tm.textContent = fmtTime(it.time); meta.appendChild(tm); }
-      main.appendChild(title); main.appendChild(meta);
-      a.appendChild(bullet); a.appendChild(main);
-      box.appendChild(a);
-    });
-  }
-  function loadLive(fallbackHeadline){
-    fetch('/api/site/live.json', { cache: 'no-store' })
-      .then(function(r){ return r.ok ? r.json() : null; })
-      .then(function(data){
-        var items = data && Array.isArray(data.items) ? data.items : [];
-        renderLive(items, fallbackHeadline);
-      })
-      .catch(function(){ renderLive([], fallbackHeadline); });
-  }
-  function main(){
-    if (!/^[a-f0-9]{16}$/.test(id)) {
-      showError('分享链接不完整', '请确认链接中包含完整的分享编号（?id=…）。');
-      return;
-    }
-    $('hero').hidden = false;
-    $('shotCard').hidden = false;
-    $('lower').hidden = false;
-    fetch('/api/share/item/' + id, { cache: 'no-store' })
-      .then(function(r){ return r.json().then(function(j){ return { ok: r.ok, data: j }; }); })
-      .then(function(res){
-        if (!res.ok || !res.data || !res.data.ok) throw new Error((res.data && res.data.message) || '分享不存在或已过期');
-        var it = res.data;
-        document.title = it.title + ' · Z-Studio 推荐';
-        var desc = document.querySelector('meta[name="description"]');
-        if (desc && it.summary) desc.setAttribute('content', it.summary);
-        $('kindPill').textContent = (it.kindLabel || 'Z-Studio 推荐') + ' · 来自 Z-Studio 一键传播';
-        $('titleEl').textContent = it.title || 'Z-Studio 推荐';
-        $('summaryEl').textContent = it.summary || '来自 Z 系开源项目与工具库的本地体验推荐。';
-        $('shotLabel').textContent = 'Z-STUDIO LIVE CAPTURE · ' + (it.kindLabel || it.kind || 'SHARE') + ' · ' + fmtTime(it.createdAt);
-        var dl = $('downloadBtn');
-        dl.href = safeHttp(it.zstudioUrl) || 'https://github.com/PassByYou888/Z-Studio/releases/download/v2.15.0/ZStudio-Setup-2.15.0.exe';
-        dl.setAttribute('download', 'ZStudio-Setup-2.15.0.exe');
-        dl.addEventListener('click', function(){
-          try {
-            var ev = { type: 'download_click', path: '/share.html', title: document.title || '', tag: 'a', section: 'share', text: '下载 Z-Studio', data: { item: 'zstudio', channel: 'share', share_id: id } };
-            var body = JSON.stringify({ events: [ev] });
-            if (navigator.sendBeacon) navigator.sendBeacon('/api/visitor/event', new Blob([body], { type: 'application/json' }));
-            else fetch('/api/visitor/event', { method: 'POST', credentials: 'same-origin', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: body }).catch(function(){});
-          } catch(e) {}
-        });
-        var site = $('siteBtn');
-        site.href = safeHttp(it.siteUrl) || '/zstudio.html';
-        var proj = $('projectBtn');
-        var projectUrl = safeHttp(it.projectUrl);
-        if (projectUrl) {
-          proj.hidden = false;
-          proj.href = projectUrl;
-        }
-        var body = $('shotBody');
-        var img = $('shotImg');
-        var shimmer = $('shimmer');
-        if (it.hasImage && it.imageUrl) {
-          img.onload = function(){ if (shimmer) shimmer.remove(); };
-          img.onerror = function(){ if (shimmer) shimmer.remove(); body.classList.add('no-image'); };
-          img.src = it.imageUrl;
-          img.alt = it.title + ' · Z-Studio 实机截图';
-          body.classList.remove('no-image');
-        } else {
-          if (shimmer) shimmer.remove();
-          body.classList.add('no-image');
-        }
-        $('copyBtn').addEventListener('click', function(){
-          var done = function(){ toast('已复制分享链接，可直接发给朋友'); };
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(location.href).then(done).catch(function(){
-              try { var t = document.createElement('textarea'); t.value = location.href; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); done(); } catch(e){ toast('复制失败，请手动复制地址栏链接'); }
-            });
-          } else {
-            try { var t = document.createElement('textarea'); t.value = location.href; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); done(); } catch(e){ toast('复制失败，请手动复制地址栏链接'); }
-          }
-        });
-        loadLive(it.opsHeadline || '');
-      })
-      .catch(function(err){
-        showError('分享内容不可用', (err && err.message) || '这个分享链接可能已失效，请访问网站首页了解更多。');
-      });
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', main);
-  else main();
-})();
-</script>
 <script src="/assets/i18n-en.js?v=20261227z69" defer></script>
 <script src="/assets/site.js?v=20261227z69" defer></script>
 <script src="/assets/zsite-user.js?v=20261227z69" defer></script>

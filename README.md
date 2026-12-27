@@ -197,7 +197,7 @@ scripts\build-binaries.cmd
 
 <img src="docs/screenshots/16-search.jpg" alt="搜索页" width="720">
 
-**平台技术**
+**平台技术（空白模板）**
 
 <img src="docs/screenshots/12-platform.jpg" alt="平台技术" width="720">
 
@@ -217,15 +217,15 @@ scripts\build-binaries.cmd
 
 <img src="docs/screenshots/15-submission.jpg" alt="用户投稿" width="720">
 
-**截图走廊**
+**截图走廊（空白状态）**
 
 <img src="docs/screenshots/25-corridor.jpg" alt="截图走廊" width="720">
 
-**Z-Studio 页面**
+**Z-Studio 页面（空白模板）**
 
 <img src="docs/screenshots/26-zstudio.jpg" alt="Z-Studio 页面" width="720">
 
-**Z-AgentHub 页面**
+**Z-AgentHub 页面（空白模板）**
 
 <img src="docs/screenshots/27-zagenthub.jpg" alt="Z-AgentHub 页面" width="720">
 
