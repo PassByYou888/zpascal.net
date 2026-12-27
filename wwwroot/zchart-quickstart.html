@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Z-Chart 3 分钟快速上手教程与 FAQ</title>
+  <meta name="description" content="Z-Chart Windows x64 体验包快速上手教程：下载与 SHA-256 校验、运行 285 十一宫格演示、296 ScriptChart 改 CSV 出图、源码编译备选与常见问题 FAQ。">
+  <link rel="canonical" href="__SITE_ORIGIN__/zchart-quickstart.html">
+  <meta name="theme-color" content="#0c1210" id="theme-color-meta">
+  <script>(function(){try{var k="zstudio-theme",t=localStorage.getItem(k);if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();(function(){try{var q=new URLSearchParams(location.search).get("lang"),s=null;try{s=localStorage.getItem("zstudio-lang");}catch(e0){}var l=null;if(q==="zh"||q==="en"){l=q;try{localStorage.setItem("zstudio-lang",l);}catch(e1){}}else if(s==="zh"||s==="en"){l=s;}else{var p="";try{p=(navigator.languages&&navigator.languages.length&&navigator.languages[0])||navigator.language||"";}catch(e2){}p=String(p||"").toLowerCase().replace(/_/g,"-");var z=p==="zh"||p==="zh-cn"||p==="zh-hans"||p.indexOf("zh-hans-")===0||p==="zh-sg"||p==="zh-my";l=z?"zh":"en";}document.documentElement.lang=l==="en"?"en":"zh-CN";document.documentElement.setAttribute("data-lang",l);document.documentElement.setAttribute("data-lang-auto",(q==="zh"||q==="en"||s==="zh"||s==="en")?"manual":"auto");}catch(e3){document.documentElement.setAttribute("data-lang","en");document.documentElement.lang="en";}})();</script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Z-Studio">
+  <meta property="og:title" content="Z-Chart 3 分钟快速上手教程与 FAQ">
+  <meta property="og:description" content="Z-Chart Windows x64 体验包快速上手教程：下载与 SHA-256 校验、运行 285 十一宫格演示、296 ScriptChart 改 CSV 出图、源码编译备选与常见问题 FAQ。">
+  <meta property="og:url" content="__SITE_ORIGIN__/zchart-quickstart.html">
+  <meta property="og:image" content="__SITE_ORIGIN__/assets/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css?v=20261227z69">
+  <link rel="stylesheet" href="assets/distribution.css?v=20261227z69">
+  <style>
+    .guide-content { max-width: 1020px; }
+    .guide-content .detail-block + .info-panel { margin-top: 20px; }
+    .guide-content .info-panel + .info-panel { margin-top: 14px; }
+    .guide-content pre { margin: 14px 0 0; padding: 16px 18px; background: var(--ink); color: #e9f1ec; border-radius: 12px; overflow-x: auto; font-size: 13px; line-height: 1.7; }
+    .guide-content code { font-family: var(--mono); }
+    .guide-steps > li pre { max-width: 100%; }
+    .guide-content .live-table-wrap { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .guide-content p code, .guide-content li code { padding: 2px 6px; border-radius: 6px; background: rgba(127,145,135,.14); font-size: 0.92em; word-break: break-all; }
+    .guide-content .info-panel p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.85; }
+    .guide-content .info-panel p + p { margin-top: 10px; }
+    .guide-steps { counter-reset: gstep; list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .guide-steps > li { position: relative; min-width: 0; overflow-wrap: anywhere; padding: 16px 18px 16px 58px; background: var(--white); border: 1px solid var(--line); border-radius: 14px; font-size: 14px; line-height: 1.8; color: var(--text-2); }
+    .guide-steps > li::before { counter-increment: gstep; content: counter(gstep); position: absolute; left: 18px; top: 16px; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: var(--accent); font-family: var(--mono); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+    .guide-steps > li b { color: var(--text); }
+    .guide-shots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 22px; }
+    .guide-shots figure { margin: 0; background: var(--white); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+    .guide-shots img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #0d1512; }
+    .guide-shots figcaption { padding: 10px 12px 12px; font-size: 12.5px; line-height: 1.55; color: var(--muted); }
+    .guide-content details.info-panel { padding: 0; overflow: hidden; }
+    .guide-content details.info-panel summary { cursor: pointer; padding: 18px 22px; font-weight: 600; font-size: 15px; color: var(--text); list-style: none; display: flex; gap: 10px; align-items: flex-start; }
+    .guide-content details.info-panel summary::-webkit-details-marker { display: none; }
+    .guide-content details.info-panel summary::before { content: "+"; color: var(--jade); font-family: var(--mono); font-weight: 700; flex: 0 0 auto; }
+    .guide-content details.info-panel[open] summary::before { content: "−"; }
+    .guide-content details.info-panel .faq-a { padding: 0 22px 20px 44px; color: var(--muted); font-size: 14px; line-height: 1.85; }
+    .guide-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
+    .guide-links a { display: block; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); color: var(--text); text-decoration: none; font-size: 14px; line-height: 1.6; }
+    .guide-links a:hover { border-color: var(--jade); color: var(--jade); }
+    @media (max-width: 1020px) { .guide-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 620px) { .guide-shots, .guide-links { grid-template-columns: 1fr; } .guide-content details.info-panel summary { padding: 16px; } .guide-content details.info-panel .faq-a { padding: 0 16px 18px 38px; } }
+  </style>
+  <link rel="stylesheet" href="assets/content-hub.css?v=20261227z69">
+<link rel="stylesheet" href="assets/content-auto.css?v=20261227z69">
+  <link rel="stylesheet" href="/assets/zsite-user.css?v=20261227z69">
+  <link rel="alternate" type="application/rss+xml" title="Z-Studio RSS 2.0" href="/rss.xml">
+  <link rel="alternate" type="application/atom+xml" title="Z-Studio Atom 1.0" href="/feed.xml">
+  <link rel="alternate" type="application/feed+json" title="Z-Studio JSON Feed" href="/feed.json">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/index.html" aria-label="Z-Studio 首页">
+      <span class="brand-mark">Z</span>
+      <span class="brand-text"><strong>Z-Studio</strong><span>Z 系软件能力平台</span></span>
+    </a>
+    <nav class="main-nav" id="main-nav" aria-label="主导航"><a href="/index.html">首页</a><a href="/updates.html">动态</a><a href="/corridor.html">截图走廊</a><a href="/profile.html">我的关注</a><a href="/forum/">论坛</a><a href="/about.html">关于</a><a href="/im.html">消息</a></nav>
+    <div class="header-tools">
+      <form class="header-search" data-global-search action="/search.html" method="get" role="search" autocomplete="off"><svg class="header-search-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" name="q" placeholder="搜索项目 / 论坛 / 通知…" aria-label="全站搜索：项目、论坛、通知" data-global-search-input data-ph-zh="搜索项目 / 论坛 / 通知…" data-ph-en="Search projects, forum, notices…"><button class="header-search-go" type="submit">搜索</button><button class="header-search-toggle" type="button" data-global-search-toggle aria-label="打开全站搜索"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><div class="header-search-panel" data-global-search-panel hidden></div></form>
+      <button class="lang-toggle" type="button" data-lang-toggle aria-label="切换中文 / English" title="中文 / English">EN</button>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换暗色或浅色主题" title="切换明暗主题">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 8.5 8.5 0 1 0 20.5 14.5z"/></svg>
+      </button>
+      <button class="menu-toggle" type="button" aria-label="打开导航" aria-controls="main-nav" aria-expanded="false"></button>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="breadcrumb"><a href="index.html">首页</a><i>/</i><a href="capabilities.html"><span data-zh="能力目录" data-en="Capabilities">能力目录</span></a><i>/</i><a href="capabilities.html">Z-Chart</a><i>/</i><span data-zh="快速上手与 FAQ" data-en="Quickstart &amp; FAQ">快速上手与 FAQ</span></div>
+      <span class="eyebrow">Z-CHART QUICKSTART &amp; FAQ</span>
+      <h1 data-zh="Z-Chart 快速上手：3 分钟跑起第一张图" data-en="Z-Chart quickstart: your first chart in 3 minutes">Z-Chart 快速上手：3 分钟跑起第一张图</h1>
+      <p data-zh="本页是 Z-Chart 的中英双语快速上手教程与常见问题。Windows x64 体验包已通过干净目录验证并发布到 GitHub Release v1.0.0；快速包同时提供 __SITE_HOST__ 站内镜像、GitHub Releases、Gitee Releases 三套一键直链，本页与能力页均提供下载入口与 SHA-256 校验；按下面三步即可运行 285 十一宫格演示，也可以改 CSV 数据出图，或从源码编译。" data-en="This is the bilingual quickstart tutorial and FAQ for Z-Chart. The Windows x64 experience packages are verified in clean directories and published to GitHub Release v1.0.0; the quick-start bundle is also available through three one-click channels: __SITE_HOST__ site mirror, GitHub Releases and Gitee Releases, with download links and SHA-256 checksums on this page and the capability page. Follow the three steps below to run the 285 dashboard demo, edit CSV data, or build from source.">本页是 Z-Chart 的中英双语快速上手教程与常见问题。Windows x64 体验包已通过干净目录验证并发布到 GitHub Release v1.0.0；快速包同时提供 __SITE_HOST__ 站内镜像、GitHub Releases、Gitee Releases 三套一键直链，本页与能力页均提供下载入口与 SHA-256 校验；按下面三步即可运行 285 十一宫格演示，也可以改 CSV 数据出图，或从源码编译。</p>
+    </div>
+  </section>
+  <section class="detail-section section-paper guide-content">
+    <div class="wrap">
+      <div class="detail-block">
+        <div class="section-kicker">01 / AT A GLANCE <b data-zh="先看结论" data-en="The short version">先看结论</b></div>
+        <h2 data-zh="谁适合用、现在是什么状态" data-en="Who it is for and what state it is in">谁适合用、现在是什么状态</h2>
+        <p data-zh="Z-Chart 是纯 Object Pascal 图表与可视化引擎，覆盖折线、面积、柱状、环形、仪表盘、财务图与 3D 图表，支持 LCL / VCL 桌面程序与脚本图表。" data-en="Z-Chart is a pure Object Pascal charting and visualisation engine covering line, area, bar, doughnut, gauge, financial and 3D charts, for LCL / VCL desktop apps and scripted charts.">Z-Chart 是纯 Object Pascal 图表与可视化引擎，覆盖折线、面积、柱状、环形、仪表盘、财务图与 3D 图表，支持 LCL / VCL 桌面程序与脚本图表。</p>
+      </div>
+      <div class="highlight-grid">
+        <div class="highlight-card"><span class="h-num">01</span><p data-zh="适合谁：Delphi / Lazarus 桌面开发者，希望在原生程序里直接画图，不引入浏览器控件；也适合上位机监控看板、检测软件报表与桌面工具 2D / 3D 可视化。" data-en="Who: Delphi / Lazarus desktop developers who want native charts without embedding a browser control, including host-machine dashboards, inspection-software reports and 2D/3D desktop visualisation.">适合谁：Delphi / Lazarus 桌面开发者，希望在原生程序里直接画图，不引入浏览器控件；也适合上位机监控看板、检测软件报表与桌面工具 2D / 3D 可视化。</p></div>
+        <div class="highlight-card"><span class="h-num">02</span><p data-zh="已验证环境：Windows x64；Delphi 37（Studio 37.0）或 Lazarus 4.8 / FPC 3.2.2；依赖都在仓库 src/ 与 dep/；许可 GPL-3.0-or-later。" data-en="Verified environment: Windows x64; Delphi 37 (Studio 37.0) or Lazarus 4.8 / FPC 3.2.2; dependencies ship in src/ and dep/; GPL-3.0-or-later.">已验证环境：Windows x64；Delphi 37（Studio 37.0）或 Lazarus 4.8 / FPC 3.2.2；依赖都在仓库 src/ 与 dep/；许可 GPL-3.0-or-later。</p></div>
+        <div class="highlight-card"><span class="h-num">03</span><p data-zh="最快路径：下载约 11.7 MB 快速包 → 在 PowerShell 校验 SHA-256 → 解压运行 _285_Chart_Dashboard.exe。" data-en="Fastest path: download the ~11.7 MB quick-start bundle, verify its SHA-256 in PowerShell, then unzip and run _285_Chart_Dashboard.exe.">最快路径：下载约 11.7 MB 快速包 → 在 PowerShell 校验 SHA-256 → 解压运行 _285_Chart_Dashboard.exe。</p></div>
+      </div>
+      <div class="info-panel">
+        <h3 data-zh="当前发布状态（2026-12-24 核实）" data-en="Current release status (verified 2026-12-24)">当前发布状态（2026-12-24 核实）</h3>
+        <ul class="detail-list">
+          <li><span data-zh="体验包已通过干净 Windows 目录验证：18/18 台预编译 exe 以 --mode=raster --theme=learn --auto=6 运行均为 exit 0 / ok=true，耗时约 2.5–3.3 秒；仅 Windows x64 验证。" data-en="The experience packages passed clean Windows-directory verification: 18/18 prebuilt exes ran --mode=raster --theme=learn --auto=6 with exit 0 / ok=true in about 2.5–3.3 seconds; Windows x64 is the only verified platform.">体验包已通过干净 Windows 目录验证：18/18 台预编译 exe 以 --mode=raster --theme=learn --auto=6 运行均为 exit 0 / ok=true，耗时约 2.5–3.3 秒；仅 Windows x64 验证。</span></li>
+          <li><span data-zh="快速包 11,672,201 B 已提供 __SITE_HOST__ 站内镜像、GitHub Releases、Gitee Releases 三套一键直链（同一文件、同一 SHA-256），全集包 210,203,220 B 在 GitHub Release 页面与 Gitee Release 页面提供；能力页提供下载入口与校验值，本页与能力页提供首次成功登记。" data-en="The quick-start bundle (11,672,201 B) is available through three one-click channels: __SITE_HOST__ site mirror, GitHub Releases and Gitee Releases (same file, same SHA-256); the full bundle (210,203,220 B) is available on the GitHub Release page and Gitee Release page. The capability page provides download links and checksums, and both this page and the capability page offer a first-success self-report.">快速包 11,672,201 B 已提供 __SITE_HOST__ 站内镜像、GitHub Releases、Gitee Releases 三套一键直链（同一文件、同一 SHA-256），全集包 210,203,220 B 在 GitHub Release 页面与 Gitee Release 页面提供；能力页提供下载入口与校验值，本页与能力页提供首次成功登记。</span></li>
+          <li><span data-zh="两个 zip 包内只有预编译 exe、数据与参考截图，不含源码；需要源码或自行编译请走下方“从源码编译”。" data-en="Both zip packages contain only prebuilt exes, data and reference screenshots — no source. For source or custom builds, see Build from source below.">两个 zip 包内只有预编译 exe、数据与参考截图，不含源码；需要源码或自行编译请走下方“从源码编译”。</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="detail-section section-white guide-content" id="start">
+    <div class="wrap">
+      <div class="detail-block">
+        <div class="section-kicker">02 / QUICK START <b data-zh="三步上手" data-en="Three steps">三步上手</b></div>
+        <h2 data-zh="下载、校验、运行 285 十一宫格" data-en="Download, verify and run the 285 dashboard">下载、校验、运行 285 十一宫格</h2>
+        <p data-zh="最短路径是下载 Windows x64 预编译体验包，不需要先装 Lazarus 或 Delphi。快速包约 11.7 MB，内置 285 十一宫格演示；全集包约 210 MB，内置 18 台演示。" data-en="The shortest path is the prebuilt Windows x64 package — no Lazarus or Delphi installation needed. The quick-start bundle (~11.7 MB) includes demo 285, the eleven-chart dashboard; the full bundle (~210 MB) includes 18 demos.">最短路径是下载 Windows x64 预编译体验包，不需要先装 Lazarus 或 Delphi。快速包约 11.7 MB，内置 285 十一宫格演示；全集包约 210 MB，内置 18 台演示。</p>
+      </div>
+      <div class="info-panel" id="download-channels" style="margin-top:18px">
+        <h3 data-zh="三套一键下载通道（任选其一，点击即下载）" data-en="Three one-click download channels (pick any, click to download)">三套一键下载通道（任选其一，点击即下载）</h3>
+        <p style="margin:0 0 12px;color:var(--muted);font-size:14px;line-height:1.8" data-zh="同一个快速包（11.7 MB，SHA-256 完全一致）提供三套直链，国内网络任选其一点击即可下载，无需跳转仓库或自行寻找附件。" data-en="The same quick-start bundle (11.7 MB, identical SHA-256) is available on three direct channels; click any one to download immediately with no need to browse a repository or hunt for assets.">同一个快速包（11.7 MB，SHA-256 完全一致）提供三套直链，国内网络任选其一点击即可下载，无需跳转仓库或自行寻找附件。</p>
+        <p style="display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 0">
+          <a class="btn btn-primary" href="https://github.com/PassByYou888/Z-Chart/releases/download/v1.0.0/zchart-quickstart-win64-v1.0.0.zip" target="_blank" rel="noopener" data-dl-channel="zpascal"><span data-zh="GitHub Releases 下载（推荐）" data-en="GitHub Releases download (recommended)">GitHub Releases 下载（推荐）</span></a>
+          <a class="btn btn-ghost" style="color:var(--text);border-color:var(--line);background:transparent" href="https://github.com/PassByYou888/Z-Chart/releases/download/v1.0.0/zchart-quickstart-win64-v1.0.0.zip" target="_blank" rel="noopener" data-dl-channel="github"><span data-zh="GitHub Releases 下载" data-en="GitHub Releases download">GitHub Releases 下载</span></a>
+          <a class="btn btn-ghost" style="color:var(--text);border-color:var(--line);background:transparent" href="https://gitee.com/passbyyou888/Z-Chart/releases/download/v1.0.0/zchart-quickstart-win64-v1.0.0.zip" target="_blank" rel="noopener" data-dl-channel="gitee"><span data-zh="Gitee Releases 下载" data-en="Gitee Releases download">Gitee Releases 下载</span></a>
+        </p>
+        <p style="margin:12px 0 0;color:var(--muted);font-size:13px;line-height:1.8"><span data-zh="校验清单同样三套直链：" data-en="Checksum list also has three direct links:">校验清单同样三套直链：</span><a href="https://github.com/PassByYou888/Z-Chart/releases/download/v1.0.0/SHA256SUMS.txt" target="_blank" rel="noopener" style="color:var(--jade)">GitHub</a> · <a href="https://github.com/PassByYou888/Z-Chart/releases/download/v1.0.0/SHA256SUMS.txt" target="_blank" rel="noopener" style="color:var(--jade)">GitHub</a> · <a href="https://gitee.com/passbyyou888/Z-Chart/releases/download/v1.0.0/SHA256SUMS.txt" target="_blank" rel="noopener" style="color:var(--jade)">Gitee</a></p>
+      </div>
+
+      <ol class="guide-steps">
+        <li><b data-zh="下载" data-en="Download">下载</b>：<span data-zh="快速包（11.7 MB）提供三套一键直链，任选其一即可：GitHub Releases / Gitee Releases、GitHub Releases、Gitee Releases。" data-en="The quick-start bundle (11.7 MB) has three one-click direct links — pick any: __SITE_HOST__ site mirror (recommended in China), GitHub Releases or Gitee Releases.">快速包（11.7 MB）提供三套一键直链，任选其一即可：GitHub Releases / Gitee Releases、GitHub Releases、Gitee Releases。</span> <a href="https://github.com/PassByYou888/Z-Chart/releases/download/v1.0.0/zchart-quickstart-win64-v1.0.0.zip" target="_blank" rel="noopener">站内镜像</a> · <a href="https://github.com/PassByYou888/Z-Chart/releases/download/v1.0.0/zchart-quickstart-win64-v1.0.0.zip" target="_blank" rel="noopener">GitHub Releases</a> · <a href="https://gitee.com/passbyyou888/Z-Chart/releases/download/v1.0.0/zchart-quickstart-win64-v1.0.0.zip" target="_blank" rel="noopener">Gitee Releases</a> · <a href="capabilities.html#quickstart"><span data-zh="校验值与能力页下载入口" data-en="Checksums and capability page downloads">校验值与能力页下载入口</span></a></li>
+        <li><b data-zh="校验" data-en="Verify">校验</b>：<span data-zh="在 Windows PowerShell 运行 Get-FileHash，与下表 SHA-256 或 SHA256SUMS.txt 一致后再解压。" data-en="Run Get-FileHash in Windows PowerShell and compare with the SHA-256 table below or SHA256SUMS.txt before unzipping.">在 Windows PowerShell 运行 Get-FileHash，与下表 SHA-256 或 SHA256SUMS.txt 一致后再解压。</span>
+          <pre data-no-i18n><code>Get-FileHash .\zchart-quickstart-win64-v1.0.0.zip -Algorithm SHA256</code></pre>
+        </li>
+        <li><b data-zh="运行" data-en="Run">运行</b>：<span data-zh="解压后运行 demo 目录下的 _285_Chart_Dashboard.exe；无人值守 / 出图模式可加参数 --mode=raster --theme=learn --auto=6（--auto 指帧数，不是秒数）。" data-en="After unzipping, run _285_Chart_Dashboard.exe under the demo folder; for unattended rendering add --mode=raster --theme=learn --auto=6 (--auto is frames, not seconds).">解压后运行 demo 目录下的 _285_Chart_Dashboard.exe；无人值守 / 出图模式可加参数 --mode=raster --theme=learn --auto=6（--auto 指帧数，不是秒数）。</span></li>
+      </ol>
+      <div class="live-table-wrap" style="margin-top:20px">
+        <table class="live-table">
+          <thead><tr>
+            <th data-zh="包" data-en="Package">包</th>
+            <th data-zh="大小" data-en="Size">大小</th>
+            <th data-zh="内容" data-en="Contents">内容</th>
+            <th>SHA-256</th>
+          </tr></thead>
+          <tbody>
+            <tr>
+              <td><span style="color:var(--jade);word-break:break-all">zchart-quickstart-win64-v1.0.0.zip</span><br><span style="color:var(--muted);font-size:12px" data-zh="快速包 · 三套一键直链" data-en="Quick-start bundle · three one-click direct links">快速包 · 三套一键直链</span><br><a href="https://github.com/PassByYou888/Z-Chart/releases/download/v1.0.0/zchart-quickstart-win64-v1.0.0.zip" target="_blank" rel="noopener" style="color:var(--jade)">站内镜像</a> · <a href="https://github.com/PassByYou888/Z-Chart/releases/download/v1.0.0/zchart-quickstart-win64-v1.0.0.zip" target="_blank" rel="noopener" style="color:var(--jade)">GitHub</a> · <a href="https://gitee.com/passbyyou888/Z-Chart/releases/download/v1.0.0/zchart-quickstart-win64-v1.0.0.zip" target="_blank" rel="noopener" style="color:var(--jade)">Gitee</a></td>
+              <td>11,672,201 B</td>
+              <td data-zh="快速包：含 285 十一宫格演示" data-en="Quick-start bundle: includes demo 285 dashboard">快速包：含 285 十一宫格演示</td>
+              <td style="word-break:break-all;font-family:var(--mono);font-size:12px">eccce70075b0a2944390bf05d9ed9dca13fd0fd9e1c103c132554e7915e89371</td>
+            </tr>
+            <tr>
+              <td><span style="color:var(--jade);word-break:break-all">zchart-demos-win64-v1.0.0.zip</span><br><span style="color:var(--muted);font-size:12px" data-zh="全集包：请在 Release 页面获取（不提供单链直下，避免单通道）" data-en="Full bundle: get it from the Release pages (no single-channel direct link)">全集包：请在 Release 页面获取（不提供单链直下，避免单通道）</span><br><a href="https://github.com/PassByYou888/Z-Chart/releases/tag/v1.0.0" target="_blank" rel="noopener" style="color:var(--jade)">GitHub Release 页面</a> · <a href="https://gitee.com/passbyyou888/Z-Chart/releases/tag/v1.0.0" target="_blank" rel="noopener" style="color:var(--jade)">Gitee Release 页面</a></td>
+              <td>210,203,220 B</td>
+              <td data-zh="全集包：含 18 台预编译演示（GitHub 为单 zip；Gitee 为 4 个分卷）" data-en="Full bundle: 18 prebuilt demos (single zip on GitHub; four split volumes on Gitee)">全集包：含 18 台预编译演示（GitHub 为单 zip；Gitee 为 4 个分卷）</td>
+              <td style="word-break:break-all;font-family:var(--mono);font-size:12px">47a64f98a3f6c4ca48c21bc1181c61ef4cff796d2225f1aa4902aa555de41a39</td>
+            </tr>
+            <tr>
+              <td><span style="color:var(--jade)">SHA256SUMS.txt</span><br><span style="color:var(--muted);font-size:12px" data-zh="校验清单 · 三套一键直链" data-en="Checksum list · three one-click direct links">校验清单 · 三套一键直链</span><br><a href="https://github.com/PassByYou888/Z-Chart/releases/download/v1.0.0/SHA256SUMS.txt" target="_blank" rel="noopener" style="color:var(--jade)">站内镜像</a> · <a href="https://github.com/PassByYou888/Z-Chart/releases/download/v1.0.0/SHA256SUMS.txt" target="_blank" rel="noopener" style="color:var(--jade)">GitHub</a> · <a href="https://gitee.com/passbyyou888/Z-Chart/releases/download/v1.0.0/SHA256SUMS.txt" target="_blank" rel="noopener" style="color:var(--jade)">Gitee</a></td>
+              <td>199 B</td>
+              <td data-zh="校验清单：与上面两个包对照" data-en="Checksum list: match against both bundles above">校验清单：与上面两个包对照</td>
+              <td style="font-family:var(--mono);font-size:12px">—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:14px;color:var(--muted);font-size:13.5px;line-height:1.8" data-zh="提示：体验包未做代码签名，Windows SmartScreen 提示未签名属预期；确认文件来自本页三套下载通道中的任一套（__SITE_HOST__ 站内镜像 / GitHub Releases / Gitee Releases）且校验和一致后，按本机开发者方式放行。" data-en="Note: the packages are unsigned; a Windows SmartScreen warning is expected. Confirm the file comes from any of the three download channels on this page (__SITE_HOST__ site mirror, GitHub Releases or Gitee Releases) and matches the checksum, then allow it as a local developer build.">提示：体验包未做代码签名，Windows SmartScreen 提示未签名属预期；确认文件来自本页三套下载通道中的任一套（__SITE_HOST__ 站内镜像 / GitHub Releases / Gitee Releases）且校验和一致后，按本机开发者方式放行。</p>
+      <div class="info-panel" id="first-success" style="margin-top:20px">
+        <h3 data-zh="跑通了？在这里登记首次成功" data-en="Got it running? Record your first success here">跑通了？在这里登记首次成功</h3>
+        <p style="margin:0 0 12px;color:var(--muted);font-size:14px;line-height:1.8" data-zh="如果已按上面三步跑出 285 十一宫格，点下面按钮登记。只记录匿名访客编号与时间，不上传文件或截图；这是自报登记，用来观察“3 分钟出图”的真实达成情况，不等于对运行结果的自动验证。" data-en="If you followed the three steps above and got the 285 eleven-chart dashboard running, click the button below to record it. Only an anonymous visitor ID and time are recorded; no files or screenshots are uploaded. This is a self-report that helps us measure real first successes — it is not automatic verification of the run.">如果已按上面三步跑出 285 十一宫格，点下面按钮登记。只记录匿名访客编号与时间，不上传文件或截图；这是自报登记，用来观察“3 分钟出图”的真实达成情况，不等于对运行结果的自动验证。</p>
+        <button class="btn btn-primary" type="button" data-first-success="zchart-quickstart"><span data-zh="我跑通了，登记首次成功" data-en="I got it running — record my first success">我跑通了，登记首次成功</span></button>
+      </div>
+    </div>
+  </section>
+  <section class="detail-section section-paper guide-content" id="csv">
+    <div class="wrap">
+      <div class="detail-block">
+        <div class="section-kicker">03 / SCRIPTCHART <b data-zh="改数据出图" data-en="Data-driven charts">改数据出图</b></div>
+        <h2 data-zh="改 CSV 数据，让图表跟着变（296 ScriptChart）" data-en="Edit CSV data and watch the chart update (296 ScriptChart)">改 CSV 数据，让图表跟着变（296 ScriptChart）</h2>
+        <p data-zh="296 ScriptChart 演示用脚本描述页面与图表。把数据文件放到 exe 同目录，改 CSV 数值后重跑即可看到图表更新。" data-en="Demo 296 ScriptChart describes pages and charts with a script. Put the data files next to the exe, edit the CSV values and rerun to see the chart update.">296 ScriptChart 演示用脚本描述页面与图表。把数据文件放到 exe 同目录，改 CSV 数值后重跑即可看到图表更新。</p>
+      </div>
+      <ol class="guide-steps">
+        <li><span data-zh="打开 demos/lazarus/_296_ScriptChart_Overview（Delphi 侧为 demos/delphi/ 同名目录）。" data-en="Open demos/lazarus/_296_ScriptChart_Overview (or the matching demos/delphi/ folder for Delphi).">打开 demos/lazarus/_296_ScriptChart_Overview（Delphi 侧为 demos/delphi/ 同名目录）。</span></li>
+        <li><span data-zh="把 data/ 下的 _296_ScriptChart_Overview_sales.csv 与 _296_ScriptChart_Overview_sales.chart 复制到 exe 同目录；否则 CSV 页与图表文档页读不到数据。" data-en="Copy _296_ScriptChart_Overview_sales.csv and _296_ScriptChart_Overview_sales.chart from data/ next to the exe; otherwise the CSV page and chart document page cannot read the data.">把 data/ 下的 _296_ScriptChart_Overview_sales.csv 与 _296_ScriptChart_Overview_sales.chart 复制到 exe 同目录；否则 CSV 页与图表文档页读不到数据。</span></li>
+        <li><span data-zh="修改 CSV 数值后重跑：.chart 脚本把“营收”画为柱、“目标”画为折线菱形，图表随之更新。" data-en="Edit the CSV values and rerun: the .chart script draws revenue as bars and target as a diamond-marked line, so the chart updates.">修改 CSV 数值后重跑：.chart 脚本把“营收”画为柱、“目标”画为折线菱形，图表随之更新。</span></li>
+      </ol>
+      <div class="info-panel" style="margin-top:20px">
+        <h3 data-zh="示例 CSV（4 行 2 序列，中文表头）" data-en="Sample CSV (4 rows, 2 series, CJK headers)">示例 CSV（4 行 2 序列，中文表头）</h3>
+        <pre data-no-i18n><code>季度,营收,目标
+Q1, 70, 66
+Q2, 66, 70
+Q3, 82, 78
+Q4, 95, 90</code></pre>
+        <p style="margin-top:14px" data-zh="批量导出：Delphi 296 使用 --snapshot-all &lt;目录&gt;，Lazarus 296 使用 --export-all=&lt;目录&gt;，可导出 14 页。" data-en="Batch export: Delphi 296 uses --snapshot-all &lt;dir&gt;; Lazarus 296 uses --export-all=&lt;dir&gt; to export the 14 pages.">批量导出：Delphi 296 使用 --snapshot-all &lt;目录&gt;，Lazarus 296 使用 --export-all=&lt;目录&gt;，可导出 14 页。</p>
+      </div>
+    </div>
+  </section>
+  <section class="detail-section section-white guide-content" id="source">
+    <div class="wrap">
+      <div class="detail-block">
+        <div class="section-kicker">04 / BUILD FROM SOURCE <b data-zh="源码编译备选" data-en="Fallback path">源码编译备选</b></div>
+        <h2 data-zh="从源码编译：Lazarus / Delphi 都可以" data-en="Build from source with Lazarus or Delphi">从源码编译：Lazarus / Delphi 都可以</h2>
+        <p data-zh="需要阅读或修改源码、或自行调整 Demo 时，用 git 获取仓库，不要直接下载 ZIP 快照——ZIP 只是静态快照，拿不到最新提交与后续修复，也看不出自己跑的是哪个版本。" data-en="When you need to read or change the source or tweak a demo, get the repository with git rather than a ZIP snapshot — a ZIP is static, lacks recent commits and fixes, and hides which version you are running.">需要阅读或修改源码、或自行调整 Demo 时，用 git 获取仓库，不要直接下载 ZIP 快照——ZIP 只是静态快照，拿不到最新提交与后续修复，也看不出自己跑的是哪个版本。</p>
+      </div>
+      <pre data-no-i18n><code>git clone https://github.com/PassByYou888/Z-Chart.git
+# Update an existing clone:
+git pull --ff-only</code></pre>
+      <ol class="guide-steps">
+        <li><span data-zh="仓库 demos/ 下共 35 台演示（编号 280–297：Delphi 17 台 + Lazarus 18 台）。建议从 280 Chart Overview（总览）、285 Chart Dashboard（十一宫格）、288 Chart AnalyticsLab（分析工作台）入手。" data-en="The repo contains 35 demos under demos/ (280–297: 17 Delphi + 18 Lazarus). Start with 280 Chart Overview, 285 Chart Dashboard (eleven small multiples) or 288 Chart AnalyticsLab.">仓库 demos/ 下共 35 台演示（编号 280–297：Delphi 17 台 + Lazarus 18 台）。建议从 280 Chart Overview（总览）、285 Chart Dashboard（十一宫格）、288 Chart AnalyticsLab（分析工作台）入手。</span></li>
+        <li><span data-zh="Lazarus 直接打开 .lpi，Delphi 打开 .dproj；把仓库 src/ 与 dep/ 加入编译器搜索路径（Lazarus 的 Other Unit Files，Delphi 的 DCC_UnitSearchPath）。" data-en="Open the .lpi in Lazarus or the .dproj in Delphi; add src/ and dep/ to the compiler search path (Lazarus: Other Unit Files; Delphi: DCC_UnitSearchPath).">Lazarus 直接打开 .lpi，Delphi 打开 .dproj；把仓库 src/ 与 dep/ 加入编译器搜索路径（Lazarus 的 Other Unit Files，Delphi 的 DCC_UnitSearchPath）。</span></li>
+        <li><span data-zh="发布基线为 Lazarus 4.8 / FPC 3.2.2 或 Delphi 37；297 Chart Camera Lab 仅存在于 Lazarus 套件；VCL 窗口与硬件 OpenGL 路径未在 35 台 Demo 中逐一覆盖。" data-en="The release baseline is Lazarus 4.8 / FPC 3.2.2 or Delphi 37; demo 297 Chart Camera Lab exists only in the Lazarus suite; VCL windows and the hardware OpenGL path are not exercised by all 35 demos.">发布基线为 Lazarus 4.8 / FPC 3.2.2 或 Delphi 37；297 Chart Camera Lab 仅存在于 Lazarus 套件；VCL 窗口与硬件 OpenGL 路径未在 35 台 Demo 中逐一覆盖。</span></li>
+      </ol>
+    </div>
+  </section>
+  <section class="detail-section section-paper guide-content" id="faq">
+    <div class="wrap">
+      <div class="detail-block">
+        <div class="section-kicker">05 / FAQ <b data-zh="常见问题" data-en="Frequently asked questions">常见问题</b></div>
+        <h2 data-zh="常见问题与报错" data-en="Common questions and errors">常见问题与报错</h2>
+        <p data-zh="以下回答只引用仓库 README、Release v1.0.0 与 2026-12-24 运营记录；不确定的内容如实标注，以复测为准。" data-en="These answers cite only the repository README, Release v1.0.0 and 2026-12-24 operations records; anything unconfirmed is marked and retest is authoritative.">以下回答只引用仓库 README、Release v1.0.0 与 2026-12-24 运营记录；不确定的内容如实标注，以复测为准。</p>
+      </div>
+      <div style="margin-top:22px">
+        <details class="info-panel" open><summary data-zh="需要装什么编译或运行环境？" data-en="What runtime or compiler do I need?">需要装什么编译或运行环境？</summary><div class="faq-a" data-zh="运行预编译体验包不需要安装 Lazarus 或 Delphi。从源码编译需要 Delphi 37（Studio 37.0）或 Lazarus 4.8 / FPC 3.2.2；全部依赖都在仓库 src/ 与 dep/ 目录内，不需要第三方包管理器。仓库自带 35 个工程文件（17 个 Delphi + 18 个 Lazarus），pmmake 1.1 仅在重新生成工程文件时才需要。" data-en="Running the prebuilt experience package needs neither Lazarus nor Delphi. Building from source requires Delphi 37 (Studio 37.0) or Lazarus 4.8 / FPC 3.2.2. All dependencies ship inside src/ and dep/ with no external package manager. The repo contains 35 projects (17 Delphi + 18 Lazarus); pmmake 1.1 is only needed to regenerate project files.">运行预编译体验包不需要安装 Lazarus 或 Delphi。从源码编译需要 Delphi 37（Studio 37.0）或 Lazarus 4.8 / FPC 3.2.2；全部依赖都在仓库 src/ 与 dep/ 目录内，不需要第三方包管理器。仓库自带 35 个工程文件（17 个 Delphi + 18 个 Lazarus），pmmake 1.1 仅在重新生成工程文件时才需要。</div></details><details class="info-panel"><summary data-zh="可以离线使用、用纯软件光栅方式出图吗？" data-en="Can it run offline and render with a software rasterizer?">可以离线使用、用纯软件光栅方式出图吗？</summary><div class="faq-a" data-zh="可以。无人值守 / 截图模式使用 --mode=raster --theme=learn：raster 为纯软件光栅，不依赖 GPU 与 OpenGL 驱动，适合离线机器、服务器或虚拟机。--auto=&lt;帧数&gt; 表示绘制指定帧数后退出（帧数，不是秒数）。源码与全部依赖都在仓库内，离线即可编译和运行。" data-en="Yes. Use --mode=raster --theme=learn for unattended runs and screenshots: raster is a pure software rasterizer with no GPU or OpenGL driver dependency, suitable for offline machines, servers or VMs. --auto=&lt;frames&gt; draws that many frames then exits (frames, not seconds). Source and dependencies are all in the repo, so it builds and runs offline.">可以。无人值守 / 截图模式使用 --mode=raster --theme=learn：raster 为纯软件光栅，不依赖 GPU 与 OpenGL 驱动，适合离线机器、服务器或虚拟机。--auto=&lt;帧数&gt; 表示绘制指定帧数后退出（帧数，不是秒数）。源码与全部依赖都在仓库内，离线即可编译和运行。</div></details><details class="info-panel"><summary data-zh="体验包里有源码吗？" data-en="Do the experience packages contain source code?">体验包里有源码吗？</summary><div class="faq-a" data-zh="没有。快速包与全集包内是预编译 exe、数据文件与参考截图；快速包内置 285 十一宫格演示，全集包内置 18 台演示（编号 280–297 的仓库共 35 台工程，其中 17 Delphi + 18 Lazarus）。源码请用 git clone https://github.com/PassByYou888/Z-Chart.git 获取，不要直接下载 ZIP 快照。" data-en="No. The quick-start and full packages contain prebuilt exes, data files and reference screenshots. The quick-start bundle includes demo 285; the full bundle includes 18 demos (the repository has 35 projects numbered 280–297: 17 Delphi + 18 Lazarus). Get source with git clone https://github.com/PassByYou888/Z-Chart.git — do not download the ZIP snapshot.">没有。快速包与全集包内是预编译 exe、数据文件与参考截图；快速包内置 285 十一宫格演示，全集包内置 18 台演示（编号 280–297 的仓库共 35 台工程，其中 17 Delphi + 18 Lazarus）。源码请用 git clone https://github.com/PassByYou888/Z-Chart.git 获取，不要直接下载 ZIP 快照。</div></details><details class="info-panel"><summary data-zh="支持 Linux 或 macOS 吗？" data-en="Does it support Linux or macOS?">支持 Linux 或 macOS 吗？</summary><div class="faq-a" data-zh="目前只在 Windows x64 上验证过。Linux / macOS 的接口单元尚未在发布基线验证，仓库 README 已如实标注为未覆盖项；VCL 窗口与硬件 OpenGL 路径在源码中提供，但 35 台 Demo 未逐一覆盖。" data-en="Verified on Windows x64 only. Linux / macOS interface units have not been validated against the release baseline and are listed as uncovered in the repository README. VCL windows and the hardware OpenGL path exist in source but are not exercised by all 35 demos.">目前只在 Windows x64 上验证过。Linux / macOS 的接口单元尚未在发布基线验证，仓库 README 已如实标注为未覆盖项；VCL 窗口与硬件 OpenGL 路径在源码中提供，但 35 台 Demo 未逐一覆盖。</div></details><details class="info-panel"><summary data-zh="289 关闭窗口时的内存报错修好了吗？" data-en="Is the 289 close-time memory error fixed?">289 关闭窗口时的内存报错修好了吗？</summary><div class="faq-a" data-zh="2026-12-24 11:53 群内已通知修复，并请群友 git pull --ff-only 后重编译复测；但发送前复查本地与远端 main 仍为 46f9cab（12-22），未见当日新提交与复测闭环，修复闭环尚未证实，以复测为准。若仍复现，请提供提交号与完整报错输出继续定位。" data-en="The group announcement on 2026-12-24 11:53 said it was fixed and asked members to git pull --ff-only, rebuild and retest. However, at send time local and remote main were still 46f9cab (12-22) with no new commit or retest closure, so the fix is not yet confirmed — treat retest as authoritative. If it reproduces, send the commit hash and full error output.">2026-12-24 11:53 群内已通知修复，并请群友 git pull --ff-only 后重编译复测；但发送前复查本地与远端 main 仍为 46f9cab（12-22），未见当日新提交与复测闭环，修复闭环尚未证实，以复测为准。若仍复现，请提供提交号与完整报错输出继续定位。</div></details><details class="info-panel"><summary data-zh="许可与第三方组件怎么看？" data-en="What is the license, and where are third-party notices?">许可与第三方组件怎么看？</summary><div class="faq-a" data-zh="Z-Chart 使用 GPL-3.0-or-later 许可；第三方组件归属与许可见仓库 THIRD_PARTY_NOTICES.md 与 LICENSES/ 目录。" data-en="Z-Chart is licensed under GPL-3.0-or-later. Third-party attribution and licenses are in THIRD_PARTY_NOTICES.md and the LICENSES/ directory.">Z-Chart 使用 GPL-3.0-or-later 许可；第三方组件归属与许可见仓库 THIRD_PARTY_NOTICES.md 与 LICENSES/ 目录。</div></details><details class="info-panel"><summary data-zh="下载后 SmartScreen 提示未签名怎么办？" data-en="What about the unsigned SmartScreen warning?">下载后 SmartScreen 提示未签名怎么办？</summary><div class="faq-a" data-zh="体验包与本地自编译产物都未做代码签名，Windows SmartScreen 或浏览器提示未签名属预期；请确认文件来自本项目 GitHub Release 且 SHA-256 与上方一致后，按本机开发者方式放行。" data-en="Neither the experience packages nor local builds are code-signed, so a Windows SmartScreen or browser warning is expected. Confirm the file comes from this project&#x27;s GitHub Release and matches the SHA-256 above, then allow it the way you would for a local developer build.">体验包与本地自编译产物都未做代码签名，Windows SmartScreen 或浏览器提示未签名属预期；请确认文件来自本项目 GitHub Release 且 SHA-256 与上方一致后，按本机开发者方式放行。</div></details>
+      </div>
+    </div>
+  </section>
+  <section class="detail-section section-white guide-content" id="shots">
+    <div class="wrap">
+      <div class="detail-block">
+        <div class="section-kicker">06 / SCREENSHOTS <b data-zh="真实运行截图" data-en="Real screenshots">真实运行截图</b></div>
+        <h2 data-zh="来自实际运行界面" data-en="From real running applications">来自实际运行界面</h2>
+        <p data-zh="以下截图均来自仓库 demos/screenshots/ 实拍，在 --mode=raster --theme=learn 下生成，1440×900，与线上能力页和分发条目使用同一组图片。" data-en="These captures come from demos/screenshots/ generated under --mode=raster --theme=learn at 1440×900, the same set used by the capability page and distribution entries.">以下截图均来自仓库 demos/screenshots/ 实拍，在 --mode=raster --theme=learn 下生成，1440×900，与线上能力页和分发条目使用同一组图片。</p>
+      </div>
+      <div class="guide-shots"><figure><img loading="lazy" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='640'%3E%3Crect width='100%25' height='100%25' fill='%23eaf0f7'/%3E%3Crect x='24' y='24' width='912' height='592' rx='24' fill='none' stroke='%23c9d6e6' stroke-width='4' stroke-dasharray='12 10'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%237f93ab' font-family='Arial,sans-serif' font-size='34'%3EZ-Series Preview Placeholder%3C/text%3E%3C/svg%3E" alt="Lazarus 285 十一宫格（Chart Dashboard）" data-zh-alt="Lazarus 285 十一宫格（Chart Dashboard）" data-en-alt="Lazarus 285 eleven small multiples (Chart Dashboard)"><figcaption data-zh="Lazarus 285 十一宫格（Chart Dashboard）" data-en="Lazarus 285 eleven small multiples (Chart Dashboard)">Lazarus 285 十一宫格（Chart Dashboard）</figcaption></figure><figure><img loading="lazy" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='640'%3E%3Crect width='100%25' height='100%25' fill='%23eaf0f7'/%3E%3Crect x='24' y='24' width='912' height='592' rx='24' fill='none' stroke='%23c9d6e6' stroke-width='4' stroke-dasharray='12 10'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%237f93ab' font-family='Arial,sans-serif' font-size='34'%3EZ-Series Preview Placeholder%3C/text%3E%3C/svg%3E" alt="Lazarus 286 主题实验室（ThemeLab，30 套主题）" data-zh-alt="Lazarus 286 主题实验室（ThemeLab，30 套主题）" data-en-alt="Lazarus 286 theme laboratory (ThemeLab, 30 themes)"><figcaption data-zh="Lazarus 286 主题实验室（ThemeLab，30 套主题）" data-en="Lazarus 286 theme laboratory (ThemeLab, 30 themes)">Lazarus 286 主题实验室（ThemeLab，30 套主题）</figcaption></figure><figure><img loading="lazy" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='640'%3E%3Crect width='100%25' height='100%25' fill='%23eaf0f7'/%3E%3Crect x='24' y='24' width='912' height='592' rx='24' fill='none' stroke='%23c9d6e6' stroke-width='4' stroke-dasharray='12 10'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%237f93ab' font-family='Arial,sans-serif' font-size='34'%3EZ-Series Preview Placeholder%3C/text%3E%3C/svg%3E" alt="Delphi 288 分析工作台（AnalyticsLab）" data-zh-alt="Delphi 288 分析工作台（AnalyticsLab）" data-en-alt="Delphi 288 analytics workbench (AnalyticsLab)"><figcaption data-zh="Delphi 288 分析工作台（AnalyticsLab）" data-en="Delphi 288 analytics workbench (AnalyticsLab)">Delphi 288 分析工作台（AnalyticsLab）</figcaption></figure><figure><img loading="lazy" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='640'%3E%3Crect width='100%25' height='100%25' fill='%23eaf0f7'/%3E%3Crect x='24' y='24' width='912' height='592' rx='24' fill='none' stroke='%23c9d6e6' stroke-width='4' stroke-dasharray='12 10'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%237f93ab' font-family='Arial,sans-serif' font-size='34'%3EZ-Series Preview Placeholder%3C/text%3E%3C/svg%3E" alt="Delphi 283 分类器证据（ROC / 混淆矩阵 / F1）" data-zh-alt="Delphi 283 分类器证据（ROC / 混淆矩阵 / F1）" data-en-alt="Delphi 283 classifier evidence (ROC / confusion matrix / F1)"><figcaption data-zh="Delphi 283 分类器证据（ROC / 混淆矩阵 / F1）" data-en="Delphi 283 classifier evidence (ROC / confusion matrix / F1)">Delphi 283 分类器证据（ROC / 混淆矩阵 / F1）</figcaption></figure><figure><img loading="lazy" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='640'%3E%3Crect width='100%25' height='100%25' fill='%23eaf0f7'/%3E%3Crect x='24' y='24' width='912' height='592' rx='24' fill='none' stroke='%23c9d6e6' stroke-width='4' stroke-dasharray='12 10'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%237f93ab' font-family='Arial,sans-serif' font-size='34'%3EZ-Series Preview Placeholder%3C/text%3E%3C/svg%3E" alt="Delphi 293 二维效果画廊 II（小提琴 / 桑基 / 旭日）" data-zh-alt="Delphi 293 二维效果画廊 II（小提琴 / 桑基 / 旭日）" data-en-alt="Delphi 293 2D effect gallery II (violin / Sankey / sunburst)"><figcaption data-zh="Delphi 293 二维效果画廊 II（小提琴 / 桑基 / 旭日）" data-en="Delphi 293 2D effect gallery II (violin / Sankey / sunburst)">Delphi 293 二维效果画廊 II（小提琴 / 桑基 / 旭日）</figcaption></figure><figure><img loading="lazy" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='640'%3E%3Crect width='100%25' height='100%25' fill='%23eaf0f7'/%3E%3Crect x='24' y='24' width='912' height='592' rx='24' fill='none' stroke='%23c9d6e6' stroke-width='4' stroke-dasharray='12 10'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%237f93ab' font-family='Arial,sans-serif' font-size='34'%3EZ-Series Preview Placeholder%3C/text%3E%3C/svg%3E" alt="Delphi 296 ScriptChart 第 3 页：节点剪影" data-zh-alt="Delphi 296 ScriptChart 第 3 页：节点剪影" data-en-alt="Delphi 296 ScriptChart page 3: node silhouettes"><figcaption data-zh="Delphi 296 ScriptChart 第 3 页：节点剪影" data-en="Delphi 296 ScriptChart page 3: node silhouettes">Delphi 296 ScriptChart 第 3 页：节点剪影</figcaption></figure><figure><img loading="lazy" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='640'%3E%3Crect width='100%25' height='100%25' fill='%23eaf0f7'/%3E%3Crect x='24' y='24' width='912' height='592' rx='24' fill='none' stroke='%23c9d6e6' stroke-width='4' stroke-dasharray='12 10'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%237f93ab' font-family='Arial,sans-serif' font-size='34'%3EZ-Series Preview Placeholder%3C/text%3E%3C/svg%3E" alt="Lazarus 297 Chart Camera Lab（仅 Lazarus 套件）" data-zh-alt="Lazarus 297 Chart Camera Lab（仅 Lazarus 套件）" data-en-alt="Lazarus 297 Chart Camera Lab (Lazarus suite only)"><figcaption data-zh="Lazarus 297 Chart Camera Lab（仅 Lazarus 套件）" data-en="Lazarus 297 Chart Camera Lab (Lazarus suite only)">Lazarus 297 Chart Camera Lab（仅 Lazarus 套件）</figcaption></figure><figure><img loading="lazy" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='640'%3E%3Crect width='100%25' height='100%25' fill='%23eaf0f7'/%3E%3Crect x='24' y='24' width='912' height='592' rx='24' fill='none' stroke='%23c9d6e6' stroke-width='4' stroke-dasharray='12 10'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%237f93ab' font-family='Arial,sans-serif' font-size='34'%3EZ-Series Preview Placeholder%3C/text%3E%3C/svg%3E" alt="封面：Z-Chart · Chart Engine · 2D / 3D 图表与脚本图表栈" data-zh-alt="封面：Z-Chart · Chart Engine · 2D / 3D 图表与脚本图表栈" data-en-alt="Cover: Z-Chart Chart Engine — 2D/3D charts and scripted charting stack"><figcaption data-zh="封面：Z-Chart · Chart Engine · 2D / 3D 图表与脚本图表栈" data-en="Cover: Z-Chart Chart Engine — 2D/3D charts and scripted charting stack">封面：Z-Chart · Chart Engine · 2D / 3D 图表与脚本图表栈</figcaption></figure></div>
+    </div>
+  </section>
+  <section class="detail-section section-paper guide-content" id="links">
+    <div class="wrap">
+      <div class="detail-block">
+        <div class="section-kicker">07 / NEXT STEPS <b data-zh="相关入口" data-en="Related links">相关入口</b></div>
+        <h2 data-zh="继续看能力、源码与下载" data-en="Continue to the capability, source and downloads">继续看能力、源码与下载</h2>
+      </div>
+      <div class="guide-links">
+        <a href="capabilities.html?utm_source=zchart_guide&utm_medium=guide"><span data-zh="能力页（中文，含下载与校验）" data-en="Capability page (Chinese, with downloads and checksums)">能力页（中文，含下载与校验）</span></a><a href="capabilities.html?lang=en&utm_source=zchart_guide&utm_medium=guide"><span data-zh="能力页（English，含下载与校验）" data-en="Capability page (English, with downloads and checksums)">能力页（English，含下载与校验）</span></a><a href="dist.html?item=chart-overview"><span data-zh="一键分发条目（canonical：chart-overview）" data-en="Distribution entry (canonical: chart-overview)">一键分发条目（canonical：chart-overview）</span></a><a href="https://github.com/PassByYou888/Z-Chart" target="_blank" rel="noopener"><span data-zh="GitHub 仓库：PassByYou888/Z-Chart" data-en="GitHub repository: PassByYou888/Z-Chart">GitHub 仓库：PassByYou888/Z-Chart</span></a><a href="https://gitee.com/passbyyou888/Z-Chart" target="_blank" rel="noopener"><span data-zh="Gitee 镜像仓库：passbyyou888/Z-Chart" data-en="Gitee mirror: passbyyou888/Z-Chart">Gitee 镜像仓库：passbyyou888/Z-Chart</span></a><a href="https://github.com/PassByYou888/Z-Chart/releases/tag/v1.0.0" target="_blank" rel="noopener"><span data-zh="GitHub Release v1.0.0（体验包与校验和）" data-en="GitHub Release v1.0.0 (packages and checksums)">GitHub Release v1.0.0（体验包与校验和）</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer" data-footer-v2>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/index.html"><span class="brand-mark">Z</span><span class="brand-text"><strong>Z-Studio</strong><span>Z 系软件能力平台</span></span></a>
+        <p>Z 系开源项目的展示与取用入口：项目、可运行 Demo、成品包、运行依赖与真实截图集中在这里，随研发进展持续更新。</p>
+      </div>
+      <div class="footer-col">
+        <h4>浏览 Z 系</h4>
+        <a href="/index.html">项目总览</a>
+        <a href="/topics.html">按方向浏览</a>
+        <a href="/corridor.html">截图走廊</a>
+        <a href="/search.html">查找项目与资源</a>
+        <a href="/updates.html">Z 系进展</a>
+        <a href="/profile.html">我的关注</a>
+      </div>
+      <div class="footer-col">
+        <h4>社区与联系</h4>
+        <a href="/forum/">社区论坛</a>
+        <a href="/im.html">消息与好友</a>
+        <a href="/about.html">关于 Z-Studio</a>
+        <a href="/contact.html" data-zcontact-open>联系站长</a>
+        <a href="https://github.com/PassByYou888" target="_blank" rel="noopener">GitHub 组织</a>
+        <a href="https://gitee.com/passbyyou888" target="_blank" rel="noopener">Gitee 组织</a>
+        <a href="https://modelscope.cn/organization/PassByYou888" target="_blank" rel="noopener">ModelScope 组织</a>
+        <a href="/feeds.html">RSS / Atom 订阅</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Z-Studio · __SITE_HOST__ · 公开展示 Z 系开源项目信息，内容随研发进展持续更新</span>
+      
+    </div>
+  </div>
+</footer>
+  <script src="assets/i18n-en.js?v=20261227z69" defer></script>
+  <script src="assets/site.js?v=20261227z69" defer></script>
+  <script src="assets/distribution.js?v=20261227z69" defer></script>
+  <script src="assets/site-enhancements.js?v=20261227z69" defer></script>
+  <script src="assets/content-hub.js?v=20261227z69" defer></script>
+<script src="/assets/zsite-user.js?v=20261227z69" defer></script>
+<script src="/assets/zsite-human.js?v=20261227z69" defer></script>
+</body>
+</html>

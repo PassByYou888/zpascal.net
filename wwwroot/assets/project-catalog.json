@@ -1,0 +1,24 @@
+{
+  "ok": true,
+  "version": 2,
+  "generated_at": "",
+  "updated": "",
+  "counts": {
+    "projects": 0,
+    "with_site_page": 0,
+    "inventory_only": 0,
+    "domains": 0,
+    "branches": 0,
+    "demos": 0,
+    "images": 0,
+    "multi_category": 0,
+    "auto_classified": 0
+  },
+  "domains": [],
+  "projects": [],
+  "auto_assigned": [],
+  "taxonomy": {
+    "version": 2,
+    "domains": []
+  }
+}

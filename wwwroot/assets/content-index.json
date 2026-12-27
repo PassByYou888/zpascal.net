@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "updated": "",
+  "generator": "build_content_graph.py",
+  "taxonomy_updated": "",
+  "counts": {
+    "l1": 0,
+    "l2": 0,
+    "l3": 0,
+    "items": 0,
+    "by_kind": {}
+  },
+  "items": []
+}

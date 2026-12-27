@@ -1,0 +1,19 @@
+{
+  "name": "Z 系通用大模型库",
+  "name_en": "Z-Series General Model Library",
+  "owner": "",
+  "updated": "",
+  "counts": {
+    "models": 0,
+    "files": 0,
+    "bytes": 0,
+    "tasks": 0,
+    "batches": 0,
+    "projects": 0
+  },
+  "url_template": "",
+  "archive": {},
+  "tasks": [],
+  "projects": [],
+  "models": []
+}
