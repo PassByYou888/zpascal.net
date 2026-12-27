@@ -1,0 +1,826 @@
+{
+  "version": 2,
+  "updated": "",
+  "note": "Z 系开源项目分类 v2：领域(domain) → 分支(branch) → 具体项目 / Demo / 应用。一个项目可同时属于多个分支（多分类归属）。",
+  "domains": [
+    {
+      "id": "vision",
+      "name_zh": "图形图像",
+      "name_en": "Graphics & Vision",
+      "desc_zh": "渲染引擎、图像编解码、计算机视觉、视觉分割、视觉理解、图像生成与游戏引擎。",
+      "desc_en": "Rendering engines, image codecs, computer vision, segmentation, visual understanding, image generation and game engines.",
+      "branches": [
+        {
+          "id": "render-engine",
+          "name_zh": "渲染引擎",
+          "name_en": "Rendering Engines",
+          "desc_zh": "光栅化、2D/3D 绘制、矢量与图表底层渲染。",
+          "desc_en": "Rasterization, 2D/3D drawing, vector and chart rendering foundations.",
+          "keywords": [
+            "渲染",
+            "render",
+            "drawengine",
+            "raster",
+            "光栅",
+            "agg",
+            "矢量",
+            "canvas",
+            "图形",
+            "绘图"
+          ]
+        },
+        {
+          "id": "image-codec",
+          "name_zh": "图像编解码",
+          "name_en": "Image Codecs",
+          "desc_zh": "PNG / WEBP / JPEG 等图像格式编解码与压缩。",
+          "desc_en": "PNG, WEBP, JPEG and other image codecs and compression.",
+          "keywords": [
+            "图像编解码",
+            "png",
+            "webp",
+            "jpeg",
+            "图像格式",
+            "图像压缩",
+            "图片编解码"
+          ]
+        },
+        {
+          "id": "computer-vision",
+          "name_zh": "计算机视觉",
+          "name_en": "Computer Vision",
+          "desc_zh": "图像处理、特征检测、视觉工具箱与视觉流水线。",
+          "desc_en": "Image processing, feature detection, CV toolboxes and pipelines.",
+          "keywords": [
+            "计算机视觉",
+            "cvtool",
+            "opencv",
+            "视觉库",
+            "图像处理",
+            "特征",
+            "检测",
+            "cv "
+          ]
+        },
+        {
+          "id": "vision-segment",
+          "name_zh": "视觉分割",
+          "name_en": "Vision Segmentation",
+          "desc_zh": "SAM 系列分割、抠图与掩码生成。",
+          "desc_en": "SAM segmentation, matting and mask generation.",
+          "keywords": [
+            "sam3",
+            "segment",
+            "分割",
+            "抠图",
+            "mask",
+            "sam "
+          ]
+        },
+        {
+          "id": "vision-understand",
+          "name_zh": "视觉理解与图像描述",
+          "name_en": "Visual Understanding & Captioning",
+          "desc_zh": "看图说话、图像描述、以图搜图与多模态视觉理解。",
+          "desc_en": "Image captioning, visual understanding, image search and multimodal vision.",
+          "keywords": [
+            "caption",
+            "图像描述",
+            "看图说话",
+            "视觉理解",
+            "多模态",
+            "找图",
+            "ocr",
+            "图像识别"
+          ]
+        },
+        {
+          "id": "image-generation",
+          "name_zh": "图像生成与设计",
+          "name_en": "Image Generation & Design",
+          "desc_zh": "图片生成语言、程序化绘图、设计排版与素材生成。",
+          "desc_en": "Image generation languages, procedural drawing, design layout and asset generation.",
+          "keywords": [
+            "imlang",
+            "图片生成",
+            "图像生成",
+            "image generation",
+            "生成图",
+            "设计",
+            "海报",
+            "排版",
+            "绘图语言"
+          ]
+        },
+        {
+          "id": "game-engine",
+          "name_zh": "游戏引擎",
+          "name_en": "Game Engines",
+          "desc_zh": "游戏运行时、场景、粒子与游戏对象体系。",
+          "desc_en": "Game runtimes, scenes, particles and game object systems.",
+          "keywords": [
+            "gameware",
+            "游戏引擎",
+            "游戏",
+            "game engine",
+            "gw."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "media",
+      "name_zh": "音频多媒体",
+      "name_en": "Audio & Media",
+      "desc_zh": "音频引擎、音频编解码、视频编解码、媒体容器与流媒体、媒体工具与工作台。",
+      "desc_en": "Audio engines, audio/video codecs, containers and streaming, media tools and studios.",
+      "branches": [
+        {
+          "id": "audio-engine",
+          "name_zh": "音频引擎",
+          "name_en": "Audio Engines",
+          "desc_zh": "播放、采集、混音与低层音频输出。",
+          "desc_en": "Playback, capture, mixing and low-level audio output.",
+          "keywords": [
+            "miniaudio",
+            "音频引擎",
+            "音频播放",
+            "混音",
+            "采集",
+            "sound"
+          ]
+        },
+        {
+          "id": "audio-codec",
+          "name_zh": "音频编解码",
+          "name_en": "Audio Codecs",
+          "desc_zh": "MP3 / AAC / FLAC / Opus 编解码与容器。",
+          "desc_en": "MP3, AAC, FLAC and Opus codecs and containers.",
+          "keywords": [
+            "mp3",
+            "aac",
+            "flac",
+            "opus",
+            "音频编码",
+            "音频解码",
+            "mp4 audio"
+          ]
+        },
+        {
+          "id": "video-codec",
+          "name_zh": "视频编解码",
+          "name_en": "Video Codecs",
+          "desc_zh": "H.264 / H.265 / HEVC 视频编解码器。",
+          "desc_en": "H.264, H.265 and HEVC video codecs.",
+          "keywords": [
+            "h264",
+            "h.264",
+            "h265",
+            "h.265",
+            "hevc",
+            "视频编解码",
+            "视频编码"
+          ]
+        },
+        {
+          "id": "media-stream",
+          "name_zh": "媒体容器与流媒体",
+          "name_en": "Containers & Streaming",
+          "desc_zh": "MP4 / MKV 容器、RTSP / RTMP 流媒体与 FFmpeg 绑定。",
+          "desc_en": "MP4/MKV containers, RTSP/RTMP streaming and FFmpeg bindings.",
+          "keywords": [
+            "mp4",
+            "mkv",
+            "rtsp",
+            "rtmp",
+            "流媒体",
+            "容器",
+            "ffmpeg",
+            "封装",
+            "解封装",
+            "stream"
+          ]
+        },
+        {
+          "id": "media-tools",
+          "name_zh": "媒体工具与工作台",
+          "name_en": "Media Tools & Studios",
+          "desc_zh": "转码队列、媒体探测、播放器与桌面媒体工作台。",
+          "desc_en": "Transcode queues, media probing, players and desktop media studios.",
+          "keywords": [
+            "mediastudio",
+            "转码",
+            "媒体工具",
+            "批量转码",
+            "播放器",
+            "媒体工作台",
+            "mediakit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voice",
+      "name_zh": "语音",
+      "name_en": "Speech",
+      "desc_zh": "语音合成引擎、声音克隆、本地语音识别与多语种语音识别。",
+      "desc_en": "TTS engines, voice cloning, local ASR and multilingual speech recognition.",
+      "branches": [
+        {
+          "id": "tts-engines",
+          "name_zh": "语音合成引擎",
+          "name_en": "TTS Engines",
+          "desc_zh": "本地文字转语音引擎、声学模型与 TTS 工具链。",
+          "desc_en": "Local text-to-speech engines, acoustic models and TTS toolchains.",
+          "keywords": [
+            "tts",
+            "语音合成",
+            "文字转语音",
+            "kokoro",
+            "melotts",
+            "voxcpm",
+            "text to speech"
+          ]
+        },
+        {
+          "id": "voice-clone",
+          "name_zh": "声音克隆",
+          "name_en": "Voice Cloning",
+          "desc_zh": "音色克隆、参考音频驱动与个性化语音合成。",
+          "desc_en": "Voice cloning, reference-audio driven synthesis and personalized speech.",
+          "keywords": [
+            "声音克隆",
+            "音色克隆",
+            "clone",
+            "cosyvoice",
+            "chatterbox",
+            "spark-tts",
+            "gpt-sovits",
+            "indextts",
+            "音色"
+          ]
+        },
+        {
+          "id": "asr-local",
+          "name_zh": "本地语音识别",
+          "name_en": "Local ASR",
+          "desc_zh": "本地部署的语音转写与识别引擎。",
+          "desc_en": "Locally deployed speech-to-text and recognition engines.",
+          "keywords": [
+            "asr",
+            "语音识别",
+            "转写",
+            "whisper",
+            "sensevoice",
+            "speech recognition"
+          ]
+        },
+        {
+          "id": "asr-multilingual",
+          "name_zh": "多语种语音识别",
+          "name_en": "Multilingual ASR",
+          "desc_zh": "多语种、多后端语音识别与本地推理框架。",
+          "desc_en": "Multilingual and multi-backend speech recognition runtimes.",
+          "keywords": [
+            "qwen3-asr",
+            "firered",
+            "sherpa",
+            "vosk",
+            "多语种",
+            "多语言识别"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "language",
+      "name_zh": "自然语言",
+      "name_en": "Natural Language",
+      "desc_zh": "中文 NLP、翻译与语言转换、多模态描述等自然语言处理项目。",
+      "desc_en": "Chinese NLP, translation and language conversion, multimodal description and related projects.",
+      "branches": [
+        {
+          "id": "chinese-nlp",
+          "name_zh": "中文 NLP",
+          "name_en": "Chinese NLP",
+          "desc_zh": "分词、词性、依存分析、简繁转换、情感与中文语料工具。",
+          "desc_en": "Tokenization, POS tagging, dependency parsing, Chinese conversion, sentiment and corpora.",
+          "keywords": [
+            "nlp",
+            "中文",
+            "分词",
+            "词性",
+            "依存",
+            "简繁",
+            "姓名识别",
+            "语料",
+            "情感",
+            "chinese"
+          ]
+        },
+        {
+          "id": "translation",
+          "name_zh": "翻译与语言转换",
+          "name_en": "Translation & Conversion",
+          "desc_zh": "机器翻译推理、语言互转与多语言转换桥。",
+          "desc_en": "Machine translation inference, language conversion and bridges.",
+          "keywords": [
+            "translate",
+            "翻译",
+            "ctranslate",
+            "语言转换",
+            "互译",
+            "c++"
+          ]
+        },
+        {
+          "id": "multimodal-language",
+          "name_zh": "多模态描述",
+          "name_en": "Multimodal Description",
+          "desc_zh": "图像到文字的跨模态描述与图文理解表达。",
+          "desc_en": "Cross-modal image-to-text description and vision-language understanding.",
+          "keywords": [
+            "caption",
+            "图文",
+            "描述生成",
+            "看图说话",
+            "跨模态"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "agents",
+      "name_zh": "智能体",
+      "name_en": "AI Agents",
+      "desc_zh": "智能体中枢与运行时、对话客户端、AI 搜索与找图、知识库 Wiki、远程执行与自动化、智能体工具。",
+      "desc_en": "Agent hubs and runtimes, chat clients, AI search, knowledge wikis, remote execution/automation and agent tools.",
+      "branches": [
+        {
+          "id": "agent-hub",
+          "name_zh": "智能体中枢与运行时",
+          "name_en": "Agent Hubs & Runtimes",
+          "desc_zh": "多模型 Provider、MCP、RAG、工具调用与智能体调度中枢。",
+          "desc_en": "Multi-provider LLM hubs, MCP, RAG, tool calling and agent scheduling.",
+          "keywords": [
+            "agenthub",
+            "agent",
+            "智能体",
+            "中枢",
+            "运行时",
+            "mcp",
+            "rag",
+            "工具调用",
+            "weaver",
+            "provider"
+          ]
+        },
+        {
+          "id": "chat-client",
+          "name_zh": "对话客户端",
+          "name_en": "Chat Clients",
+          "desc_zh": "开箱即用的桌面 AI 对话工具与聊天客户端。",
+          "desc_en": "Ready-to-use desktop AI chat tools and clients.",
+          "keywords": [
+            "对话",
+            "chat",
+            "聊天",
+            "对话客户端",
+            "桌面 ai",
+            "并发对话"
+          ]
+        },
+        {
+          "id": "ai-search",
+          "name_zh": "AI 搜索与找图",
+          "name_en": "AI Search & Image Search",
+          "desc_zh": "Agent 自动搜索、多源聚合搜索、深度搜索与以图找图。",
+          "desc_en": "Agent-driven search, multi-source aggregation, deep search and image search.",
+          "keywords": [
+            "搜索",
+            "search",
+            "找图",
+            "深度搜索",
+            "聚合搜索",
+            "ai搜索"
+          ]
+        },
+        {
+          "id": "knowledge-wiki",
+          "name_zh": "知识库与 Wiki",
+          "name_en": "Knowledge Bases & Wikis",
+          "desc_zh": "Wiki 信息系统、RAG 知识库、文档协同与知识维护台。",
+          "desc_en": "Wiki systems, RAG knowledge bases, doc collaboration and maintenance consoles.",
+          "keywords": [
+            "wiki",
+            "知识库",
+            "rag",
+            "文档协同",
+            "知识管理",
+            "zwik"
+          ]
+        },
+        {
+          "id": "agent-execution",
+          "name_zh": "远程执行与自动化",
+          "name_en": "Remote Execution & Automation",
+          "desc_zh": "让智能体跨机执行命令、远程调用、自动恢复与无人值守运行。",
+          "desc_en": "Cross-machine command execution, remote invocation, self-healing and unattended automation.",
+          "keywords": [
+            "shell",
+            "远程执行",
+            "自动化",
+            "命令执行",
+            "自愈",
+            "看门狗",
+            "远程调用"
+          ]
+        },
+        {
+          "id": "agent-tools",
+          "name_zh": "智能体工具",
+          "name_en": "Agent Tools",
+          "desc_zh": "为智能体提供 MCP API、文件/媒体/加密隧道能力扩展的工具。",
+          "desc_en": "Tools giving agents MCP APIs, file/media/encrypted-tunnel capabilities.",
+          "keywords": [
+            "mcp api",
+            "工具扩展",
+            "智能体调用",
+            "智能体工具",
+            "mcp stdio",
+            "mcp http"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "name_zh": "数据与数据科学",
+      "name_en": "Data & Data Science",
+      "desc_zh": "统计学习与数据分析、图表可视化、数据存储引擎、决策优化与数据采集。",
+      "desc_en": "Statistics and learning, charts and visualization, storage engines, decision optimization and data collection.",
+      "branches": [
+        {
+          "id": "data-analysis",
+          "name_zh": "统计学习与数据分析",
+          "name_en": "Statistics & Data Analysis",
+          "desc_zh": "Z.Learn 统计学习、回归拟合、机器学习与数据分析引擎。",
+          "desc_en": "Z.Learn statistical learning, regression, machine learning and data analysis engines.",
+          "keywords": [
+            "数据分析",
+            "统计学习",
+            "z.learn",
+            "learn",
+            "回归",
+            "拟合",
+            "机器学习",
+            "分析引擎",
+            "统计"
+          ]
+        },
+        {
+          "id": "charts",
+          "name_zh": "图表与可视化",
+          "name_en": "Charts & Visualization",
+          "desc_zh": "2D/3D 图表、脚本图表、仪表盘与数据可视化。",
+          "desc_en": "2D/3D charts, scriptable charts, dashboards and data visualization.",
+          "keywords": [
+            "图表",
+            "chart",
+            "可视化",
+            "dashboard",
+            "仪表盘",
+            "viz"
+          ]
+        },
+        {
+          "id": "data-storage",
+          "name_zh": "数据存储引擎",
+          "name_en": "Data Storage Engines",
+          "desc_zh": "数据库内核、块存储、键值存储与数据持久化。",
+          "desc_en": "Database kernels, block storage, key-value stores and persistence.",
+          "keywords": [
+            "数据库",
+            "zdb",
+            "存储引擎",
+            "块存储",
+            "键值",
+            "database",
+            "storage"
+          ]
+        },
+        {
+          "id": "decision-engine",
+          "name_zh": "决策与优化",
+          "name_en": "Decision & Optimization",
+          "desc_zh": "Laya 决策引擎、运筹优化、调度、挣值分析与 NLOPT。",
+          "desc_en": "Laya decision engine, optimization, scheduling, earned value analysis and NLOPT.",
+          "keywords": [
+            "决策引擎",
+            "laya",
+            "优化",
+            "调度",
+            "earned value",
+            "挣值",
+            "运筹",
+            "nlopt",
+            "decision"
+          ]
+        },
+        {
+          "id": "data-collection",
+          "name_zh": "数据采集",
+          "name_en": "Data Collection",
+          "desc_zh": "网页抓取、爬虫、正文抽取、视频下载与数据清洗采集。",
+          "desc_en": "Web crawling, scraping, content extraction, video downloading and ingestion.",
+          "keywords": [
+            "采集",
+            "爬虫",
+            "crawl",
+            "scrapling",
+            "trafilatura",
+            "ytdlp",
+            "colly",
+            "抓取",
+            "正文抽取"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "systems",
+      "name_zh": "系统与网络",
+      "name_en": "Systems & Networking",
+      "desc_zh": "网络与分布式内核、跨语言 RPC 与 IPC、协议与物联网、加密文件隧道。",
+      "desc_en": "Network and distributed kernels, cross-language RPC/IPC, protocols/IoT and encrypted file tunnels.",
+      "branches": [
+        {
+          "id": "network-core",
+          "name_zh": "网络与分布式内核",
+          "name_en": "Network & Distributed Kernels",
+          "desc_zh": "Socket、C4、分布式服务、文件系统与数据同步内核。",
+          "desc_en": "Sockets, C4, distributed services, filesystems and data sync kernels.",
+          "keywords": [
+            "znet",
+            "网络内核",
+            "socket",
+            "分布式",
+            "c4",
+            "fs3",
+            "服务端",
+            "distributed"
+          ]
+        },
+        {
+          "id": "cross-lang-rpc",
+          "name_zh": "跨语言 RPC 与 IPC",
+          "name_en": "Cross-language RPC & IPC",
+          "desc_zh": "LingoFuse 跨语言绑定、共享内存 IPC、跨机网格与远程调用。",
+          "desc_en": "LingoFuse cross-language bindings, shared-memory IPC, mesh and remote calls.",
+          "keywords": [
+            "lingofuse",
+            "rpc",
+            "ipc",
+            "跨语言",
+            "共享内存",
+            "网格",
+            "远程调用",
+            "pasagent"
+          ]
+        },
+        {
+          "id": "protocol-iot",
+          "name_zh": "协议与物联网",
+          "name_en": "Protocols & IoT",
+          "desc_zh": "MQTT 客户端/代理、工业物联网协议与设备接入。",
+          "desc_en": "MQTT clients/brokers, industrial IoT protocols and device connectivity.",
+          "keywords": [
+            "mqtt",
+            "iot",
+            "物联网",
+            "broker",
+            "工业协议"
+          ]
+        },
+        {
+          "id": "file-tunnel",
+          "name_zh": "加密文件隧道",
+          "name_en": "Encrypted File Tunnels",
+          "desc_zh": "替代明文 FTP 的加密文件传输、断点续传与跨机文件桥。",
+          "desc_en": "Encrypted file transfer replacing plaintext FTP, resumable transfer and cross-machine file bridge.",
+          "keywords": [
+            "文件隧道",
+            "filetunnel",
+            "加密传输",
+            "断点续传",
+            "ftp",
+            "文件传输"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev",
+      "name_zh": "工程与桌面",
+      "name_en": "Engineering & Desktop",
+      "desc_zh": "桌面工作台、UI 控件实证、安装与分发、表达式与脚本引擎。",
+      "desc_en": "Desktop workbenches, UI control labs, installers/delivery and expression/script engines.",
+      "branches": [
+        {
+          "id": "desktop-workbench",
+          "name_zh": "桌面工作台",
+          "name_en": "Desktop Workbenches",
+          "desc_zh": "桌面启动器、开发工作台与一体化桌面控制台。",
+          "desc_en": "Desktop launchers, development workbenches and integrated desktop consoles.",
+          "keywords": [
+            "桌面工作台",
+            "studio",
+            "desktop",
+            "启动器",
+            "工作台",
+            "控制台"
+          ]
+        },
+        {
+          "id": "ui-lab",
+          "name_zh": "UI 控件与实证",
+          "name_en": "UI Control Labs",
+          "desc_zh": "Lazarus/FPC LCL 控件实验、设计器窗体与界面规范实证。",
+          "desc_en": "Lazarus/FPC LCL control experiments, designer forms and UI evidence.",
+          "keywords": [
+            "lcl",
+            "控件",
+            "ui",
+            "lazarus",
+            "窗体",
+            "界面实验",
+            "ui-lab"
+          ]
+        },
+        {
+          "id": "installer-delivery",
+          "name_zh": "安装与分发",
+          "name_en": "Installers & Delivery",
+          "desc_zh": "安装程序、打包构建、成品包分发与部署工具链。",
+          "desc_en": "Installers, packaging, release bundles and deployment toolchains.",
+          "keywords": [
+            "安装程序",
+            "installer",
+            "打包",
+            "分发",
+            "成品包",
+            "部署工具"
+          ]
+        },
+        {
+          "id": "expression-script",
+          "name_zh": "表达式与脚本",
+          "name_en": "Expression & Script Engines",
+          "desc_zh": "动态表达式、非线性流程、脚本虚拟机与领域专用语言。",
+          "desc_en": "Dynamic expressions, non-linear flows, script VMs and domain-specific languages.",
+          "keywords": [
+            "表达式",
+            "expression",
+            "脚本",
+            "script",
+            "语法",
+            "dsl",
+            "图片生成语言",
+            "imlang",
+            "脚本引擎"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "name_zh": "工具与应用",
+      "name_en": "Tools & Applications",
+      "desc_zh": "面向最终用户的桌面工具、工作台、创作与媒体应用、开发与数据效率工具、智能体应用；同一项目可同时归属其技术领域。",
+      "desc_en": "User-facing desktop tools, workbenches, creative and media apps, developer and data productivity utilities, and agent applications; projects may also belong to their technical domains.",
+      "branches": [
+        {
+          "id": "desktop-apps",
+          "name_zh": "桌面应用",
+          "name_en": "Desktop Applications",
+          "desc_zh": "可直接安装使用的桌面客户端、工作台与知识/信息应用。",
+          "desc_en": "Installable desktop clients, workbenches and knowledge/information applications.",
+          "keywords": [
+            "桌面应用",
+            "桌面工具",
+            "工作台",
+            "desktop app",
+            "workbench"
+          ]
+        },
+        {
+          "id": "agent-tools",
+          "name_zh": "智能体工具",
+          "name_en": "Agent Tools",
+          "desc_zh": "智能体中枢、对话客户端、AI 搜索与知识库应用。",
+          "desc_en": "Agent hubs, chat clients, AI search and knowledge-base applications.",
+          "keywords": [
+            "智能体工具",
+            "agent tool",
+            "ai 搜索",
+            "对话工具",
+            "agent hub"
+          ]
+        },
+        {
+          "id": "creative-media-tools",
+          "name_zh": "创作与媒体工具",
+          "name_en": "Creative & Media Tools",
+          "desc_zh": "图片生成、图像描述、媒体处理、下载与内容创作工具。",
+          "desc_en": "Image generation, captioning, media processing, download and content creation tools.",
+          "keywords": [
+            "创作工具",
+            "媒体工具",
+            "图片生成",
+            "图像描述",
+            "下载器",
+            "media tool"
+          ]
+        },
+        {
+          "id": "dev-utilities",
+          "name_zh": "开发与运维工具",
+          "name_en": "Developer & Ops Utilities",
+          "desc_zh": "安装打包、表达式引擎、远程执行、加密文件隧道与 UI 研究工具。",
+          "desc_en": "Installers, expression engines, remote execution, encrypted file tunnels and UI research tools.",
+          "keywords": [
+            "开发工具",
+            "运维工具",
+            "安装器",
+            "安装打包",
+            "远程执行",
+            "文件隧道",
+            "developer tool"
+          ]
+        },
+        {
+          "id": "data-content-tools",
+          "name_zh": "数据与内容工具",
+          "name_en": "Data & Content Tools",
+          "desc_zh": "数据分析桌面应用、网页抓取、正文抽取与站点采集工具。",
+          "desc_en": "Data analysis desktop apps, web scraping, article extraction and site collection tools.",
+          "keywords": [
+            "数据工具",
+            "内容工具",
+            "数据采集",
+            "网页抓取",
+            "正文抽取",
+            "scraping",
+            "crawler"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "industry",
+      "name_zh": "工业与行业",
+      "name_en": "Industry Solutions",
+      "desc_zh": "工业质量统计、SPC、视觉测量与行业套件。",
+      "desc_en": "Industrial quality statistics, SPC, vision measurement and industry suites.",
+      "branches": [
+        {
+          "id": "quality-control",
+          "name_zh": "质量与统计分析",
+          "name_en": "Quality & Statistical Control",
+          "desc_zh": "统计过程控制、质量测量、视觉量规与工业质检。",
+          "desc_en": "Statistical process control, quality measurement, vision gauges and industrial inspection.",
+          "keywords": [
+            "质量",
+            "spc",
+            "质检",
+            "测量",
+            "工业视觉",
+            "统计过程控制"
+          ]
+        },
+        {
+          "id": "industry-solutions",
+          "name_zh": "行业套件",
+          "name_en": "Industry Suites",
+          "desc_zh": "面向制造、能源、经营等场景的行业算法与套件。",
+          "desc_en": "Industry algorithms and suites for manufacturing, energy and operations.",
+          "keywords": [
+            "行业",
+            "钢铁",
+            "能源",
+            "制造",
+            "行业套件",
+            "经营",
+            "工控"
+          ]
+        }
+      ]
+    }
+  ],
+  "assign": {},
+  "extra_projects": [],
+  "fallback": {
+    "domain": "dev",
+    "branch": "desktop-workbench"
+  }
+}

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Z-Studio 运营后台</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/admin/assets/admin.css">
+</head>
+<body>
+
+<div id="loginView" class="login-view">
+  <div class="login-orb orb-a"></div>
+  <div class="login-orb orb-b"></div>
+  <div class="login-card">
+    <div class="login-brand">
+      <span class="brand-mark">Z</span>
+      <div>
+        <strong>Z-Studio</strong>
+        <small>OPERATIONS CONSOLE</small>
+      </div>
+    </div>
+    <h1>运营后台</h1>
+    <p class="login-desc">输入后台管理口令（不是论坛账号密码），进入 __SITE_HOST__ 全站运营控制台。</p>
+    <form id="loginForm" autocomplete="off">
+      <label class="field">
+        <span>管理口令</span>
+        <input id="loginCode" name="code" type="password" autocomplete="current-password" placeholder="请输入后台专用口令（非论坛密码）" required autofocus>
+      </label>
+      <div id="loginError" class="form-error hidden" role="alert"></div>
+      <button id="loginBtn" class="btn btn-primary btn-block" type="submit">进入运营后台</button>
+    </form>
+    <div class="login-foot">
+      <span>仅限站点运营人员</span>
+      <span>·</span>
+      <span>连续错误将触发 10 分钟限流</span>
+    </div>
+  </div>
+</div>
+
+<div id="appView" class="app hidden">
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-mark">Z</span>
+      <div>
+        <strong>Z-Studio</strong>
+        <small>运营后台</small>
+      </div>
+    </div>
+    <nav class="nav" id="mainNav">
+      <div class="nav-group">运营</div>
+      <button class="nav-item active" data-view="overview"><span class="nav-ico">◈</span><span>运营概览</span></button>
+      <button class="nav-item" data-view="publish"><span class="nav-ico">✎</span><span>发布中心</span></button>
+      <button class="nav-item" data-view="analytics"><span class="nav-ico">▤</span><span>流量与数据</span></button>
+      <div class="nav-group">内容</div>
+      <button class="nav-item" data-view="content"><span class="nav-ico">▦</span><span>全站内容</span></button>
+      <button class="nav-item" data-view="forum"><span class="nav-ico">☰</span><span>论坛与文章</span></button>
+      <button class="nav-item" data-view="gallery"><span class="nav-ico">▧</span><span>图库管理</span></button>
+      <button class="nav-item" data-view="live"><span class="nav-ico">◎</span><span>动态流维护</span></button>
+      <div class="nav-group">社区</div>
+      <button class="nav-item" data-view="invites"><span class="nav-ico">✦</span><span>邀请码</span></button>
+      <button class="nav-item" data-view="users"><span class="nav-ico">◉</span><span>用户管理</span></button>
+      <button class="nav-item" data-view="contact"><span class="nav-ico">✉</span><span>联系站长</span></button>
+      <div class="nav-group">系统</div>
+      <button class="nav-item" data-view="settings"><span class="nav-ico">⚙</span><span>安全与审计</span></button>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="live-dot"></div>
+      <span>__SITE_HOST__ · 运营后台</span>
+    </div>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar">
+      <button id="menuBtn" class="icon-btn menu-btn" type="button" aria-label="打开导航">☰</button>
+      <div class="topbar-title">
+        <h1 id="viewTitle">运营概览</h1>
+        <p id="viewSub">站点运行状态与核心数据</p>
+      </div>
+      <div class="top-actions">
+        <span id="topStatus" class="top-status"></span>
+        <button id="refreshBtn" class="btn btn-ghost btn-sm" type="button">刷新</button>
+        <a class="btn btn-ghost btn-sm" href="/" target="_blank" rel="noopener">查看网站 ↗</a>
+        <button id="logoutBtn" class="btn btn-ghost btn-sm" type="button">退出</button>
+      </div>
+    </header>
+    <main id="viewRoot" class="view-root"></main>
+  </div>
+</div>
+
+<div id="toastWrap" class="toast-wrap" aria-live="polite"></div>
+<div id="modalRoot"></div>
+
+<script src="/admin/assets/admin.js?v=20261227u1"></script>
+</body>
+</html>
