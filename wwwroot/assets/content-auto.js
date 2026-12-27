@@ -21,8 +21,8 @@
       en: { name: 'Technical Explorer (default)', short: 'Explorer', who: 'a first-time visitor exploring runnable software capabilities and real interfaces', focus: 'a balanced mix of voice, vision, data, media, platform and industry solutions' }
     },
     developer: {
-      zh: { name: '独立开发者', short: '独立开发者', who: '把 Z 系能力集成到桌面工具、服务与跨语言项目中的开发者', focus: '桌面工具、SQLite/数据、跨语言 API、自动化与可落地集成' },
-      en: { name: 'Independent Developer', short: 'Developer', who: 'a developer integrating Z-series capabilities into desktop tools, services and cross-language projects', focus: 'desktop tools, SQLite/data, cross-language APIs, automation and practical integration' }
+      zh: { name: '独立开发者', short: '独立开发者', who: '把 平台能力集成到桌面工具、服务与跨语言项目中的开发者', focus: '桌面工具、SQLite/数据、跨语言 API、自动化与可落地集成' },
+      en: { name: 'Independent Developer', short: 'Developer', who: 'a developer integrating platform capabilities into desktop tools, services and cross-language projects', focus: 'desktop tools, SQLite/data, cross-language APIs, automation and practical integration' }
     },
     industry: {
       zh: { name: '工业技术负责人', short: '工业负责人', who: '正在评估可本地部署的视觉、质检、数据分析与交付方案的技术负责人', focus: '工业视觉、测量、质量控制、MQTT、本地数据与部署交付' },
@@ -33,32 +33,32 @@
       en: { name: 'Content & Media Creator', short: 'Creator', who: 'a creator or media engineer building voice, subtitle, audio and video production workflows', focus: 'TTS, ASR, captions, streaming, codecs, audio and video production' }
     },
     researcher: {
-      zh: { name: 'AI 研究者 / 学习者', short: 'AI 研究者', who: '正在探索本地模型、视觉、语音与跨语言桥接的学习者或研究者', focus: 'SAM3 视觉、语音识别、翻译、图表数据、表达式与 AI 智能体' },
-      en: { name: 'AI Researcher & Learner', short: 'Researcher', who: 'an AI learner or researcher exploring local models, vision, speech and cross-language bridges', focus: 'SAM3 vision, speech recognition, translation, chart data, expressions and AI agents' }
+      zh: { name: 'AI 研究者 / 学习者', short: 'AI 研究者', who: '正在探索本地模型、视觉、语音与跨语言桥接的学习者或研究者', focus: '视觉模型、语音识别、翻译、图表数据、表达式与 AI 智能体' },
+      en: { name: 'AI Researcher & Learner', short: 'Researcher', who: 'an AI learner or researcher exploring local models, vision, speech and cross-language bridges', focus: 'vision models, speech recognition, translation, chart data, expressions and AI agents' }
     },
     voice: {
       zh: { name: '配音与语音应用玩家', short: '语音应用玩家', who: '寻找本地 TTS、声音克隆、配音与语音转写工具的个人创作者、主播或语音应用玩家', focus: 'TTS 引擎、声音克隆、多语种 ASR、字幕转写与本地配音工作流' },
       en: { name: 'Voice & Dubbing Enthusiast', short: 'Voice User', who: 'a creator, streamer or voice enthusiast looking for local TTS, voice cloning, dubbing and speech transcription tools', focus: 'TTS engines, voice cloning, multilingual ASR, captioning and local dubbing workflows' }
     },
     data: {
-      zh: { name: '数据分析与可视化工程师', short: '数据可视化', who: '需要本地数据存储、统计学习、图表可视化、SPC 质量分析与数据采集的工程师', focus: 'Z-Chart 图表、ZDB2.0 存储、统计与决策引擎、SPC 质量分析、采集与清洗' },
-      en: { name: 'Data & Visualization Engineer', short: 'Data & Viz', who: 'an engineer working with local storage, statistical learning, charting, SPC quality analysis and data collection', focus: 'Z-Chart, ZDB2.0 storage, statistics and decision engines, SPC quality analysis, collection and cleaning' }
+      zh: { name: '数据分析与可视化工程师', short: '数据可视化', who: '需要本地数据存储、统计学习、图表可视化、SPC 质量分析与数据采集的工程师', focus: '图表工具、本地存储、统计与决策引擎、SPC 质量分析、采集与清洗' },
+      en: { name: 'Data & Visualization Engineer', short: 'Data & Viz', who: 'an engineer working with local storage, statistical learning, charting, SPC quality analysis and data collection', focus: 'charting tools, local storage, statistics and decision engines, SPC quality analysis, collection and cleaning' }
     },
     systems: {
-      zh: { name: '系统与网络工程师', short: '系统网络', who: '关注跨语言 RPC/IPC、MQTT 物联网、网络内核、加密隧道与本地服务编排的工程师', focus: '跨语言通信、Z-MQTT、网络与分布式内核、加密文件隧道、本地服务集成' },
-      en: { name: 'Systems & Network Engineer', short: 'Systems', who: 'an engineer focused on cross-language RPC/IPC, MQTT IoT, network kernels, encrypted tunnels and local service orchestration', focus: 'cross-language messaging, Z-MQTT, network and distributed kernels, encrypted file tunnels and local service integration' }
+      zh: { name: '系统与网络工程师', short: '系统网络', who: '关注跨语言 RPC/IPC、MQTT 物联网、网络内核、加密隧道与本地服务编排的工程师', focus: '跨语言通信、消息协议、网络与分布式内核、加密文件隧道、本地服务集成' },
+      en: { name: 'Systems & Network Engineer', short: 'Systems', who: 'an engineer focused on cross-language RPC/IPC, MQTT IoT, network kernels, encrypted tunnels and local service orchestration', focus: 'cross-language messaging, 消息协议, network and distributed kernels, encrypted file tunnels and local service integration' }
     },
     gamedev: {
-      zh: { name: '图形与游戏引擎开发者', short: '图形游戏', who: '从事 2D/3D 渲染、游戏引擎、图像编解码、视觉分析与沉浸式交互界面的开发者', focus: 'Z-Raster 渲染、LayaForPascal 游戏引擎、图像与视频编解码、视觉算法与真实界面演示' },
-      en: { name: 'Graphics & Game Engine Developer', short: 'Graphics', who: 'a developer working on 2D/3D rendering, game engines, image codecs, vision analysis and immersive interfaces', focus: 'Z-Raster rendering, LayaForPascal game engine, image and video codecs, vision algorithms and real UI demos' }
+      zh: { name: '图形与游戏引擎开发者', short: '图形游戏', who: '从事 2D/3D 渲染、游戏引擎、图像编解码、视觉分析与沉浸式交互界面的开发者', focus: '渲染引擎、游戏引擎、图像与视频编解码、视觉算法与真实界面演示' },
+      en: { name: 'Graphics & Game Engine Developer', short: 'Graphics', who: 'a developer working on 2D/3D rendering, game engines, image codecs, vision analysis and immersive interfaces', focus: '渲染引擎 rendering, 游戏引擎 game engine, image and video codecs, vision algorithms and real UI demos' }
     },
     language: {
-      zh: { name: '语言与本地化工作者', short: '语言本地化', who: '处理中文分词、机器翻译、多模态描述、网页正文提取与多语种内容本地化的译者或语言工程师', focus: 'zChinese 中文处理、CTranslate2 翻译、多语种语音识别、正文抽取与多语言资料整理' },
-      en: { name: 'Language & Localization Specialist', short: 'Language', who: 'a translator or language engineer handling Chinese NLP, machine translation, multimodal captions, article extraction and multilingual localization', focus: 'zChinese NLP, CTranslate2 translation, multilingual ASR, article extraction and multilingual content preparation' }
+      zh: { name: '语言与本地化工作者', short: '语言本地化', who: '处理中文分词、机器翻译、多模态描述、网页正文提取与多语种内容本地化的译者或语言工程师', focus: '中文处理、机器翻译、多语种语音识别、正文抽取与多语言资料整理' },
+      en: { name: 'Language & Localization Specialist', short: 'Language', who: 'a translator or language engineer handling Chinese NLP, machine translation, multimodal captions, article extraction and multilingual localization', focus: '中文处理 NLP, 机器翻译 translation, multilingual ASR, article extraction and multilingual content preparation' }
     },
     community: {
-      zh: { name: '开源共建与社区贡献者', short: '社区共建', who: '希望提交项目、上传截图、参与论坛讨论并跟踪 Z 系仓库发布与社区动态的开源贡献者', focus: '社区论坛、项目提交与审核、推送历史、GitHub/Gitee/魔搭仓库动态、可复现的项目资料' },
-      en: { name: 'Open-source & Community Contributor', short: 'Community', who: 'an open-source contributor who wants to submit projects, upload screenshots, join forum discussions and follow Z-series releases', focus: 'community forum, project submissions and review, push history, GitHub/Gitee/ModelScope activity and reproducible project assets' }
+      zh: { name: '开源共建与社区贡献者', short: '社区共建', who: '希望提交项目、上传截图、参与论坛讨论并跟踪 开源仓库发布与社区动态的开源贡献者', focus: '社区论坛、项目提交与审核、推送历史、GitHub/Gitee/魔搭仓库动态、可复现的项目资料' },
+      en: { name: 'Open-source & Community Contributor', short: 'Community', who: 'an open-source contributor who wants to submit projects, upload screenshots, join forum discussions and follow platform releases', focus: 'community forum, project submissions and review, push history, GitHub/Gitee/ModelScope activity and reproducible project assets' }
     }
   };
   var PROFILE_ORDER = ['explorer', 'developer', 'industry', 'creator', 'researcher', 'voice', 'data', 'systems', 'gamedev', 'language', 'community'];
@@ -331,7 +331,7 @@
     var bcUnit = function (n) { return fmtNum(n) + ' ' + (isEn() ? (Number(n) === 1 ? 'branch' : 'branches') : '个分支'); };
     var h = '<section class="pcat pcat-mode-' + esc(mode) + '" data-project-catalog>';
     h += '<div class="pcat-head"><div class="pcat-head-copy"><nav class="pcat-kicker pcat-kicker-nav" aria-label="' + esc(L('领域分支项目导航', 'Domain branch project navigation')) + '"><a href="' + esc(urlAll) + '">' + esc(L('按领域', 'Domain')) + '</a><span aria-hidden="true">→</span><a href="' + esc(urlDomain) + '">' + esc(L('分支', 'Branch')) + '</a><span aria-hidden="true">→</span><a href="' + esc(urlBranch) + '">' + esc(L('项目', 'Project')) + '</a></nav>';
-    var h2Title = '<a class="pcat-h2-link" href="' + esc(urlAll) + '">' + esc(L('Z 系开源项目目录', 'Z-series open-source project directory')) + '</a>';
+    var h2Title = '<a class="pcat-h2-link" href="' + esc(urlAll) + '">' + esc(L('开源项目目录', 'Open-source project directory')) + '</a>';
     if (domainName) h2Title += ' <em>· <a href="' + esc(urlDomain) + '">' + esc(domainName) + '</a>' + (branchName ? ' / <a href="' + esc(urlBranch) + '">' + esc(branchName) + '</a>' : '') + '</em>';
     h += '<h2>' + h2Title + '</h2>';
     var leadZh = isHome
@@ -378,10 +378,11 @@
     }
     h += '</nav>';
     if (!domains.length) {
-      h += renderState(L('没有找到这个分类', 'Category not found'), L('可以返回查看全部领域。', 'Go back to see all domains.'));
+      h += renderState(L('开源项目目录尚未配置', 'Project directory is empty'), L('请由管理员在后台创建分类、分支与项目。', 'Administrators can create categories, branches and projects in the backend.'));
       h += '</section>';
       return h;
     }
+    h += '<div class="pcat-domain-grid' + (domains.length === 1 ? ' is-single' : '') + '">';
     domains.forEach(function (d, di) {
       var branches = (d.branches || []).filter(function (b) { return !branchFilter || b.id === branchFilter; });
       if (!branches.length) branches = d.branches || [];
@@ -420,13 +421,14 @@
       }
       h += '</details>';
     });
+    h += '</div>';
     h += '<div class="pcat-empty" data-pcat-empty hidden>' + esc(L('没有匹配的项目，请切换领域或使用页面顶部全站搜索。', 'No matching projects. Switch domains or use the site-wide search at the top.')) + '</div>';
     h += '</section>';
     if (!isHome && /topics\.html$/i.test(location.pathname)) {
       var scopeName = branchName || domainName;
       document.title = isEn()
-        ? (scopeName ? scopeName + ' · Open-source project catalog · Z-Studio' : 'Open-source project catalog · Domain → Branch → Project · Z-Studio')
-        : (scopeName ? scopeName + ' · 开源项目分类目录 · Z-Studio' : '开源项目分类 · 领域 → 分支 → 项目 · Z-Studio');
+        ? (scopeName ? scopeName + ' · Open-source project catalog · 星栈开发平台' : 'Open-source project catalog · Domain → Branch → Project · 星栈开发平台')
+        : (scopeName ? scopeName + ' · 开源项目分类目录 · 星栈开发平台' : '开源项目分类 · 领域 → 分支 → 项目 · 星栈开发平台');
     }
     return h;
   }
@@ -499,16 +501,20 @@
           return '<div class="hub-stat"><b>' + fmtNum(c[0]) + '</b><span>' + esc(c[1]) + '</span><em>' + esc(c[2]) + '</em></div>';
         }).join('');
       }
-      var h = '<div id="pcat-top">' + renderCatalog(cat, { mode: 'home' }) + '</div>';
+      var hasCatalog = ((cat.domains || []).length > 0) || (Number(cc.projects) || 0) > 0;
+      var h = hasCatalog ? ('<div id="pcat-top">' + renderCatalog(cat, { mode: 'home' }) + '</div>') : '';
 
       // 最新动态：按主题适度分散，避免单个项目的整批推送挤掉编译、发布等其他进展；保持滚动更新
       var feeds = diverseFeed(feed.items || [], 10, 2);
       if (feeds.length) {
         h += '<section class="home-block" data-home-feed>' +
-          '<div class="hub-block-head"><div><h2>' + esc(L('Z 系最近进展', 'Latest Z-series progress')) + '</h2>' +
+          '<div class="hub-block-head"><div><h2>' + esc(L('平台最近进展', 'Latest updates')) + '</h2>' +
           '<p>' + esc(L('代码提交、多平台编译、版本发布、实验记录、文档更新和社区讨论，按时间汇在这里。页面更新于 ', 'Commits, multi-platform builds, releases, experiments, doc updates and community threads in one timeline. Updated ')) + esc(beijingNow()) + ' UTC+8</p></div>' +
           '<a class="hub-more" href="' + esc(siteUrl('updates.html')) + '">' + esc(L('全部进展 →', 'All progress →')) + '</a></div>' +
           '<div class="hub-panel hub-feed">' + feeds.map(renderFeedItem).join('') + '</div></section>';
+      }
+      if (!hasCatalog) {
+        h += '<section class="home-block"><div class="hub-block-head"><div><h2>' + esc(L('开源项目目录', 'Project directory')) + '</h2><p>' + esc(L('目录内容由后台创建，当前为空白状态。', 'The directory is built in the admin backend and is currently empty.')) + '</p></div><a class="hub-more" href="' + esc(siteUrl('topics.html')) + '">' + esc(L('开源项目目录 →', 'Project directory →')) + '</a></div></section>';
       }
       h += '<section class="home-block home-friends-block" data-home-friends></section>';
       root.innerHTML = h;
@@ -752,7 +758,7 @@
   }
   function channelDefaultLabel(ch) {
     if (ch === 'forum') return L('社区论坛', 'Community forum');
-    if (ch === 'contact_owner') return L('联系站长 / COO', 'Contact the site owner / COO');
+    if (ch === 'contact_owner') return L('联系管理员', 'Contact administrator');
     if (ch === 'qq_group') return L('社区 QQ 群', 'Community QQ group');
     if (/issue/i.test(ch)) return L('仓库 Issues', 'Repository Issues');
     return L('链接', 'Link');
@@ -785,7 +791,7 @@
     };
     var contactDef = {
       url: siteUrl('contact.html'),
-      labelZh: '联系站长 / COO', labelEn: 'Contact the site owner / COO',
+      labelZh: '联系管理员', labelEn: 'Contact administrator',
       textZh: '表单留言 咨询；微信 / 电话需在留言里留下联系方式。',
       textEn: 'Leave a message via the form; for WeChat / phone, leave your contact details in the message.',
       external: false
@@ -1000,9 +1006,43 @@
     }
     return parts.join('');
   }
+  function layoutProjectMasonry(list) {
+    if (!list || !list.classList.contains('is-dense')) return;
+    var allCards = qsa('[data-demo-card]', list);
+    var cards = allCards.filter(function (c) { return !c.hidden; });
+    allCards.forEach(function (c) { if (c.hidden) c.style.gridRowEnd = ''; });
+    if (!cards.length) { list.classList.remove('is-masonry'); return; }
+    if (list.classList.contains('is-masonry')) {
+      list.classList.remove('is-masonry');
+      cards.forEach(function (c) { c.style.gridRowEnd = ''; });
+    }
+    var spans = cards.map(function (c) {
+      return Math.max(1, Math.ceil((c.getBoundingClientRect().height + 12) / 4));
+    });
+    list.classList.add('is-masonry');
+    cards.forEach(function (c, i) { c.style.gridRowEnd = 'span ' + spans[i]; });
+  }
   function bindProjectTools(root) {
     var input = qs('[data-demo-filter]', root);
     var list = qs('[data-demo-list]', root);
+    if (list && list.classList.contains('is-dense')) {
+      layoutProjectMasonry(list);
+      var rzTimer = null;
+      var relayout = function (delay) {
+        clearTimeout(rzTimer);
+        rzTimer = setTimeout(function () { layoutProjectMasonry(list); }, delay);
+      };
+      window.addEventListener('resize', function () { relayout(120); });
+      if (window.ResizeObserver) {
+        var lastW = list.clientWidth;
+        var ro = new ResizeObserver(function () {
+          if (Math.abs(list.clientWidth - lastW) < 1) return;
+          lastW = list.clientWidth;
+          relayout(60);
+        });
+        ro.observe(list);
+      }
+    }
     if (input && list) {
       var cards = qsa('[data-demo-card]', list);
       var shown = qs('[data-demo-shown]', root);
@@ -1020,6 +1060,7 @@
           });
           if (shown) shown.textContent = (isEn() ? 'Showing ' : '显示 ') + fmtNum(n) + ' / ' + fmtNum(cards.length);
           if (empty) empty.hidden = n > 0;
+          layoutProjectMasonry(list);
         }, 80);
       });
       input.addEventListener('search', function () {
@@ -1050,7 +1091,7 @@
       var catInfo = res.catalog || {};
       var title = pick(p, 'title');
       var summary = pick(p, 'summary');
-      document.title = title + ' · Z-Studio';
+      document.title = title + ' · 星栈开发平台';
       var elT = qs('[data-proj-title]'); if (elT) elT.textContent = title;
       var elS = qs('[data-proj-summary]'); if (elS) elS.textContent = summary || L('开源项目资产档案：包、Demo、依赖与真实截图。', 'Open-source project asset record: packages, demos, dependencies and real screenshots.');
       var crumbEl = qs('[data-proj-breadcrumb]', page);

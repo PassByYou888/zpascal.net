@@ -1,5 +1,5 @@
 /*!
- * Z-Studio 全站用户系统前端（zsite-user.js）
+ * 星栈开发平台 全站用户系统前端（zsite-user.js）
  * - 页头账号入口：未登录「登录」弹窗，已登录头像 + 未读数 → /im.html
  * - 全站公告条：读取 /api/site/announcements.json
  * - 会话 API：/api/auth/me、/api/auth/login、/api/auth/register、/api/auth/logout
@@ -115,7 +115,7 @@
     if (body.length > 64) body = body.slice(0, 64) + '…';
     if (body) main.appendChild(el('span', 'zuser-notice-body', body));
     box.appendChild(main);
-    var isContact = !!(pv.fromSystem && String(pv.fromName || '').indexOf('联系站长') >= 0);
+    var isContact = !!(pv.fromSystem && String(pv.fromName || '').indexOf('联系管理员') >= 0);
     box.appendChild(el('span', 'zuser-notice-go', T(isContact ? '查看留言 →' : '查看 →', isContact ? 'View →' : 'View →')));
     box.addEventListener('click', function () {
       hideNotice();
@@ -147,7 +147,7 @@
     if (document.hidden || document.visibilityState === 'hidden') return;
     var from = d.fromUser || {};
     var nm = from.displayName || from.username || T('站内用户', 'Site user');
-    var isContact = from.username === 'zcontact' || String(nm).indexOf('联系站长') >= 0;
+    var isContact = from.username === 'zcontact' || String(nm).indexOf('联系管理员') >= 0;
     showNotice({ id: mid, from: m.from, fromName: nm, fromSystem: isContact, body: m.body || '', kind: m.kind || 'text' });
   }
   var noticeStream = null;
@@ -575,7 +575,7 @@
     modal.setAttribute('data-zuser-modal', '');
     var card = el('div', 'zuser-card');
     var head = el('div', 'zuser-card-head');
-    head.appendChild(el('strong', '', T('登录 Z-Studio', 'Sign in to Z-Studio')));
+    head.appendChild(el('strong', '', T('登录 星栈开发平台', 'Sign in to 星栈开发平台')));
     var close = el('button', 'zuser-close', '×');
     close.type = 'button';
     close.setAttribute('aria-label', T('关闭', 'Close'));
@@ -757,7 +757,7 @@
       form.appendChild(el('p', 'zuser-hint', T('修改 QQ 号后需要重新匹配 QQ 群画像；已绑定的画像会自动清除。', 'Changing QQ clears the bound QQ-group persona until re-matched.')));
       form.appendChild(el('p', 'zuser-hint zuser-social-hint', T('社交辨识标签（可选）：填写后会显示在你的主页、帖子和站内消息中，方便同行在社区里认出你。', 'Social badges (optional): shown on your profile, posts and messages so peers can recognize you.')));
       form.appendChild(idField(T('GitHub 账号', 'GitHub account'), 'github', { maxlength: '80', autocomplete: 'off', placeholder: T('用户名或主页链接，例如 octocat', 'username or profile URL, e.g. octocat') }));
-      form.appendChild(idField(T('正在开发的产品', 'Product you are building'), 'productName', { maxlength: '40', autocomplete: 'off', placeholder: T('例如 Z-Studio', 'e.g. Z-Studio') }));
+      form.appendChild(idField(T('正在开发的产品', 'Product you are building'), 'productName', { maxlength: '40', autocomplete: 'off', placeholder: T('例如 星栈开发平台', 'e.g. 星栈开发平台') }));
       form.appendChild(idField(T('产品链接（可选）', 'Product link (optional)'), 'productUrl', { maxlength: '240', autocomplete: 'off', placeholder: 'https://...' }));
       var save = el('button', 'zuser-submit', T('保存社区身份', 'Save identity')); save.type = 'submit';
       form.appendChild(save);

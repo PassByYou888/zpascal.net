@@ -15,7 +15,7 @@ const net = require('net');
 const CAPABILITIES = ['VERSION 2', 'IMPLEMENTATION zforum-nntp 1.0', 'READER', 'LIST ACTIVE NEWSGROUPS OVERVIEW.FMT HEADERS', 'OVER', 'HDR', 'XPAT'];
 
 const HELP_LINES = [
-  'Z-Studio Forum NNTP read-only mirror',
+  '星栈开发平台 Forum NNTP read-only mirror',
   'Allowed (browse & search only):',
   '  CAPABILITIES  DATE  HELP  MODE READER  QUIT',
   '  LIST [ACTIVE|NEWSGROUPS|OVERVIEW.FMT|HEADERS] [wildmat]',

@@ -1,13 +1,13 @@
-# Z 系网站源代码（Z-Studio Site）
+# Z 系网站源代码（星栈开发平台 Site）
 
-这是 **Z 系网站的完整源代码**仓库，包含对外展示站、社区论坛（zforum）、运营后台、消息与好友、运营 API、Z 系推荐引擎（site-engine）以及配套的数据构建脚本。
+这是 **Z 系网站的完整源代码**仓库，采用 **开源空站模板** 形态发布（站点品牌：**星栈开发平台 / StarStack Dev Platform**）。仓库包含对外展示站、社区论坛（zforum）、运营后台、消息与好友、运营 API、站点推荐服务（site-engine）以及全部二进制组件的源码与构建工程。
 
-仓库按 **空白站点（empty site）** 形态发布：
+仓库不携带任何生产内容，只提供网站框架、页面模式与后台能力：
 
 - **不包含任何生产数据**：没有用户账号、帖子、回复、私信、投稿、上传图片、站点推送记录或统计日志。
 - **不包含任何密码、密钥、证书或 Token**：所有凭据在首次启动时于本机随机生成，并写入被 `.gitignore` 忽略的 `zforum/data/`。
-- **不包含任何可下载的二进制文件**：没有安装包、压缩包、预编译 exe/dll；网站运行所需的二进制组件都以源码形式提供，并附带构建工程与脚本，由使用者自行编译。
-- **所有内容由使用者自行建设**：论坛、项目目录、能力目录、行业方案、图库与推送内容均从空数据开始，首次启动只初始化管理员、邀请码与一篇通用欢迎帖。
+- **不包含任何可下载内容或预编译二进制**：没有安装包、压缩包、下载目录或编译好的 exe/dll；网站运行所需的二进制组件均以源码形式提供，并附带编译脚本与工程，由使用者自行编译。
+- **所有内容由使用者自行建设**：论坛、开源项目目录、能力目录、行业方案、图库与推送内容均从空数据开始。开源项目目录不预置分类、分支或项目，由管理员在后台按需创建；首次启动只初始化管理员、邀请码与一篇通用欢迎帖。
 
 > English version: [README_EN.md](README_EN.md)
 
@@ -21,32 +21,31 @@
 ├── zforum/
 │   ├── server.js                        # Node.js 站点宿主：静态站 + 论坛 + 后台 + 运营 API + NNTP
 │   ├── admin.js                         # 命令行运维工具（重置密码等）
-│   ├── rebuild-project-catalog.js       # 重建项目目录
+│   ├── rebuild-project-catalog.js       # 按后台数据重建开源项目目录静态快照
 │   ├── lib/                             # 论坛、用户、内容、分类、邮件、风控、视图等模块
 │   ├── assets/                          # 论坛前端脚本与样式
 │   └── service/                         # ZForumHost.cs（Windows 服务包装器源码与构建脚本）
 ├── site-engine/
-│   ├── src/zsite_engine.pas             # Z 系推荐与目录服务（Object Pascal / Free Pascal）
+│   ├── src/zsite_engine.pas             # 推荐与目录服务（Object Pascal / Free Pascal）
 │   ├── vendor/zcore/                    # 引擎依赖的 ZCore 单元闭包（随仓库自带）
 │   ├── data/                            # 空站点 JSON 数据模板
-│   ├── tools/                           # 分发数据构建脚本
 │   ├── build.cmd / build.sh             # 引擎构建脚本
 │   └── README.md                        # 引擎构建与数据说明
-├── tools/                               # 站点内容目录 / 集成 / 页面生成工具（Python 3）
+├── tools/README.md                      # 内容构建工具说明（生产内容脚本不随空站分发）
 ├── scripts/                             # 一键构建全部二进制组件的脚本
 └── docs/screenshots/                    # README 截图（由空白站点本地启动后截取）
 ```
 
 ## 主要模块
 
-- `wwwroot/`：展示站前端，包含首页、动态、项目目录、主题分类、能力目录、行业方案、图库、搜索、投稿、社区动态、消息与好友、个人资料、关于、联系、404 等页面，支持中英文切换、明暗主题和响应式布局。
+- `wwwroot/`：展示站前端，包含首页、动态、开源项目目录、项目看板、能力目录、行业方案、图库、搜索、投稿、社区动态、消息与好友、个人资料、关于、联系、404 等页面，支持中英文切换、明暗主题和响应式布局。
 - `zforum/`：完整社区后端，包含邀请码注册/登录、板块与主题、回帖、站内消息与好友、投稿、内容推送、邮件模板、NNTP 只读镜像、访问统计与限流保护。
 - `zforum/lib/views.js`、`web.js`：服务端渲染页面、路由与 API。
 - `admin.js` 与 `/admin/`：运营后台与命令行管理工具。
-- `site-engine/`：Pascal 编写的本地推荐与目录服务，提供能力推荐、目录图谱与站点数据接口；不启动引擎时网站主体仍可运行。
-- `tools/`：使用 Python 3 标准库的内容图谱、页面生成与集成脚本。
+- `site-engine/`：Pascal 编写的本地推荐与目录服务，提供目录图谱与站点数据接口；不启动引擎时网站主体仍可运行。
+- `wwwroot/assets/*.json`、`site-engine/data/*.json`：可直接运行的空数据模板；项目目录、分类与内容均在后台建立。
 
-运行依赖：**Node.js 18+（零 npm 依赖，使用 Node 内置模块）**。工具脚本需要 Python 3（仅标准库）。引擎构建需要 Free Pascal 3.2.2+；Windows 服务包装器需要 .NET Framework 4.x 的 `csc.exe`。
+运行依赖：**Node.js 18+（零 npm 依赖，使用 Node 内置模块）**。引擎构建需要 Free Pascal 3.2.2+；Windows 服务包装器需要 .NET Framework 4.x 的 `csc.exe`。
 
 ## 快速开始（本地空白站点）
 
@@ -90,8 +89,8 @@
 
 首次启动时，`zforum/data/` 会自动创建（该目录已被 `.gitignore` 忽略，不会进入仓库）：
 
-- `zforum/data/initial_credentials.txt`：管理员用户名 `zstudio`、本机随机生成的初始密码，以及 10 个首批邀请码（单次使用、30 天有效）。
-- `zforum/data/admin-console-initial.txt`：人类运营后台 `/admin/` 的初始管理口令。
+- `zforum/data/initial_credentials.txt`：管理员用户名 `admin`、本机随机生成的初始密码，以及 10 个首批邀请码（单次使用、30 天有效）。
+- `zforum/data/admin-console-initial.txt`：运营后台 `/admin/` 的初始管理口令。
 - `zforum/data/ops_token.txt`：运营 API 的本地 Token（如启用）。
 - `zforum/data/forum.json`：论坛数据库（仅含 1 篇空白站点欢迎帖）。
 - `zforum/data/site-data/`：站点动态数据目录（空）。
@@ -100,14 +99,14 @@
 
 ```powershell
 cd zforum
-node admin.js passwd zstudio 你的新密码
+node admin.js passwd admin 你的新密码
 ```
 
 ## 二进制组件：源码与构建方式
 
-仓库**不提交任何预编译二进制**。网站运行时会用到以下可执行组件，二者的源码、依赖和构建脚本都已包含在仓库中：
+仓库**不提交任何预编译二进制**。网站运行时会用到以下可执行组件，二者的源码、依赖和构建工程都已包含在仓库中：
 
-- **推荐引擎 `site-engine/zsite_engine.exe`（Windows）或 `site-engine/zsite_engine`（Linux/macOS）**
+- **推荐服务 `site-engine/zsite_engine.exe`（Windows）或 `site-engine/zsite_engine`（Linux/macOS）**
   - 源码与工程：`site-engine/src/zsite_engine.pas`，依赖单元位于 `site-engine/vendor/zcore/`（含 `Learn/` 闭包）。
   - 构建：Windows 执行 `site-engine\build.cmd`；Linux / macOS 执行 `sh site-engine/build.sh`。
   - 要求 Free Pascal 3.2.2+，使用 `-Mdelphi -O2`，不依赖任何外部绝对路径。
@@ -128,10 +127,11 @@ scripts\build-binaries.cmd
 ## 空白站点与数据说明
 
 - `wwwroot/assets/*.json`、`wwwroot/*.json` 与 `site-engine/data/*.json` 均为**空白数据模板**（计数为 0、数组为空），可直接运行。
+- 开源项目目录、分类、分支与项目全部由后台创建；内容构建脚本不随空站模板分发，说明见 [`tools/README.md`](tools/README.md)。
 - 论坛数据库、用户上传、推送图片、生产截图、发布包和下载目录均未随仓库分发；静态页面中涉及被移除媒体资源的位置使用中性占位图，不指向任何外部私有资源。
-- 能力目录、行业方案、图库等页面在空白状态下显示空状态提示；站点管理员部署后可在 `wwwroot/assets/` 与 `site-engine/data/` 中填入自己的数据，或通过 `tools/` 与运营后台生成自己的内容。
+- 能力目录、行业方案、图库等页面在空白状态下显示空状态提示；部署后可在后台或数据接口中录入自己的内容。
 - 页面中的 `__SITE_ORIGIN__` / `__SITE_HOST__` 是域名占位符，zforum 在响应静态页面时会按 `.env` 中的 `ZF_PUBLIC_ORIGIN` / `ZF_SITE_HOST` 或请求 Host 自动替换，不需要改页面源码。
-- 页面底部与示例文案中的 `contact@example.com`、组织链接等均为可替换的公开占位或公开项目链接；部署前请按需修改为自己的站点信息。
+- 页面中的 `contact@example.com` 等示例值均为占位，部署前请按需修改为自己的站点信息。
 
 ### 部署安全清单
 
@@ -165,9 +165,9 @@ scripts\build-binaries.cmd
 
 ### 展示站页面
 
-**项目分类目录**
+**开源项目目录（空白模板）**
 
-<img src="docs/screenshots/06-topics.jpg" alt="项目分类目录" width="720">
+<img src="docs/screenshots/06-topics.jpg" alt="开源项目目录" width="720">
 
 **动态与更新**
 
@@ -209,33 +209,33 @@ scripts\build-binaries.cmd
 
 <img src="docs/screenshots/13-about.jpg" alt="关于" width="720">
 
-**联系站长**
+**联系管理员**
 
-<img src="docs/screenshots/14-contact.jpg" alt="联系站长" width="720">
+<img src="docs/screenshots/14-contact.jpg" alt="联系管理员" width="720">
 
-**用户投稿**
+**内容投稿**
 
-<img src="docs/screenshots/15-submission.jpg" alt="用户投稿" width="720">
+<img src="docs/screenshots/15-submission.jpg" alt="内容投稿" width="720">
 
 **截图走廊（空白状态）**
 
 <img src="docs/screenshots/25-corridor.jpg" alt="截图走廊" width="720">
 
-**Z-Studio 页面（空白模板）**
+**一键分发目录（空白模板）**
 
-<img src="docs/screenshots/26-zstudio.jpg" alt="Z-Studio 页面" width="720">
+<img src="docs/screenshots/26-dist.jpg" alt="一键分发目录" width="720">
 
-**Z-AgentHub 页面（空白模板）**
+**RSS / Atom 订阅**
 
-<img src="docs/screenshots/27-zagenthub.jpg" alt="Z-AgentHub 页面" width="720">
+<img src="docs/screenshots/27-feeds.jpg" alt="RSS / Atom 订阅" width="720">
 
 **消息与好友（未登录状态）**
 
 <img src="docs/screenshots/23-im.jpg" alt="消息与好友" width="720">
 
-**个人资料**
+**知识画像与个人资料**
 
-<img src="docs/screenshots/24-profile.jpg" alt="个人资料" width="720">
+<img src="docs/screenshots/24-profile.jpg" alt="知识画像与个人资料" width="720">
 
 ### 论坛与后台
 
@@ -269,4 +269,4 @@ scripts\build-binaries.cmd
 
 ## 许可证
 
-[MIT License](LICENSE) © 2026 Z-Series Contributors
+[MIT License](LICENSE) © 2026 StarStack Contributors

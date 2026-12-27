@@ -151,7 +151,7 @@ class WebApp {
   constructor(store, cfg) {
     this.store = store;
     this.cfg = cfg;
-    this.siteData = new SiteData(cfg.siteDataDir || path.join(cfg.dataDir, 'site-data'));
+    this.siteData = new SiteData(cfg.siteDataDir || path.join(cfg.dataDir, 'site-data'), { webRoot: cfg.webRoot });
     this.zstudioData = new ZStudioData({
       dataDir: path.join(this.siteData.dir, 'zstudio'),
       webRoot: cfg.webRoot,
@@ -326,7 +326,7 @@ class WebApp {
     return true;
   }
 
-  // ---------- Z-Studio 一键传播：截图与分享落地页数据 ----------
+  // ---------- 星栈开发平台 一键传播：截图与分享落地页数据 ----------
   async handleShareApi(req, res, pathname, method) {
     const isGet = method === 'GET' || method === 'HEAD';
     if (pathname === '/api/share/create') {
@@ -544,7 +544,7 @@ class WebApp {
   }
 
   submissionGate(user) {
-    // 新策略：所有注册登录用户默认都可以推送，但必须先同意《Z 系推送许可协议》，提交后由 Z 系 COO 每小时审核
+    // 新策略：所有注册登录用户默认都可以推送，但必须先同意《推送许可协议》，提交后由 平台 COO 每小时审核
     if (!user || !user.id) return '请先登录后再推送。';
     return '';
   }
@@ -555,7 +555,7 @@ class WebApp {
       ok: false,
       error: 'push_agreement_required',
       code: 'push_agreement_required',
-      message: '推送前必须先阅读并同意《Z 系推送许可协议》。',
+      message: '推送前必须先阅读并同意《推送许可协议》。',
       pushAgreement: agreementInfo(user)
     };
   }
@@ -762,7 +762,7 @@ class WebApp {
       const ok = this.social.revokeToken(auth.user.id, id);
       return this.sendJson(res, req, ok ? 200 : 404, { ok, error: ok ? undefined : 'not_found' });
     }
-    // ---------- 联系站长：个人中心自助设置接收账号 / 回读永久留言历史 ----------
+    // ---------- 联系管理员：个人中心自助设置接收账号 / 回读永久留言历史 ----------
     if (pathname === '/api/auth/contact-owner' && isGet) {
       const auth = this.authContext(req);
       if (!auth) return this.sendJson(res, req, 401, { ok: false, error: 'login_required' });
@@ -788,7 +788,7 @@ class WebApp {
       if (!auth) return this.sendJson(res, req, 401, { ok: false, error: 'login_required' });
       const owner = this.getContactOwner();
       const allowed = auth.user.role === 'admin' || !!(owner && owner.userId === auth.user.id);
-      if (!allowed) return this.sendJson(res, req, 403, { ok: false, error: 'forbidden', message: '仅「联系站长」接收账号或站点管理员可查看留言历史。' });
+      if (!allowed) return this.sendJson(res, req, 403, { ok: false, error: 'forbidden', message: '仅「联系管理员」接收账号或站点管理员可查看留言历史。' });
       const list = this.listContactHistory({ page: url.searchParams.get('page'), limit: url.searchParams.get('limit') });
       return this.sendJson(res, req, 200, Object.assign({ ok: true, readonly: true }, list));
     }
@@ -875,7 +875,7 @@ class WebApp {
     }
     if (pathname === '/api/auth/push-agreement') {
       if (p.accepted !== true) {
-        return this.sendJson(res, req, 400, { ok: false, error: 'agreement_not_accepted', message: '请先勾选同意《Z 系推送许可协议》后再继续。' });
+        return this.sendJson(res, req, 400, { ok: false, error: 'agreement_not_accepted', message: '请先勾选同意《推送许可协议》后再继续。' });
       }
       const r = this.store.recordPushAgreement(auth.user.id, p.version || '');
       if (!r.ok) {
@@ -883,7 +883,7 @@ class WebApp {
         return this.sendJson(res, req, mismatch ? 409 : 400, {
           ok: false,
           error: r.error,
-          message: mismatch ? '《Z 系推送许可协议》已更新，请刷新页面后重新阅读并同意。' : '记录协议同意状态失败，请稍后重试。',
+          message: mismatch ? '《推送许可协议》已更新，请刷新页面后重新阅读并同意。' : '记录协议同意状态失败，请稍后重试。',
           pushAgreement: agreementInfo(auth.user)
         });
       }
@@ -918,7 +918,7 @@ class WebApp {
       const prof = this.social.updateProfile(auth.user.id, { bio: p.bio, color: p.color, persona: p.persona });
       return this.sendJson(res, req, 200, { ok: true, user: this.selfAccount(auth.user), profile: { bio: prof.bio, color: prof.color, persona: prof.persona || '' } });
     }
-    // 联系站长：站点管理员在个人中心一键把自己设为接收账号 / 解除绑定
+    // 联系管理员：站点管理员在个人中心一键把自己设为接收账号 / 解除绑定
     if (pathname === '/api/auth/contact-owner/claim') {
       const elig = this.contactOwnerEligibility(auth.user);
       if (!elig.eligible) {
@@ -1250,7 +1250,7 @@ class WebApp {
     return this.mailer.masterAddress(this.publicHost(req));
   }
 
-  // ---------- 联系站长 → 站长账号绑定（站内消息通知） ----------
+  // ---------- 联系管理员 → 管理员账号绑定（站内消息通知） ----------
   contactOwnerFile() { return path.join(this.siteData.dir, 'contact-owner.json'); }
 
   getContactOwner() {
@@ -1284,7 +1284,7 @@ class WebApp {
 
   contactRelayUser() {
     try {
-      return this.store.ensureSystemUser({ username: 'zcontact', displayName: '联系站长留言', kind: 'contact-relay' });
+      return this.store.ensureSystemUser({ username: 'zcontact', displayName: '联系管理员留言', kind: 'contact-relay' });
     } catch (e) { return null; }
   }
 
@@ -1299,7 +1299,7 @@ class WebApp {
     const max = 3000;
     if (text.length > max) text = text.slice(0, max) + '\n……（内容较长已截断，完整留言见后台信箱：/forum/admin/mailbox?id=' + item.id + '）';
     const lines = [];
-    lines.push('【联系站长 · 新留言 #' + item.id + '】');
+    lines.push('【联系管理员 · 新留言 #' + item.id + '】');
     lines.push('来自：' + (item.name || '访客') + (item.email ? '（' + item.email + '）' : '（未留邮箱）'));
     lines.push('主题：' + (item.subject || ''));
     lines.push('内容：' + text);
@@ -1308,7 +1308,7 @@ class WebApp {
     return lines.join('\n');
   }
 
-  /** 把一条“联系站长”留言投递到已绑定站长账号的站内消息（IM）→ 账号页头出现未读并弹出通知 */
+  /** 把一条“联系管理员”留言投递到已绑定管理员账号的站内消息（IM）→ 账号页头出现未读并弹出通知 */
   deliverContactInbox(item) {
     try {
       const owner = this.getContactOwner();
@@ -1325,7 +1325,7 @@ class WebApp {
     }
   }
 
-  // ---------- 联系站长 · 永久留言历史（只增不删）与自助绑定 ----------
+  // ---------- 联系管理员 · 永久留言历史（只增不删）与自助绑定 ----------
   contactHistoryFile() { return path.join(this.siteData.dir, 'contact-history.json'); }
 
   _historyRecordFromMailbox(m) {
@@ -1411,7 +1411,7 @@ class WebApp {
     }
   }
 
-  /** 联系站长接收账号资格：站点管理员 */
+  /** 联系管理员接收账号资格：站点管理员 */
   contactOwnerEligibility(user) {
     if (!user || user.system) return { eligible: false, reason: 'guest' };
     if (user.role === 'admin') return { eligible: true, reason: 'admin' };
@@ -1449,20 +1449,20 @@ class WebApp {
     return { page, limit: pageSize, total, totalPages, items: rows };
   }
 
-  /** 发送一条“联系站长”站内消息测试（运营后台 / ops 共用） */
+  /** 发送一条“联系管理员”站内消息测试（运营后台 / ops 共用） */
   sendContactTest(owner, text) {
     const target = owner && this.store.getUser(Number(owner.userId));
     const sys = this.contactRelayUser();
     if (!target || target.system || !sys || sys.id === target.id) return { ok: false, error: 'relay_unavailable' };
-    const r = this.social.sendMessage(sys.id, target.id, String(text || '【联系站长 · 测试】站内消息通知通道测试：绑定账号可正常接收「联系站长」留言通知，留言也会永久保存在「联系站长 · 留言历史」中。'), '', {});
+    const r = this.social.sendMessage(sys.id, target.id, String(text || '【联系管理员 · 测试】站内消息通知通道测试：绑定账号可正常接收「联系管理员」留言通知，留言也会永久保存在「联系管理员 · 留言历史」中。'), '', {});
     if (!r || !r.ok) return { ok: false, error: 'send_failed' };
     return { ok: true, messageId: r.message && r.message.id };
   }
 
-  /** 联系站长短信通知：新留言到达时给站长手机发一条短信（配置见 data/sms-config.json） */
+  /** 联系管理员短信通知：新留言到达时给管理员手机发一条短信（配置见 data/sms-config.json） */
   buildContactSmsText(item) {
     const c = this.sms.getConfig();
-    const tpl = c.contactTemplate || '【ZStudio】收到联系站长新留言，来自{name}，主题：{subject}，请登录 example.com 查看。';
+    const tpl = c.contactTemplate || '【ZStudio】收到联系管理员新留言，来自{name}，主题：{subject}，请登录 example.com 查看。';
     const short = (s, n) => { const t = String(s || '').replace(/\s+/g, ' ').trim(); return t.length > n ? t.slice(0, n) + '…' : t; };
     return tpl
       .replace(/\{id\}/g, String(item.id || ''))
@@ -1527,7 +1527,7 @@ class WebApp {
     if (b.secure !== undefined) next.secure = !!b.secure;
     if (b.starttls !== undefined) next.starttls = !!b.starttls;
     if (b.user !== undefined) next.user = str(b.user);
-    if (b.fromName !== undefined) next.fromName = str(b.fromName) || 'Z-Studio 社区';
+    if (b.fromName !== undefined) next.fromName = str(b.fromName) || '星栈开发平台 社区';
     if (b.fromEmail !== undefined) next.fromEmail = str(b.fromEmail);
     if (b.masterEmail !== undefined) next.masterEmail = str(b.masterEmail);
     if (b.enabled !== undefined) next.enabled = !!b.enabled;
@@ -1535,7 +1535,7 @@ class WebApp {
     const reMail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!next.host) return { ok: false, error: 'SMTP 主机不能为空。' };
     if (!reMail.test(String(next.fromEmail || ''))) return { ok: false, error: '发件邮箱格式不正确。' };
-    if (next.masterEmail && !reMail.test(String(next.masterEmail))) return { ok: false, error: '站长收件邮箱格式不正确。' };
+    if (next.masterEmail && !reMail.test(String(next.masterEmail))) return { ok: false, error: '管理员收件邮箱格式不正确。' };
     if (next.enabled !== false && !next.pass) return { ok: false, error: '请填写 SMTP 密码。' };
     try {
       const tmp = file + '.tmp-' + process.pid;
@@ -1550,7 +1550,7 @@ class WebApp {
     return { ok: true, config: this.getMailConfigPublic() };
   }
 
-  /** 运营后台「发送测试邮件」（发给站长收件地址；未配置 SMTP 时入队等待） */
+  /** 运营后台「发送测试邮件」（发给管理员收件地址；未配置 SMTP 时入队等待） */
   sendNotifyTestMail() {
     const tpl = mailTemplates.testEmail({ origin: 'https://example.com' });
     const to = this.mailer.masterAddress('example.com');
@@ -1782,7 +1782,7 @@ class WebApp {
     res.end(req.method === 'HEAD' ? undefined : buf);
   }
 
-  // 反向代理到本机 Z 系 Pascal 引擎（zsite_engine.exe），失败返回 false 由调用方兜底
+  // 反向代理到本机 平台 Pascal 引擎（zsite_engine.exe），失败返回 false 由调用方兜底
   proxyEngine(req, res, pathname, search) {
     const port = Number(this.cfg.enginePort || process.env.ZSITE_ENGINE_PORT || 18090);
     const fullPath = pathname + (search || '');
@@ -1845,7 +1845,7 @@ class WebApp {
     return tryOnce(0);
   }
 
-  // ---------- 用户推送 / 投稿（Z-Studio 数据中台入口） ----------
+  // ---------- 用户推送 / 投稿（星栈开发平台 数据中台入口） ----------
   async handleSubmissionsApi(req, res, url, pathname, method) {
     const sub = pathname.slice('/api/zstudio/submissions'.length).replace(/\/+$/, '') || '';
     const origin = this.publicOrigin(req) || 'https://example.com';
@@ -1949,12 +1949,12 @@ class WebApp {
         const status = /too_large|payload_too_large/i.test(code) ? 413 : 400;
         return this.sendJson(res, req, status, { ok: false, error: code, index: e && e.index });
       }
-      // 先审后发：投稿创建后进入 pending（待 Z 系 COO 审核），审核通过后才写入站内动态、RSS 与搜索引擎
+      // 先审后发：投稿创建后进入 pending（待 平台 COO 审核），审核通过后才写入站内动态、RSS 与搜索引擎
       const view = this.submissions.publicView(created);
       return this.sendJson(res, req, 201, {
         ok: true,
         pending_review: true,
-        message: '已提交，进入等待审核。审核由 AI 团队负责运营，Z 系 COO 每小时定时审核一次；你无需在页面等待，可以先去做自己的事，审核结果会通过站内消息通知你。审核通过后才会展示在站点、站内动态与 RSS 上。',
+        message: '已提交，进入等待审核。审核由 AI 团队负责运营，平台 COO 每小时定时审核一次；你无需在页面等待，可以先去做自己的事，审核结果会通过站内消息通知你。审核通过后才会展示在站点、站内动态与 RSS 上。',
         submission: view,
         classification: {
           l1: view.l1, l2: view.l2, l3: view.l3,
@@ -2017,7 +2017,7 @@ class WebApp {
       return this.sendJson(res, req, 200, {
         ok: true,
         pending_review: pendingReview,
-        message: pendingReview ? '修改已保存，重新进入待审核；Z 系 COO 审核通过后会更新展示。' : '修改已保存并同步。',
+        message: pendingReview ? '修改已保存，重新进入待审核；平台 COO 审核通过后会更新展示。' : '修改已保存并同步。',
         submission: view,
         classification: {
           l1: view.l1, l2: view.l2, l3: view.l3,
@@ -2096,7 +2096,7 @@ class WebApp {
       if (pathname === '/contact') return this.redirect(res, '/contact.html', 301);
       if (pathname === '/login') return this.redirect(res, '/forum/login', 302);
       if (pathname === '/register') return this.redirect(res, '/forum/register', 302);
-      // ---------- Z 系引擎反向代理（推荐 / 搜索 / 站点动态数据） ----------
+      // ---------- 平台引擎反向代理（推荐 / 搜索 / 站点动态数据） ----------
       if ((method0 === 'GET' || method0 === 'HEAD') && (pathname === '/feed.xml' || pathname === '/atom.xml' || pathname === '/rss.xml' || pathname === '/feed.json')) {
         return this.feeds.serve(req, res, pathname, this.publicOrigin(req));
       }
@@ -2446,7 +2446,7 @@ class WebApp {
       return this.serveAppAsset(req, res, sub.slice('/assets/'.length));
     }
 
-    // Z-Studio 网站侧动态运行数据：数据集 / 下载规则 / 演示截图上传（X-Ops-Token 鉴权）
+    // 星栈开发平台 网站侧动态运行数据：数据集 / 下载规则 / 演示截图上传（X-Ops-Token 鉴权）
     if (sub === '/api/ops/zstudio') {
       if (method !== 'POST') return this.sendJson(res, req, 405, { ok: false, error: 'method_not_allowed' });
       const expect = String(this.cfg.opsToken || '');
@@ -2689,7 +2689,7 @@ class WebApp {
       }
     }
 
-    // Z 系 COO 推送内容审核（X-Ops-Token 鉴权，先审后发）
+    // 平台 COO 推送内容审核（X-Ops-Token 鉴权，先审后发）
     if (sub === '/api/ops/review') {
       if (method !== 'POST') return this.sendJson(res, req, 405, { ok: false, error: 'method_not_allowed' });
       const expect = String(this.cfg.opsToken || '');
@@ -2705,7 +2705,7 @@ class WebApp {
       }
     }
 
-    // Z 系 COO 作者推送权限审核与站内通知（X-Ops-Token 鉴权）
+    // 平台 COO 作者推送权限审核与站内通知（X-Ops-Token 鉴权）
     if (sub === '/api/ops/author') {
       if (method !== 'POST') return this.sendJson(res, req, 405, { ok: false, error: 'method_not_allowed' });
       const expect = String(this.cfg.opsToken || '');
@@ -2721,7 +2721,7 @@ class WebApp {
       }
     }
 
-    // 运营邮件与联系站长留言接口（X-Ops-Token 鉴权）
+    // 运营邮件与联系管理员留言接口（X-Ops-Token 鉴权）
     if (sub === '/api/ops/mail') {
       if (method !== 'POST') return this.sendJson(res, req, 405, { ok: false, error: 'method_not_allowed' });
       const expect = String(this.cfg.opsToken || '');
@@ -2912,7 +2912,7 @@ class WebApp {
       }
       const mailReady = this.isMailReady();
       if (!mailReady) {
-        ctx.flash = { type: 'error', text: '邮件服务尚未配置，暂时无法发送密码重置邮件。请通过「联系站长」给站长留言协助重置密码。' };
+        ctx.flash = { type: 'error', text: '邮件服务尚未配置，暂时无法发送密码重置邮件。请通过「联系管理员」给管理员留言协助重置密码。' };
         return this.sendHtml(req, res, 503, views.forgotPage(ctx, { account }));
       }
       const user = this.store.getUserByUsername(account) || (this.store.findUsersByEmail(account)[0] || null);
@@ -2995,7 +2995,7 @@ class WebApp {
       this.store.save();
       this.setSession(req, res, created.user.id, body.rememberDays);
       this.bindVisitorUser(req, res, created.user);
-      this.setFlash(req, res, 'ok', '注册成功，欢迎加入 Z-Studio 社区论坛！账号已全站通用，你现在可以发帖、加好友和即时聊天了。');
+      this.setFlash(req, res, 'ok', '注册成功，欢迎加入 星栈开发平台 社区论坛！账号已全站通用，你现在可以发帖、加好友和即时聊天了。');
       return this.redirect(res, '/forum/');
     }
 
@@ -3222,10 +3222,10 @@ class WebApp {
       return this.redirect(res, '/forum/t/' + m[1]);
     }
 
-    // ---------- 管理员：站长留言与发信 ----------
+    // ---------- 管理员：管理员留言与发信 ----------
     if (sub === '/admin/mailbox' || sub.indexOf('/admin/mailbox/') === 0) {
       if (!ctx.user) return loginRedirect('/forum/admin/mailbox');
-      if (ctx.user.role !== 'admin') return this.sendForumError(req, res, ctx, 403, '没有权限', '站长留言后台仅论坛管理员可访问。');
+      if (ctx.user.role !== 'admin') return this.sendForumError(req, res, ctx, 403, '没有权限', '管理员留言后台仅论坛管理员可访问。');
       if (sub === '/admin/mailbox' && isGet) {
         const selectedId = parseInt(url.searchParams.get('id'), 10) || 0;
         let selected = null;
@@ -3250,12 +3250,12 @@ class WebApp {
           return this.redirect(res, '/forum/admin/mailbox#contact-owner');
         }
         const doc = this.saveContactOwner(target, 'admin:' + (ctx.user.username || 'admin'));
-        this.setFlash(req, res, doc ? 'ok' : 'error', doc ? ('已绑定：联系站长 → 账号「' + (target.displayName || target.username) + '」，之后的新留言会直接发到该账号的站内消息。') : '写入绑定配置失败，请检查 data/site-data 目录权限。');
+        this.setFlash(req, res, doc ? 'ok' : 'error', doc ? ('已绑定：联系管理员 → 账号「' + (target.displayName || target.username) + '」，之后的新留言会直接发到该账号的站内消息。') : '写入绑定配置失败，请检查 data/site-data 目录权限。');
         return this.redirect(res, '/forum/admin/mailbox#contact-owner');
       }
       if (sub === '/admin/mailbox/owner/unbind' && method === 'POST') {
         const doc = this.saveContactOwner(null, '');
-        this.setFlash(req, res, doc ? 'ok' : 'error', doc ? '已解除站长账号绑定。留言仍会保存在本页信箱并走原有邮件通知。' : '解除绑定失败。');
+        this.setFlash(req, res, doc ? 'ok' : 'error', doc ? '已解除管理员账号绑定。留言仍会保存在本页信箱并走原有邮件通知。' : '解除绑定失败。');
         return this.redirect(res, '/forum/admin/mailbox#contact-owner');
       }
       if (sub === '/admin/mailbox/owner/test' && method === 'POST') {
@@ -3263,10 +3263,10 @@ class WebApp {
         const target = owner ? this.store.getUser(owner.userId) : null;
         const sys = this.contactRelayUser();
         if (!target || !sys) {
-          this.setFlash(req, res, 'error', '尚未绑定站长账号，无法发送站内消息测试。');
+          this.setFlash(req, res, 'error', '尚未绑定管理员账号，无法发送站内消息测试。');
           return this.redirect(res, '/forum/admin/mailbox#contact-owner');
         }
-        const r = this.social.sendMessage(sys.id, target.id, '【联系站长 · 测试】站内消息通知通道测试：绑定账号可正常接收「联系站长」留言通知。', '', {});
+        const r = this.social.sendMessage(sys.id, target.id, '【联系管理员 · 测试】站内消息通知通道测试：绑定账号可正常接收「联系管理员」留言通知。', '', {});
         this.setFlash(req, res, r && r.ok ? 'ok' : 'error', r && r.ok ? ('已向「' + (target.displayName || target.username) + '」的站内消息发送一条测试通知。') : '发送失败。');
         return this.redirect(res, '/forum/admin/mailbox#contact-owner');
       }
@@ -3328,7 +3328,7 @@ class WebApp {
           this.setFlash(req, res, 'error', 'SMTP 尚未配置，无法发送邮件。');
           return this.redirect(res, '/forum/admin/mailbox');
         }
-        const tpl = mailTemplates.masterReply({ name: '朋友', subject, body: text, original: { subject: '联系站长', message: '（站长主动发送）' }, origin });
+        const tpl = mailTemplates.masterReply({ name: '朋友', subject, body: text, original: { subject: '联系管理员', message: '（管理员主动发送）' }, origin });
         const queued = this.enqueueMail(req, tpl, { to, kind: 'master_send' });
         this.setFlash(req, res, queued ? 'ok' : 'error', queued ? '邮件已进入发送队列。' : '发件人地址未配置，无法发送邮件。');
         return this.redirect(res, '/forum/admin/mailbox');
@@ -3363,7 +3363,7 @@ class WebApp {
     return this.sendForumError(req, res, ctx, 404, '页面不存在', '你访问的页面不存在。可以返回论坛首页，或搜索感兴趣的帖子。');
   }
 
-  /** 联系站长公开留言接口：POST /api/contact（JSON） */
+  /** 联系管理员公开留言接口：POST /api/contact（JSON） */
   async handleContactApi(req, res) {
     res.setHeader('Cache-Control', 'no-store');
     const ip = clientIp(req);
@@ -3415,12 +3415,12 @@ class WebApp {
     } catch (e) {
       console.error('[mail] contact notify failed:', e && e.message ? e.message : e);
     }
-    // 已绑定站长账号时：把留言直接投递到该账号的站内消息（IM）→ 账号内未读提示 + 弹出通知
+    // 已绑定管理员账号时：把留言直接投递到该账号的站内消息（IM）→ 账号内未读提示 + 弹出通知
     let inbox = false;
     try { inbox = this.deliverContactInbox(item); } catch (e) { inbox = false; }
-    // 永久留言档案（只增不删）：无论是否绑定/是否删除信箱，这条留言都永久留在联系站长历史里
+    // 永久留言档案（只增不删）：无论是否绑定/是否删除信箱，这条留言都永久留在联系管理员历史里
     try { this.appendContactHistory(item, inbox); } catch (e) { /* 落档失败不影响留言提交 */ }
-    // 短信通知：配置了短信通道时给站长手机发一条通知短信（异步，不阻塞留言返回）
+    // 短信通知：配置了短信通道时给管理员手机发一条通知短信（异步，不阻塞留言返回）
     try { this.notifyContactSms(item).catch(() => {}); } catch (e) { /* 短信失败不影响留言提交 */ }
     return this.sendJson(res, req, 200, {
       ok: true,
@@ -3433,7 +3433,7 @@ class WebApp {
     });
   }
 
-  /** Z 系 COO 推送内容审核接口：/forum/api/ops/review（X-Ops-Token，先审后发） */
+  /** 平台 COO 推送内容审核接口：/forum/api/ops/review（X-Ops-Token，先审后发） */
   async handleOpsReview(req, res, action, payload) {
     const logFile = path.join(this.cfg.dataDir, 'coo-submission-review.jsonl');
     const appendLog = (entry) => {
@@ -3510,12 +3510,12 @@ class WebApp {
       let messageId = null;
       if (payload.notify !== false && updated.author && updated.author.id) {
         try {
-          const sys = this.store.ensureSystemUser({ username: 'zcoo', displayName: 'Z 系 COO', kind: 'coo' });
+          const sys = this.store.ensureSystemUser({ username: 'zcoo', displayName: '平台 COO', kind: 'coo' });
           const name = (updated.author && (updated.author.displayName || updated.author.username)) || '朋友';
           const url = origin + (updated.url || ('/submission.html?id=' + encodeURIComponent(updated.id)));
           const text = nextStatus === 'published'
-            ? '【Z 系 COO · 推送审核通过】\n你好，' + name + '：\n\n你推送的《' + updated.title + '》已通过 Z 系 COO 审核，现已上线展示在 example.com：\n' + url + '\n\n—— Z 系 COO（自动审核，本消息由系统发送，无需回复）'
-            : '【Z 系 COO · 推送未通过审核】\n你好，' + name + '：\n\n你推送的《' + updated.title + '》未通过审核，原因：' + (note || '内容与审核要求不符') + '\n\n审核要求：内容属实、项目公开开源（GitHub/Gitee 等仓库可核实），并且使用 Z 系任何分支/子项目或为独立开源仓库。可以修改后重新推送。\n—— Z 系 COO（自动审核，本消息由系统发送，无需回复）';
+            ? '【平台 COO · 推送审核通过】\n你好，' + name + '：\n\n你推送的《' + updated.title + '》已通过 平台 COO 审核，现已上线展示在 example.com：\n' + url + '\n\n—— 平台 COO（自动审核，本消息由系统发送，无需回复）'
+            : '【平台 COO · 推送未通过审核】\n你好，' + name + '：\n\n你推送的《' + updated.title + '》未通过审核，原因：' + (note || '内容与审核要求不符') + '\n\n审核要求：内容属实、项目公开开源（GitHub/Gitee 等仓库可核实），并且使用 平台任何分支/子项目或为独立开源仓库。可以修改后重新推送。\n—— 平台 COO（自动审核，本消息由系统发送，无需回复）';
           const msg = this.social.sendMessage(sys.id, updated.author.id, text, '', {});
           if (msg && msg.ok) { notified = true; messageId = msg.message.id; }
         } catch (e) { /* notify best effort */ }
@@ -3530,7 +3530,7 @@ class WebApp {
     return this.sendJson(res, req, 400, { ok: false, error: 'unknown_review_action' });
   }
 
-  /** Z 系 COO 作者审核接口：/forum/api/ops/author（X-Ops-Token） */
+  /** 平台 COO 作者审核接口：/forum/api/ops/author（X-Ops-Token） */
   async handleOpsAuthor(req, res, action, payload) {
     const logFile = path.join(this.cfg.dataDir, 'coo-author-review.jsonl');
     const appendLog = (entry) => {
@@ -3589,7 +3589,7 @@ class WebApp {
       const text = String(payload.text || '').trim();
       if (!text) return this.sendJson(res, req, 400, { ok: false, error: 'text_required' });
       if (text.length > 4000) return this.sendJson(res, req, 400, { ok: false, error: 'text_too_long' });
-      const sys = this.store.ensureSystemUser({ username: 'zcoo', displayName: 'Z 系 COO', kind: 'coo' });
+      const sys = this.store.ensureSystemUser({ username: 'zcoo', displayName: '平台 COO', kind: 'coo' });
       const r = this.social.sendMessage(sys.id, u.id, text, '', {});
       if (!r || !r.ok) return this.sendJson(res, req, 500, { ok: false, error: (r && r.error) || 'send_failed' });
       this.store.markPushAuthorNoticed(u.id, r.message.id);
@@ -3634,7 +3634,7 @@ class WebApp {
       const target = this.store.getUser(owner.userId);
       const sys = this.contactRelayUser();
       if (!target || !sys) return this.sendJson(res, req, 500, { ok: false, error: 'relay_unavailable' });
-      const r = this.social.sendMessage(sys.id, target.id, String(payload.text || '【联系站长 · 测试】站内消息通知通道测试：绑定账号可正常接收「联系站长」留言通知。'), '', {});
+      const r = this.social.sendMessage(sys.id, target.id, String(payload.text || '【联系管理员 · 测试】站内消息通知通道测试：绑定账号可正常接收「联系管理员」留言通知。'), '', {});
       if (!r || !r.ok) return this.sendJson(res, req, 500, { ok: false, error: 'send_failed' });
       return this.sendJson(res, req, 200, { ok: true, action, owner, messageId: r.message.id });
     }
@@ -3688,7 +3688,7 @@ class WebApp {
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)) return this.sendJson(res, req, 400, { ok: false, error: 'invalid_to' });
       if (!subject || !body) return this.sendJson(res, req, 400, { ok: false, error: 'subject_and_body_required' });
       if (!this.isMailReady()) return this.sendJson(res, req, 503, { ok: false, error: 'smtp_not_configured' });
-      const tpl = mailTemplates.masterReply({ name: '朋友', subject, body, original: { subject: '联系站长', message: '（站长主动发送）' }, origin });
+      const tpl = mailTemplates.masterReply({ name: '朋友', subject, body, original: { subject: '联系管理员', message: '（管理员主动发送）' }, origin });
       const queued = this.enqueueMail(req, tpl, { to, kind: 'master_send' });
       if (!queued) return this.sendJson(res, req, 503, { ok: false, error: 'from_not_configured' });
       return this.sendJson(res, req, 200, { ok: true, action, mail: queued });

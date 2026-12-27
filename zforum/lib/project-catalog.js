@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * project-catalog.js — Z 系开源项目分类目录（v2）
+ * project-catalog.js — 开源项目分类目录（v2）
  *
  * 数据口径：领域(domain) → 分支(branch) → 具体项目（项目卡片里带 Demo / 应用 / 截图 / 下载入口）
  * 设计要点：
@@ -413,7 +413,6 @@ class ProjectCatalog {
         repo: ex.repo || '',
         gitee: ex.gitee || '',
         site: ex.site || '',
-        detail_url: ex.repo || ('https://github.com/PassByYou888/' + k),
         has_page: false,
         image: (sharedImgs.get(k) ? Array.from(sharedImgs.get(k).values())[0].src : ''),
         categories: cats,

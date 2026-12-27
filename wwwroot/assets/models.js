@@ -1,4 +1,4 @@
-/* Z-Series General Model Library archive page — renders assets/zmodels.json (zh / en). */
+/* StarStack General Model Library archive page — renders assets/zmodels.json (zh / en). */
 (function () {
   'use strict';
   var LANG = (document.documentElement.getAttribute('data-lang') || 'zh') === 'en' ? 'en' : 'zh';
@@ -198,7 +198,7 @@
     var foot = el('div', 'zm-foot');
     foot.appendChild(el('span', '', TX.license + (LANG === 'en' ? ': ' : '：') + (LANG === 'en' ? (m.license_display_en || m.license) : (m.license_display_zh || m.license))));
     foot.appendChild(el('span', '', m.files_count + TX.files + ' · ' + fmtSize(m.bytes)));
-    foot.appendChild(el('span', '', 'PassByYou888/' + m.name));
+    foot.appendChild(el('span', '', m.name));
     card.appendChild(foot);
 
     var more = el('details', 'zm-more');

@@ -3,7 +3,7 @@
 /*
  * S5 动态流聚合候选模块（纯函数，零外部依赖）
  *
- * 生产落点（仅 MainAgent 合并时执行，本模块只读引用、不改生产）：
+ * 模块说明：
  *  - live.json 聚合：合入 zforum/lib/sitedata.js，getLive() 额外输出 feed
  *  - discover/feed 同日聚合：合入 zforum/lib/content-hub.js，getFeed() 增加 group_same_day 选项
  *
@@ -13,9 +13,7 @@
 
 // 归一化仓库标识：统一成 owner/repo（小写，去 .git、去 scheme/host）。
 // 兼容快照里同时存在的三种写法：
-//   PassByYou888/LCL-UI-Lab
-//   https://github.com/PassByYou888/LCL-UI-Lab
-//   https://github.com/PassByYou888/Z-AgentHub.git
+//   example-org/example-repo
 function normalizeRepo(repo) {
   if (repo == null) return '';
   let s = String(repo).trim();

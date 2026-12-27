@@ -27,9 +27,12 @@ function fmtDate(s) {
 }
 
 class SiteData {
-  constructor(dir) {
+  constructor(dir, opts) {
     this.dir = dir;
+    this.webRoot = (opts && opts.webRoot) || '';
     this.feedHooks = null;
+    this._projectSlugCache = null;
+    this._projectSlugMtime = 0;
   }
 
   setFeedHook(hooks) {
@@ -68,11 +71,13 @@ class SiteData {
   getLive() {
     const raw = this.readJson('live.json', null);
     if (!raw || typeof raw !== 'object') return this.defaultLive();
-    const items = Array.isArray(raw.items) ? raw.items : [];
+    const norm = (x) => (x && x.link ? Object.assign({}, x, { link: this.normalizeLiveLink(x.link) }) : x);
+    const items = (Array.isArray(raw.items) ? raw.items : []).map(norm);
+    const community = (Array.isArray(raw.community) ? raw.community : []).map(norm);
     return {
       version: 1,
       updatedAt: raw.updatedAt || null,
-      community: Array.isArray(raw.community) ? raw.community : [],
+      community: community,
       items: items,
       feed: aggregateLiveFeed(items)
     };
@@ -322,9 +327,9 @@ class SiteData {
       src,
       thumb: src,
       image: src,
-      title: this.cleanStr(raw.title, 200) || 'Z-Studio screenshot',
+      title: this.cleanStr(raw.title, 200) || '星栈开发平台 screenshot',
       title_en: this.cleanStr(raw.title_en, 240),
-      repo: this.cleanStr(raw.repo || raw.repo_name || '', 80) || 'Z-Studio',
+      repo: this.cleanStr(raw.repo || raw.repo_name || '', 80) || '星栈开发平台',
       repo_url: this.cleanRepo(raw.repo_url || raw.repo || ''),
       path: this.cleanStr(raw.path, 300),
       domain: categories[0] || this.cleanStr(raw.domain || raw.category, 40) || 'dev',
@@ -356,7 +361,7 @@ class SiteData {
     if (!regenerate && fs.existsSync(out)) return null;
     const e = esc;
     const z = (v) => e(v || '');
-    const img = item.image ? `<img src="../${e(item.image)}" alt="${e(item.image_alt || item.title || item.product || 'Z-Studio')}" loading="lazy">` : '';
+    const img = item.image ? `<img src="../${e(item.image)}" alt="${e(item.image_alt || item.title || item.product || '星栈开发平台')}" loading="lazy">` : '';
     const scenarios = (item.scenarios || []).map((s) => `<li data-zh="${z(s.text || s)}" data-en="${z(s.text_en || s.text || s)}">${e(s.text || s)}</li>`).join('');
     const highlights = (item.highlights || []).map((s) => `<span class="tag" data-zh="${z(s.text || s)}" data-en="${z(s.text_en || s.text || s)}">${e(s.text || s)}</span>`).join('');
     const deliverables = (item.deliverables || []).map((s) => `<li data-zh="${z(s.text || s)}" data-en="${z(s.text_en || s.text || s)}">${e(s.text || s)}</li>`).join('');
@@ -368,7 +373,7 @@ class SiteData {
 <html lang="zh-CN" data-lang="zh">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${e(item.title)} · Z-Studio</title>
+<title>${e(item.title)} · 星栈开发平台</title>
 <meta name="description" content="${e(item.summary || item.subtitle || '')}">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css">
@@ -382,7 +387,7 @@ class SiteData {
 <h1 data-zh="${z(item.title)}" data-en="${z(item.title_en || item.title)}">${e(item.title)}</h1>
 <p class="detail-summary" data-zh="${z(item.summary || item.subtitle || '')}" data-en="${z(item.summary_en || item.subtitle_en || item.summary || '')}">${e(item.summary || item.subtitle || '')}</p>
 <div class="detail-actions"><a class="btn btn-primary" href="${e(item.repo || '../capabilities.html')}" target="_blank" rel="noopener" data-repo-link>打开 GitHub 仓库</a>${item.gitee ? `<a class="btn btn-ghost" href="${e(item.gitee)}" target="_blank" rel="noopener" data-gitee-link>打开 Gitee 仓库</a>` : ''}<a class="btn btn-ghost" href="../capabilities.html" data-zh="返回能力目录" data-en="Back to Catalog">返回能力目录</a></div>
-</div><div class="detail-media"><div class="shot-frame">${img || '<div class="rec-noimg"><b>Z</b><span>Z-Studio</span></div>'}</div></div></div>
+</div><div class="detail-media"><div class="shot-frame">${img || '<div class="rec-noimg"><b>Z</b><span>星栈开发平台</span></div>'}</div></div></div>
 </div></section>
 <section class="detail-section section-white"><div class="wrap detail-two"><div class="detail-block">
 <div class="section-kicker">01 / OVERVIEW <b data-zh="能力概览" data-en="Overview">能力概览</b></div>
@@ -397,7 +402,7 @@ class SiteData {
 <section class="detail-section section-paper"><div class="wrap"><div class="detail-block"><div class="section-kicker">02 / HIGHLIGHTS <b data-zh="技术亮点" data-en="Highlights">技术亮点</b></div><div class="highlight-grid">${highlights}</div></div>
 <div class="info-panel" style="margin-top:20px"><h3 data-zh="交付内容" data-en="Deliverables">交付内容</h3><ul class="detail-list">${deliverables}</ul></div></div></section>
 </main>
-<footer class="site-footer"><div class="wrap"><p>© Z-Studio · example.com</p></div></footer>
+<footer class="site-footer"><div class="wrap"><p>© 星栈开发平台 · example.com</p></div></footer>
 <script src="../assets/i18n-en.js"></script><script src="../assets/site.js"></script>
 </body></html>`;
     fs.mkdirSync(path.dirname(out), { recursive: true });
@@ -527,6 +532,41 @@ class SiteData {
     return '';
   }
 
+  projectSlugSet() {
+    const root = this.webRoot || path.resolve(__dirname, '..', '..', 'wwwroot');
+    const file = path.join(root, 'assets', 'project-catalog.json');
+    try {
+      const st = fs.statSync(file);
+      if (!this._projectSlugCache || st.mtimeMs !== this._projectSlugMtime) {
+        const doc = JSON.parse(fs.readFileSync(file, 'utf8'));
+        const set = new Set();
+        for (const p of (doc && doc.projects) || []) {
+          if (p && p.key) set.add(String(p.key));
+          if (p && p.slug) set.add(String(p.slug));
+        }
+        this._projectSlugCache = set;
+        this._projectSlugMtime = st.mtimeMs;
+      }
+      return this._projectSlugCache;
+    } catch (e) { return this._projectSlugCache; }
+  }
+
+  // Normalize historical /capability/<slug>.html links when the static page is absent.
+  normalizeLiveLink(v, webRoot) {
+    const s = this.cleanLink(v);
+    if (!s) return '';
+    const m = s.match(/^(https?:\/\/[^\/]+)?\/?capability\/([A-Za-z0-9_-]+)\.html(?:[?#].*)?$/i);
+    if (!m) return s;
+    const slug = m[2];
+    const root = webRoot || this.webRoot || path.resolve(__dirname, '..', '..', 'wwwroot');
+    try {
+      if (fs.existsSync(path.join(root, 'capability', slug + '.html'))) return s;
+    } catch (e) { /* fall through to project page */ }
+    const slugs = this.projectSlugSet();
+    if (slugs && slugs.has(slug)) return (m[1] || '') + '/project.html?id=' + encodeURIComponent(slug);
+    return s;
+  }
+
   cleanRepo(v) {
     const s = this.cleanStr(v, 400);
     if (!s) return '';
@@ -599,11 +639,11 @@ class SiteData {
       summary_en: this.cleanStr(payload.summary_en, 2000),
       tag: this.cleanStr(payload.tag, 40) || (type === 'project' ? '项目' : type === 'image' ? '图库' : type === 'community' ? '社区' : '动态'),
       tag_en: this.cleanStr(payload.tag_en, 60),
-      author: this.cleanStr(payload.author, 40) || 'Z-Studio',
+      author: this.cleanStr(payload.author, 40) || '星栈开发平台',
       author_en: this.cleanStr(payload.author_en, 60),
       role: this.cleanStr(payload.role, 60),
       role_en: this.cleanStr(payload.role_en, 80),
-      link: this.cleanLink(payload.link),
+      link: this.normalizeLiveLink(payload.link, webRoot),
       repo: this.cleanRepo(payload.repo),
       gitee: this.cleanRepo(payload.gitee),
       image: '',
@@ -642,11 +682,11 @@ class SiteData {
     if (type === 'image' && payload.gallery !== false) {
       try {
         const c = this.getContent();
-        const repoName = this.cleanStr(payload.repo_name || payload.product || (item.repo ? path.basename(item.repo.replace(/\/$/, '')) : ''), 80) || 'Z-Studio';
+        const repoName = this.cleanStr(payload.repo_name || payload.product || (item.repo ? path.basename(item.repo.replace(/\/$/, '')) : ''), 80) || '星栈开发平台';
         gallery = this.cleanGalleryItem({
           id: item.id,
           src: item.image,
-          title: payload.image_title || item.title || item.text || 'Z-Studio screenshot',
+          title: payload.image_title || item.title || item.text || '星栈开发平台 screenshot',
           title_en: payload.image_title_en || item.title_en || item.text_en || '',
           repo: repoName,
           repo_url: item.repo,
@@ -727,11 +767,11 @@ class SiteData {
 </head>
 <body>
 <header class="site-header"><div class="wrap header-inner">
-<a class="brand" href="/index.html" aria-label="Z-Studio 首页"><span class="brand-mark">Z</span><span class="brand-text"><strong>Z-Studio</strong><span>Z 系软件能力平台</span></span></a>
-<nav class="main-nav" aria-label="主导航"><a href="/index.html">首页</a><a href="/capabilities.html">能力目录</a><a href="/solutions.html">行业方案</a><a href="/platform.html">平台技术</a><a href="/zstudio.html">本机工作台</a><a class="active" href="/updates.html">动态</a><a href="/about.html">关于</a><a href="/forum/">论坛</a></nav>
+<a class="brand" href="/index.html" aria-label="星栈开发平台 首页"><span class="brand-mark">Z</span><span class="brand-text"><strong>星栈开发平台</strong><span>软件开发与能力平台</span></span></a>
+<nav class="main-nav" aria-label="主导航"><a href="/index.html">首页</a><a href="/capabilities.html">能力目录</a><a href="/solutions.html">行业方案</a><a href="/platform.html">平台技术</a><a class="active" href="/updates.html">动态</a><a href="/about.html">关于</a><a href="/forum/">论坛</a></nav>
 </div></header>
 ${bodyHtml}
-<footer class="site-footer"><div class="wrap"><p class="sd-muted">Z-Studio 运营主入口 · 本页由 zforum 按数据文件实时渲染（自动运营，无需重建静态页）</p></div></footer>
+<footer class="site-footer"><div class="wrap"><p class="sd-muted">星栈开发平台 · 本页由 zforum 按数据文件实时渲染（自动运营，无需重建静态页）</p></div></footer>
 <script>${extraScript || ''}</script>
 </body>
 </html>`;
@@ -789,7 +829,7 @@ ${bodyHtml}
     });
   });
 })();`;
-    return this.shell('更新动态 · Z-Studio', 'Z-Studio 更新动态：实时数据驱动的项目发布与进展（自动刷新）。', 'https://example.com/updates.html', body, js);
+    return this.shell('更新动态 · 星栈开发平台', '星栈开发平台 更新动态：实时数据驱动的项目发布与进展（自动刷新）。', 'https://example.com/updates.html', body, js);
   }
 
   renderProjectsPage(b) {
@@ -817,7 +857,7 @@ ${bodyHtml}
 <div class="breadcrumb"><a href="/index.html">首页</a><i>/</i><span>项目状态看板</span></div>
 <span class="eyebrow">PROJECT STATUS · LIVE</span>
 <h1>项目状态看板</h1>
-<p>列出 Z 系公开仓库的最新 Star / Fork / 最近提交 / 最新 Release。数据由 运维端 定时 <code>zops data refresh --push</code> 推送，页面实时渲染。</p>
+<p>列出 平台公开仓库的最新 Star / Fork / 最近提交 / 最新 Release。数据由 运维端 定时 <code>zops data refresh --push</code> 推送，页面实时渲染。</p>
 <p><span class="sd-live">数据时间：${esc(updatedAt ? updatedAt.replace('T', ' ').slice(0, 19) + ' UTC' : '等待首次刷新')}</span></p>
 </div></section>
 <section class="section section-paper"><div class="wrap">
@@ -826,7 +866,7 @@ ${bodyHtml}
 <p class="sd-muted"><a href="/updates.html">← 返回更新动态</a> · 数据 JSON：<a href="/api/site/projects.json">/api/site/projects.json</a></p>
 </div></section></main>`;
     const js = `(function(){var q=document.getElementById('sd-q'),tb=document.querySelector('#sd-projects tbody');if(!q||!tb)return;var rows=[].slice.call(tb.querySelectorAll('tr'));q.addEventListener('input',function(){var kw=q.value.trim().toLowerCase();rows.forEach(function(r){var t=r.getAttribute('data-text');if(t==null)return;r.style.display=(!kw||t.toLowerCase().indexOf(kw)>=0)?'':'none';});});})();`;
-    return this.shell('项目状态看板 · Z-Studio', 'Z 系公开项目实时状态：Star、Fork、最近提交、最新 Release。', 'https://example.com/projects.html', body, js);
+    return this.shell('项目状态看板 · 星栈开发平台', '平台公开项目实时状态：Star、Fork、最近提交、最新 Release。', 'https://example.com/projects.html', body, js);
   }
 }
 

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Z-Studio 全站用户系统 / 好友 / 即时通讯（IM）样式
+   星栈开发平台 全站用户系统 / 好友 / 即时通讯（IM）样式
    —— 与 site.css 双主题变量保持一致；全站页头/页脚随主题切换也在这里修正
    ========================================================================== */
 
@@ -1166,7 +1166,7 @@ html[data-theme="light"] .zpersona-modal { background: rgba(243, 240, 232, .82);
   .pid-panel { padding: 16px; }
 }
 
-/* ---------- 推送到 Z-Studio 入口（IM 侧栏 / 首页好友卡） ---------- */
+/* ---------- 推送到 星栈开发平台 入口（IM 侧栏 / 首页好友卡） ---------- */
 .im-side-push {
   display: flex; align-items: center; justify-content: center; gap: 6px;
   height: 40px; margin: 10px 10px 8px; padding: 0 12px; border-radius: 12px;
@@ -1323,7 +1323,7 @@ html[data-theme="dark"] .im-online-pager button.active { color: #0c1210; }
 .zuser-notice-body { font-size: 12px; line-height: 1.45; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .zuser-notice-go { flex: none; margin-left: auto; font-size: 12px; font-weight: 700; color: var(--jade); white-space: nowrap; }
 @media (max-width: 640px) { .zuser-notice { bottom: calc(78px + env(safe-area-inset-bottom, 0px)); max-width: calc(100vw - 24px); } }
-/* ---------- 个人中心：联系站长接收账号与留言历史（zsite-contact-owner.js） ---------- */
+/* ---------- 个人中心：联系管理员接收账号与留言历史（zsite-contact-owner.js） ---------- */
 .zco-panel { scroll-margin-top: 96px; }
 .zco-status { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); }
 .zco-status-main { flex: 1 1 320px; min-width: 0; }

@@ -278,7 +278,7 @@ class ContentHub {
       title: cleanText(title), title_en: cleanText(it.title_en || ''),
       summary: cleanText(summary).slice(0, 700), summary_en: cleanText(summaryEn).slice(0, 700),
       url, image: it.image || '', repo: repo || '', tag: it.tag || '', tag_en: it.tag_en || '',
-      author: it.author || 'Z-Studio', author_en: it.author_en || '', role: it.role || '',
+      author: it.author || '星栈开发平台', author_en: it.author_en || '', role: it.role || '',
       categories,
       importance: imp, cluster: clusterKey(title), lang: detectLang(cleanText(title) + ' ' + cleanText(summary))
     }, base);
@@ -309,7 +309,7 @@ class ContentHub {
       title: cleanText(title), title_en: cleanText(u.title_en || ''),
       summary: cleanText(summary).slice(0, 700), summary_en: cleanText(u.summary_en || '').slice(0, 700),
       url: link || 'updates.html', image: '', repo,
-      tag: u.tag || '更新', tag_en: u.tag_en || '', author: 'Z-Studio 运营', author_en: 'Z-Studio Ops', role: '',
+      tag: u.tag || '更新', tag_en: u.tag_en || '', author: '星栈开发平台 运营', author_en: '星栈开发平台 Ops', role: '',
       categories,
       importance: imp, cluster: clusterKey(title), lang: detectLang(cleanText(title) + ' ' + cleanText(summary))
     }, base);
@@ -359,9 +359,9 @@ class ContentHub {
     } catch (err) { return 0; }
   }
 
-  /** 用户投稿（/push.html → /api/zstudio/submissions）纳入站内动态档案与推荐/搜索数据。 */
+  /** 内容投稿（/push.html → /api/zstudio/submissions）纳入站内动态档案与推荐/搜索数据。 */
   entryFromSubmission(s) {
-    const title = s.title || cleanText(s.text || '').slice(0, 60) || '用户投稿';
+    const title = s.title || cleanText(s.text || '').slice(0, 60) || '内容投稿';
     const body = s.text || '';
     const l1 = String(s.l1 || 'platform');
     const l2 = String(s.l2 || 'platform-community');

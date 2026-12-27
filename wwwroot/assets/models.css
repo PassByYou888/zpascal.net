@@ -1,4 +1,4 @@
-/* Z-Series General Model Library archive page (models.html) */
+/* Model archive page (models.html) */
 .zm-proj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(252px, 1fr)); gap: 14px; margin: 14px 0 0; }
 .zm-proj-card { display: flex; flex-direction: column; gap: 8px; min-width: 0; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 16px 18px; }
 .zm-proj-card.is-active { border-color: var(--jade); box-shadow: 0 0 0 1px var(--jade) inset; }

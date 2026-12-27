@@ -130,9 +130,9 @@ function header(active) {
   return (
     '<header class="site-header">\n' +
     '  <div class="wrap header-inner">\n' +
-    '    <a class="brand" href="/index.html" aria-label="Z-Studio 首页">\n' +
-    '      <span class="brand-mark">Z</span>\n' +
-    '      <span class="brand-text"><strong>Z-Studio</strong><span>Z 系软件能力平台</span></span>\n' +
+    '    <a class="brand" href="/index.html" aria-label="星栈开发平台 首页">\n' +
+    '      <span class="brand-mark">星</span>\n' +
+    '      <span class="brand-text"><strong>星栈开发平台</strong><span>开源软件开发平台</span></span>\n' +
     '    </a>\n' +
     '    <nav class="main-nav" id="main-nav" aria-label="主导航">' + nav + '</nav>\n' +
     '    <div class="header-tools">\n' +
@@ -155,32 +155,29 @@ function footer() {
     '  <div class="wrap">\n' +
     '    <div class="footer-grid">\n' +
     '      <div class="footer-brand">\n' +
-    '        <a class="brand" href="/index.html"><span class="brand-mark">Z</span><span class="brand-text"><strong>Z-Studio</strong><span>Z 系软件能力平台</span></span></a>\n' +
-    '        <p>Z 系开源项目的展示与取用入口：项目、可运行 Demo、成品包、运行依赖与真实截图集中在这里，随研发进展持续更新。</p>\n' +
+    '        <a class="brand" href="/index.html"><span class="brand-mark">星</span><span class="brand-text"><strong>星栈开发平台</strong><span>开源软件开发平台</span></span></a>\n' +
+    '        <p>开源空站模板：只包含网站框架与页面模式，内容、项目与下载均由管理员在后台自行创建。</p>\n' +
     '      </div>\n' +
     '      <div class="footer-col">\n' +
-    '        <h4>浏览 Z 系</h4>\n' +
-    '        <a href="/index.html">项目总览</a>\n' +
-    '        <a href="/topics.html">按方向浏览</a>\n' +
+    '        <h4>浏览站点</h4>\n' +
+    '        <a href="/index.html">首页</a>\n' +
+    '        <a href="/topics.html">开源项目目录</a>\n' +
     '        <a href="/corridor.html">截图走廊</a>\n' +
-    '        <a href="/search.html">查找项目与资源</a>\n' +
-    '        <a href="/updates.html">Z 系进展</a>\n' +
+    '        <a href="/search.html">全站搜索</a>\n' +
+    '        <a href="/updates.html">更新动态</a>\n' +
     '        <a href="/profile.html">我的关注</a>\n' +
     '      </div>\n' +
     '      <div class="footer-col">\n' +
     '        <h4>社区与联系</h4>\n' +
     '        <a href="/forum/">社区论坛</a>\n' +
     '        <a href="/im.html">消息与好友</a>\n' +
-    '        <a href="/about.html">关于 Z-Studio</a>\n' +
-    '        <a href="/contact.html" data-zcontact-open>联系站长</a>\n' +
-    '        <a href="https://github.com/PassByYou888" target="_blank" rel="noopener">GitHub 组织</a>\n' +
-    '        <a href="https://gitee.com/passbyyou888" target="_blank" rel="noopener">Gitee 组织</a>\n' +
-    '        <a href="https://modelscope.cn/organization/PassByYou888" target="_blank" rel="noopener">ModelScope 组织</a>\n' +
+    '        <a href="/about.html">关于本站</a>\n' +
+    '        <a href="/contact.html" data-zcontact-open>联系管理员</a>\n' +
     '        <a href="/feeds.html">RSS / Atom 订阅</a>\n' +
     '      </div>\n' +
     '    </div>\n' +
     '    <div class="footer-bottom">\n' +
-    '      <span>© 2026 Z-Studio · __SITE_HOST__ · 公开展示 Z 系开源项目信息，内容随研发进展持续更新</span>\n' +
+    '      <span>© 2026 星栈开发平台 · __SITE_HOST__ · 开源空站模板，内容由管理员自行创建</span>\n' +
     '      \n' +
     '    </div>\n' +
     '  </div>\n' +
@@ -200,13 +197,13 @@ function layout(ctx, opts) {
     '  <title>' + escapeHtml(fullTitle) + '</title>\n' +
     '  <meta name="description" content="' + escapeHtml(opts.desc || site.forumDesc) + '">\n' +
     '  <link rel="canonical" href="' + escapeHtml(canonical) + '">\n' +
-    '  <link rel="alternate" type="application/rss+xml" title="Z-Studio Forum RSS" href="' + origin + '/forum/feed.xml">\n' +
-    '  <link rel="alternate" type="application/rss+xml" title="Z-Studio RSS 2.0" href="' + origin + '/rss.xml">\n' +
-    '  <link rel="alternate" type="application/atom+xml" title="Z-Studio Atom 1.0" href="' + origin + '/feed.xml">\n' +
+    '  <link rel="alternate" type="application/rss+xml" title="星栈开发平台 Forum RSS" href="' + origin + '/forum/feed.xml">\n' +
+    '  <link rel="alternate" type="application/rss+xml" title="星栈开发平台 RSS 2.0" href="' + origin + '/rss.xml">\n' +
+    '  <link rel="alternate" type="application/atom+xml" title="星栈开发平台 Atom 1.0" href="' + origin + '/feed.xml">\n' +
     '  <meta name="theme-color" content="#0c1210" id="theme-color-meta">\n' +
     '  <script src="/assets/boot.js?v=20261227z69"></script>\n' +
     '  <meta property="og:type" content="website">\n' +
-    '  <meta property="og:site_name" content="Z-Studio">\n' +
+    '  <meta property="og:site_name" content="星栈开发平台">\n' +
     '  <meta property="og:title" content="' + escapeHtml(fullTitle) + '">\n' +
     '  <meta property="og:description" content="' + escapeHtml(opts.desc || site.forumDesc) + '">\n' +
     '  <meta property="og:url" content="' + escapeHtml(canonical) + '">\n' +
@@ -252,7 +249,7 @@ function userbar(ctx) {
   const u = ctx.user;
   if (u) {
     const admin = u.role === 'admin'
-      ? '<a href="/forum/admin/invites">邀请码管理</a><a href="/forum/admin/mailbox">站长留言' + (ctx.mailboxNew ? ' <span class="badge badge-ok">' + ctx.mailboxNew + '</span>' : '') + '</a>'
+      ? '<a href="/forum/admin/invites">邀请码管理</a><a href="/forum/admin/mailbox">管理员留言' + (ctx.mailboxNew ? ' <span class="badge badge-ok">' + ctx.mailboxNew + '</span>' : '') + '</a>'
       : '';
     const pm = '<a href="/forum/messages">私信' + (ctx.unreadPm ? ' <span class="badge badge-ok">' + ctx.unreadPm + '</span>' : '') + '</a>';
     return (
@@ -399,12 +396,12 @@ function homePage(ctx, data) {
   const body =
     hero({
       breadcrumb: '<a href="/index.html">首页</a><i>/</i><span>社区论坛</span>',
-      eyebrow: 'Z-STUDIO COMMUNITY · 社区论坛',
-      title: 'Z-Studio 社区论坛',
-      lead: 'Z 系开源项目与技术体系的公开交流区：Pascal / Free Pascal / Lazarus / Delphi、本地 AI 与智能体、LingoFuse 跨语言、Z-Studio 本机工作台。<strong>浏览与搜索完全开放</strong>，注册采用邀请码制，news（NNTP）为只读镜像。',
+      eyebrow: 'STARSTACK COMMUNITY · 社区论坛',
+      title: '星栈开发平台 社区论坛',
+      lead: '开源空站模板社区论坛：支持板块、主题、回帖、站内消息与 NNTP 只读镜像。<strong>浏览与搜索完全开放</strong>，注册采用邀请码制。',
       extra:
         '<div class="hero-actions forum-hero-actions">' + searchForm('', '') + '</div>' + userbar(ctx) +
-        '<div class="hero-quick"><span>快捷入口</span><a href="/forum/board/pascal">Pascal 开发</a><a href="/forum/board/ai">AI 与智能体</a><a href="/forum/board/zstudio">Z-Studio 与项目</a><a href="/forum/nntp">news 只读镜像</a><a href="/forum/register">邀请码注册</a></div>'
+        '<div class="hero-quick"><span>快捷入口</span><a href="/forum/board/general">综合讨论</a><a href="/forum/board/tech">技术交流</a><a href="/forum/board/feedback">站务与反馈</a><a href="/forum/nntp">news 只读镜像</a><a href="/forum/register">邀请码注册</a></div>'
     }) +
     '\n<section class="section section-paper">\n  <div class="wrap">\n' + flashHtml(ctx) +
     '    <div class="forum-layout">\n      <div class="forum-main">\n' +
@@ -445,7 +442,7 @@ function boardPage(ctx, d) {
     threadRows(ctx, d.threads, { showBoard: false }) +
     pager('/forum/board/' + b.id, d.page, d.pages) +
     '\n      </div>\n      <aside class="forum-side">\n' + qqCard(ctx) + nntpCard() + inviteCard(ctx) + '\n      </aside>\n    </div>\n  </div>\n</section>';
-  return layout(ctx, { title: b.name, canonical: '/forum/board/' + b.id, desc: b.desc + ' — Z-Studio 社区论坛', body });
+  return layout(ctx, { title: b.name, canonical: '/forum/board/' + b.id, desc: b.desc + ' — 星栈开发平台 社区论坛', body });
 }
 
 function threadPage(ctx, d) {
@@ -541,7 +538,7 @@ function newThreadPage(ctx, d) {
     '<label class="form-label" for="f-body">正文</label><textarea id="f-body" name="body" rows="14" maxlength="' + ctx.cfg.limits.bodyMax + '" required placeholder="支持 Markdown 子集：## 标题、**加粗**、`代码`、``` 代码块、> 引用、- 列表、[文字](https://链接)">' + escapeHtml(d.body || '') + '</textarea>' +
     '<div class="form-actions"><button class="btn btn-primary" type="submit">发布主题</button><a class="btn btn-ghost" href="/forum/">取消</a></div>' +
     '</form>\n    </div>\n    <aside class="forum-side">\n' + qqCard(ctx) + nntpCard() + '\n    </aside>\n  </div>\n</section>';
-  return layout(ctx, { title: '发布新主题', canonical: '/forum/new', desc: '在 Z-Studio 社区论坛发布新主题', noindex: true, body });
+  return layout(ctx, { title: '发布新主题', canonical: '/forum/new', desc: '在 星栈开发平台 社区论坛发布新主题', noindex: true, body });
 }
 
 function searchPage(ctx, d) {
@@ -594,11 +591,11 @@ function searchPage(ctx, d) {
     }) +
     '\n<section class="section section-paper">\n  <div class="wrap">\n' + flashHtml(ctx) +
     '<form class="search-page-form" action="/forum/search" method="get" role="search">' +
-    '<input type="search" name="q" value="' + escapeHtml(d.q || '') + '" placeholder="输入关键词，例如：LingoFuse、NNTP、邀请码" aria-label="搜索关键词" maxlength="80">' +
+    '<input type="search" name="q" value="' + escapeHtml(d.q || '') + '" placeholder="输入关键词，例如：跨语言集成、NNTP、邀请码" aria-label="搜索关键词" maxlength="80">' +
     '<select name="board" aria-label="限定板块">' + boardOpts + '</select>' +
     '<button class="btn btn-primary" type="submit">搜索</button>' +
     '</form>\n' + resultsHtml + '\n  </div>\n</section>';
-  return layout(ctx, { title: d.q ? '搜索：' + d.q : '搜索帖子', canonical: '/forum/search', desc: '搜索 Z-Studio 社区论坛的主题与帖子', noindex: true, body });
+  return layout(ctx, { title: d.q ? '搜索：' + d.q : '搜索帖子', canonical: '/forum/search', desc: '搜索 星栈开发平台 社区论坛的主题与帖子', noindex: true, body });
 }
 
 function loginPage(ctx, d) {
@@ -620,7 +617,7 @@ function loginPage(ctx, d) {
     '<div class="form-actions"><button class="btn btn-primary" type="submit">登录</button><a class="btn btn-ghost" href="/forum/register">使用邀请码注册</a></div>' +
     '<p class="form-hint"><a class="text-link" href="/forum/forgot">忘记密码？</a> 可以通过绑定邮箱找回账号。</p>' +
     '</form>\n  </div>\n</section>';
-  return layout(ctx, { title: '登录', canonical: '/forum/login', desc: '登录 Z-Studio 社区论坛', noindex: true, body });
+  return layout(ctx, { title: '登录', canonical: '/forum/login', desc: '登录 星栈开发平台 社区论坛', noindex: true, body });
 }
 
 function registerPage(ctx, d) {
@@ -645,7 +642,7 @@ function registerPage(ctx, d) {
     '<label class="form-label" for="r-wechat">微信号（与 QQ 至少填一项）</label><input id="r-wechat" name="wechat" type="text" maxlength="20" autocomplete="off" value="' + escapeHtml(v.wechat || '') + '" placeholder="字母开头 6–20 位，或绑定手机号"></div>' +
     '<div class="identity-reg-box"><strong>社交辨识标签（可选）</strong><p>登记 GitHub 账号和正在开发的产品后，别人查看你的主页、帖子和站内消息时能看到对应徽章；可稍后在「我的主页 / 知识画像」补填。</p>' +
     '<label class="form-label" for="r-github">GitHub 账号</label><input id="r-github" name="github" type="text" maxlength="80" autocomplete="off" value="' + escapeHtml(v.github || '') + '" placeholder="用户名或主页链接，例如 octocat">' +
-    '<label class="form-label" for="r-product">正在开发的产品</label><input id="r-product" name="productName" type="text" maxlength="40" autocomplete="off" value="' + escapeHtml(v.productName || '') + '" placeholder="例如 Z-Studio">' +
+    '<label class="form-label" for="r-product">正在开发的产品</label><input id="r-product" name="productName" type="text" maxlength="40" autocomplete="off" value="' + escapeHtml(v.productName || '') + '" placeholder="例如 星栈开发平台">' +
     '<label class="form-label" for="r-product-url">产品链接</label><input id="r-product-url" name="productUrl" type="url" maxlength="240" autocomplete="off" value="' + escapeHtml(v.productUrl || '') + '" placeholder="https://...（可选）"></div>' +
     '<label class="form-label" for="r-password">密码 <span class="req">*</span></label><input id="r-password" name="password" type="password" required minlength="8" maxlength="72" autocomplete="new-password"><span class="form-hint">至少 8 位，建议字母 + 数字 + 符号混合。</span>' +
     '<label class="form-label" for="r-password2">确认密码 <span class="req">*</span></label><input id="r-password2" name="password2" type="password" required minlength="8" maxlength="72" autocomplete="new-password">' +
@@ -653,7 +650,7 @@ function registerPage(ctx, d) {
     '<div class="form-actions"><button class="btn btn-primary" type="submit">使用邀请码注册</button><a class="btn btn-ghost" href="/forum/login">已有账号，去登录</a></div>' +
     '<p class="form-note">注册即表示同意：不发布违法、侵权或他人隐私信息；不刷屏、不滥发广告；技术讨论保持友善与真实。</p>' +
     '</form>\n  </div>\n</section>';
-  return layout(ctx, { title: '邀请码注册', canonical: '/forum/register', desc: 'Z-Studio 社区论坛仅支持邀请码注册', noindex: true, body });
+  return layout(ctx, { title: '邀请码注册', canonical: '/forum/register', desc: '星栈开发平台 社区论坛仅支持邀请码注册', noindex: true, body });
 }
 
 function mePage(ctx, d) {
@@ -685,7 +682,7 @@ function mePage(ctx, d) {
     '<label class="form-label" for="m-wechat">微信号（与 QQ 至少填一项）</label><input id="m-wechat" name="wechat" type="text" maxlength="20" autocomplete="off" value="' + escapeHtml(raw.wechat || '') + '" placeholder="字母开头 6–20 位，或绑定手机号">' +
     '<p class="form-hint">QQ 号和微信号不会公开展示，仅显示脱敏标记与核验状态。修改 QQ 号后需要重新匹配 QQ 群画像。</p>' +
     '<label class="form-label" for="m-github">GitHub 账号（可选）</label><input id="m-github" name="github" type="text" maxlength="80" autocomplete="off" value="' + escapeHtml(rawSoc.github || '') + '" placeholder="用户名或主页链接，例如 octocat">' +
-    '<label class="form-label" for="m-product">正在开发的产品（可选）</label><input id="m-product" name="productName" type="text" maxlength="40" autocomplete="off" value="' + escapeHtml(rawSoc.productName || '') + '" placeholder="例如 Z-Studio">' +
+    '<label class="form-label" for="m-product">正在开发的产品（可选）</label><input id="m-product" name="productName" type="text" maxlength="40" autocomplete="off" value="' + escapeHtml(rawSoc.productName || '') + '" placeholder="例如 星栈开发平台">' +
     '<label class="form-label" for="m-product-url">产品链接（可选）</label><input id="m-product-url" name="productUrl" type="url" maxlength="240" autocomplete="off" value="' + escapeHtml(rawSoc.productUrl || '') + '" placeholder="https://...">' +
     '<p class="form-hint">社交辨识标签：登记 GitHub 账号与在开发的产品后，别人查看你的主页、帖子和消息时能看到对应徽章。</p>' +
     '<div class="form-actions"><button class="btn btn-primary" type="submit">保存社区身份</button></div>' +
@@ -789,7 +786,7 @@ function userPage(ctx, d) {
     '<p class="panel-note">站内消息对所有注册用户开放；加好友后可查看互动状态并互发文件。</p>' +
     '<div class="side-actions"><a class="btn btn-primary" href="' + chatHref + '">发站内消息</a></div>' +
     '</div></aside>\n  </div>\n</section>';
-  return layout(ctx, { title: (u.displayName || u.username) + ' · 社区成员主页', canonical: '/forum/u/' + u.id, desc: 'Z-Studio 社区成员 ' + (u.displayName || u.username) + ' 的社区身份与 QQ 群人物画像。', noindex: true, body });
+  return layout(ctx, { title: (u.displayName || u.username) + ' · 社区成员主页', canonical: '/forum/u/' + u.id, desc: '星栈开发平台 社区成员 ' + (u.displayName || u.username) + ' 的社区身份与 QQ 群人物画像。', noindex: true, body });
 }
 
 function adminInvitesPage(ctx, d) {
@@ -860,9 +857,9 @@ function forgotPage(ctx, d) {
     '<input type="hidden" name="_csrf" value="' + escapeHtml(ctx.csrf) + '">' +
     '<label class="form-label" for="f-account">用户名或邮箱</label><input id="f-account" name="account" type="text" required maxlength="120" autocomplete="username" value="' + escapeHtml(d.account || '') + '" placeholder="用户名，或注册时填写的邮箱">' +
     '<div class="form-actions"><button class="btn btn-primary" type="submit">发送重置邮件</button><a class="btn btn-ghost" href="/forum/login">返回登录</a></div>' +
-    '<p class="form-note">为保护账号隐私，无论账号是否存在，页面都会显示相同的提示。若收不到邮件，请检查垃圾邮件箱，或通过 <a class="text-link" href="/contact.html" data-zcontact-open>联系站长</a> 给站长留言。</p>' +
+    '<p class="form-note">为保护账号隐私，无论账号是否存在，页面都会显示相同的提示。若收不到邮件，请检查垃圾邮件箱，或通过 <a class="text-link" href="/contact.html" data-zcontact-open>联系管理员</a> 给管理员留言。</p>' +
     '</form>\n  </div>\n</section>';
-  return layout(ctx, { title: '忘记密码', canonical: '/forum/forgot', desc: '找回 Z-Studio 社区论坛账号密码', noindex: true, body });
+  return layout(ctx, { title: '忘记密码', canonical: '/forum/forgot', desc: '找回 星栈开发平台 社区论坛账号密码', noindex: true, body });
 }
 
 function resetPage(ctx, d) {
@@ -875,7 +872,7 @@ function resetPage(ctx, d) {
       '<label class="form-label" for="r-pw2">确认新密码</label><input id="r-pw2" name="password2" type="password" required minlength="8" maxlength="72" autocomplete="new-password">' +
       '<div class="form-actions"><button class="btn btn-primary" type="submit">设置新密码</button><a class="btn btn-ghost" href="/forum/forgot">重新申请链接</a></div>' +
       '</form>'
-    : '<div class="empty-box">重置链接无效、已过期或已使用。请重新申请，或通过 <a class="text-link" href="/contact.html" data-zcontact-open>联系站长</a> 给站长留言。</div>' +
+    : '<div class="empty-box">重置链接无效、已过期或已使用。请重新申请，或通过 <a class="text-link" href="/contact.html" data-zcontact-open>联系管理员</a> 给管理员留言。</div>' +
       '<div class="form-actions"><a class="btn btn-primary" href="/forum/forgot">重新申请</a><a class="btn btn-ghost" href="/forum/login">返回登录</a></div>';
   const body =
     hero({
@@ -887,7 +884,7 @@ function resetPage(ctx, d) {
     }) +
     '\n<section class="section section-paper">\n  <div class="wrap forum-narrow">\n' + flashHtml(ctx) +
     inner + '\n  </div>\n</section>';
-  return layout(ctx, { title: '重置密码', canonical: '/forum/reset', desc: '重置 Z-Studio 社区论坛登录密码', noindex: true, body });
+  return layout(ctx, { title: '重置密码', canonical: '/forum/reset', desc: '重置 星栈开发平台 社区论坛登录密码', noindex: true, body });
 }
 
 function pmTabs(ctx, box, unread) {
@@ -925,7 +922,7 @@ function messagesPage(ctx, d) {
     '\n<section class="section section-paper">\n  <div class="wrap">\n' + flashHtml(ctx) + pmTabs(ctx, box, d.list.unread) +
     '<div class="panel"><div class="table-wrap"><table class="data-table"><thead><tr><th>主题</th><th>' + (box === 'sent' ? '收件人' : '发件人') + '</th><th>时间</th></tr></thead><tbody>' + rows + '</tbody></table></div>' + pagerHtml + '</div>' +
     '\n  </div>\n</section>';
-  return layout(ctx, { title: '私信', canonical: '/forum/messages', desc: 'Z-Studio 社区论坛站内私信', noindex: true, body });
+  return layout(ctx, { title: '私信', canonical: '/forum/messages', desc: '星栈开发平台 社区论坛站内私信', noindex: true, body });
 }
 
 function messageNewPage(ctx, d) {
@@ -994,7 +991,7 @@ function adminMailboxPage(ctx, d) {
           '<td><span class="badge ' + sm[1] + '">' + sm[0] + '</span></td>' +
           '</tr>';
       }).join('')
-    : '<tr><td colspan="5" class="muted">还没有给站长的留言。访客可通过 <a class="text-link" href="/contact.html">联系站长</a> 直接留言。</td></tr>';
+    : '<tr><td colspan="5" class="muted">还没有给管理员的留言。访客可通过 <a class="text-link" href="/contact.html">联系管理员</a> 直接留言。</td></tr>';
   const recent = (st.recent || []).length
     ? '<ul class="recent-list">' + st.recent.slice(0, 10).map((q) => '<li><span class="badge badge-muted">' + escapeHtml(q.status || '') + '</span> ' + escapeHtml(q.kind || '') + ' → ' + escapeHtml(q.to || '') + ' · ' + escapeHtml(q.subject || '') + ' <span class="muted">' + fmtDate(q.createdAt) + '</span></li>').join('') + '</ul>'
     : '<p class="panel-note">暂无邮件记录。</p>';
@@ -1024,14 +1021,14 @@ function adminMailboxPage(ctx, d) {
   const accountRows = accounts.length
     ? accounts.map((a) => '<tr><td class="mono">#' + a.id + '</td><td>' + escapeHtml(a.username) + '</td><td>' + escapeHtml(a.displayName || a.username) + '</td><td>' + (a.role === 'admin' ? '管理员' : '成员') + '</td><td>' + (a.hasQq ? '已登记 QQ' : '未登记') + '</td><td>' + fmtDate(a.createdAt) + '</td></tr>').join('')
     : '<tr><td colspan="6" class="muted">暂无账号。</td></tr>';
-  const ownerBlock = '<div class="panel" id="contact-owner"><h2>联系站长 → 站长账号（站内消息通知）</h2>' +
+  const ownerBlock = '<div class="panel" id="contact-owner"><h2>联系管理员 → 管理员账号（站内消息通知）</h2>' +
     (owner
       ? '<p class="panel-note">当前已绑定：<b>' + escapeHtml(owner.displayName || owner.username) + '</b>（@' + escapeHtml(owner.username) + ' · 用户 #' + owner.userId + '） · 绑定时间 ' + fmtDate(owner.boundAt) + ' · 来源 ' + escapeHtml(owner.boundBy || '-') + '。新留言会直接发到该账号的站内消息（账号页头未读提示 + 弹出通知）。</p>'
-      : '<p class="panel-note"><b>尚未绑定站长账号。</b>站长在本站注册账号后，在下面填写其用户名点「绑定」即可；之后的新留言会直接进入该账号的站内消息（账号页头未读提示 + 弹出通知），同时仍保留邮件通知与后台信箱记录。</p>') +
+      : '<p class="panel-note"><b>尚未绑定管理员账号。</b>管理员在本站注册账号后，在下面填写其用户名点「绑定」即可；之后的新留言会直接进入该账号的站内消息（账号页头未读提示 + 弹出通知），同时仍保留邮件通知与后台信箱记录。</p>') +
     '<p class="panel-note">绑定规则：接收账号仅由站点管理员在下方手动绑定或解除。</p>' +
     '<form method="post" action="/forum/admin/mailbox/owner" class="form-card form-inline-wrap">' +
     '<input type="hidden" name="_csrf" value="' + escapeHtml(ctx.csrf) + '">' +
-    '<div class="form-field"><label class="form-label" for="mb-owner">绑定为站长的账号（用户名）</label><input id="mb-owner" name="username" list="mb-owner-users" required maxlength="20" autocomplete="off" placeholder="输入用户名，或从右侧账号里选"></div>' +
+    '<div class="form-field"><label class="form-label" for="mb-owner">绑定为管理员的账号（用户名）</label><input id="mb-owner" name="username" list="mb-owner-users" required maxlength="20" autocomplete="off" placeholder="输入用户名，或从右侧账号里选"></div>' +
     '<datalist id="mb-owner-users">' + accountOptions + '</datalist>' +
     '<div class="form-actions"><button class="btn btn-small btn-primary" type="submit">绑定 / 改绑</button></div>' +
     '</form>' +
@@ -1045,9 +1042,9 @@ function adminMailboxPage(ctx, d) {
     '</div>';
   const body =
     hero({
-      breadcrumb: '<a href="/index.html">首页</a><i>/</i><a href="/forum/">社区论坛</a><i>/</i><span>站长留言后台</span>',
-      eyebrow: 'ADMIN · 联系站长与发信',
-      title: '联系站长与邮件',
+      breadcrumb: '<a href="/index.html">首页</a><i>/</i><a href="/forum/">社区论坛</a><i>/</i><span>管理员留言后台</span>',
+      eyebrow: 'ADMIN · 联系管理员与发信',
+      title: '联系管理员与邮件',
       lead: '查看访客来信、邮件回复、主动发送邮件与测试邮件服务。所有邮件都会留下 .eml 审计副本。',
       extra: userbar(ctx)
     }) +
@@ -1056,11 +1053,11 @@ function adminMailboxPage(ctx, d) {
     '<div class="table-wrap"><table class="data-table"><tbody>' +
     '<tr><th>SMTP 主机 / 端口</th><td>' + escapeHtml(st.host || '未配置') + ' : ' + escapeHtml(String(st.port || '')) + '（' + (st.secure ? 'SSL/TLS' : (st.starttls ? 'STARTTLS' : '明文')) + '）</td></tr>' +
     '<tr><th>发件人</th><td>' + escapeHtml(st.from || '未配置') + '</td></tr>' +
-    '<tr><th>站长收件邮箱</th><td>' + escapeHtml(d.masterEmail || '未配置') + '</td></tr>' +
+    '<tr><th>管理员收件邮箱</th><td>' + escapeHtml(d.masterEmail || '未配置') + '</td></tr>' +
     '<tr><th>队列统计</th><td>已发送 <b>' + (counts.sent || 0) + '</b> · 排队 <b>' + (counts.queued || 0) + '</b> · 等待 SMTP <b>' + (counts.waiting_smtp || 0) + '</b> · 失败 <b>' + (counts.failed || 0) + '</b></td></tr>' +
     '<tr><th>配置文件</th><td><code>' + escapeHtml(st.configFile || '') + '</code>' + (st.parseError ? ' <span class="badge badge-danger">解析错误：' + escapeHtml(st.parseError) + '</span>' : '') + '</td></tr>' +
     '</tbody></table></div>' +
-    (d.smtpConfigured ? '' : '<p class="panel-note"><b>邮件服务尚未配置：</b>访客留言已保存在站长留言后台，通知邮件会在队列中以“等待 SMTP”状态保留。在服务器的 <code>data/mail-config.json</code> 中填写 SMTP 主机、账号、授权码和发件人后，重启服务并点击“重试队列”即可补发。</p>') +
+    (d.smtpConfigured ? '' : '<p class="panel-note"><b>邮件服务尚未配置：</b>访客留言已保存在管理员留言后台，通知邮件会在队列中以“等待 SMTP”状态保留。在服务器的 <code>data/mail-config.json</code> 中填写 SMTP 主机、账号、授权码和发件人后，重启服务并点击“重试队列”即可补发。</p>') +
     '<div class="pm-tabs">' +
     '<form method="post" action="/forum/admin/mailbox/retry" class="inline-form"><input type="hidden" name="_csrf" value="' + escapeHtml(ctx.csrf) + '"><button class="btn btn-small btn-primary" type="submit">重试队列</button></form>' +
     '</div>' +
@@ -1085,7 +1082,7 @@ function adminMailboxPage(ctx, d) {
     '<div class="table-wrap"><table class="data-table"><thead><tr><th>编号</th><th>留言人</th><th>主题</th><th>时间</th><th>状态</th></tr></thead><tbody>' + listRows + '</tbody></table></div></div>' +
     detail +
     '\n  </div>\n</section>';
-  return layout(ctx, { title: '联系站长与邮件', canonical: '/forum/admin/mailbox', desc: '联系站长留言后台', noindex: true, body });
+  return layout(ctx, { title: '联系管理员与邮件', canonical: '/forum/admin/mailbox', desc: '联系管理员留言后台', noindex: true, body });
 }
 
 function nntpPage(ctx) {
@@ -1119,7 +1116,7 @@ function nntpPage(ctx) {
     '<div class="panel"><h2>命令行快速体验</h2><pre class="code-block"># 连接 news 服务（Windows 可用 telnet / PuTTY，Linux / macOS 用 nc）\ntelnet __SITE_HOST__ 119\n# 若 119 不可达（部分云服务器安全组未放行 119）：改用备用端口 80 或 443（NNTPS）\n#   nc __SITE_HOST__ 80\n#   openssl s_client -connect __SITE_HOST__:443 -quiet\n\n# 服务器会先返回 200 欢迎语，然后依次输入：\nLIST ACTIVE\nGROUP zsite.announce\nOVER 1-20\nXPAT subject * pascal\nAUTHINFO USER test\nAUTHINFO PASS test\nPOST\nQUIT</pre>' +
     '<p class="panel-note"><code>AUTHINFO</code> 会收到 <code>502</code>（注册与认证已关闭）；<code>POST</code> 会收到 <code>440</code>（只读服务器，禁止发帖）。需要发帖请回到网页版 <a class="text-link" href="/forum/login">登录</a> 后操作。</p></div>' +
     '\n    </div>\n    <aside class="forum-side">\n' + qqCard(ctx) + inviteCard(ctx) + '\n    </aside>\n  </div>\n</section>';
-  return layout(ctx, { title: 'news（NNTP）只读镜像', canonical: '/forum/nntp', desc: 'Z-Studio 社区论坛的 news（NNTP）只读镜像：只允许浏览与搜索，注册与发帖均已关闭。', body });
+  return layout(ctx, { title: 'news（NNTP）只读镜像', canonical: '/forum/nntp', desc: '星栈开发平台 社区论坛的 news（NNTP）只读镜像：只允许浏览与搜索，注册与发帖均已关闭。', body });
 }
 
 function errorPage(ctx, d) {

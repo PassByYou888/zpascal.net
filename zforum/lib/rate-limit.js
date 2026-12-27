@@ -445,7 +445,7 @@ h1 { margin: 0 0 10px; font-size: clamp(25px, 5vw, 32px); line-height: 1.2; lett
 <main class="rl-shell">
   <section class="rl-card" aria-labelledby="rl-title">
     <div class="rl-top">
-      <div class="rl-brand"><span class="rl-mark" aria-hidden="true">Z</span><span>example.com<small> · Z-Studio</small></span></div>
+      <div class="rl-brand"><span class="rl-mark" aria-hidden="true">Z</span><span>example.com<small> · 星栈开发平台</small></span></div>
       <span class="rl-status">429 · HUMAN GUARD</span>
     </div>
 

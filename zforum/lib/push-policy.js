@@ -1,6 +1,6 @@
-// Z 系推送许可协议：版本与用户同意状态判定（前后端共用口径）
+// 推送许可协议：版本与用户同意状态判定（前后端共用口径）
 const PUSH_POLICY_VERSION = '2026-12-26-v1';
-const PUSH_POLICY_TITLE = 'Z 系推送许可协议';
+const PUSH_POLICY_TITLE = '推送许可协议';
 
 function agreementInfo(user) {
   const acceptedVersion = String((user && user.pushAgreementVersion) || '');

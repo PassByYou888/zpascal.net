@@ -59,10 +59,10 @@
       var d = r.data || {};
       if (r.status === 200 && d.ok) {
         var replyHint = payload.email
-          ? msg('如站长决定回复，会通过你留下的邮箱联系你。', 'If the site owner decides to reply, he will contact you at the email you left.')
+          ? msg('如管理员决定回复，会通过你留下的邮箱联系你。', 'If the site owner decides to reply, he will contact you at the email you left.')
           : msg('如需回复，请在留言里留下联系方式。', 'For a reply, leave your contact details in the message.');
         var text = msg(
-          '留言已收到（编号 #' + (d.id || '-') + '）。站长不会主动逐条翻看；后台无人 AI 会整理并给站长发站内消息，站长用手机看到后再决定是否处理，不一定会马上回复。',
+          '留言已收到（编号 #' + (d.id || '-') + '）。管理员不会主动逐条翻看；站点后台 会整理并给管理员发站内消息，管理员用手机看到后再决定是否处理，不一定会马上回复。',
           'Message received (#' + (d.id || '-') + '). the site owner does not actively read this inbox; the site\'s autonomous AI organizes it and sends him an in-site notification, which he checks on his phone. He may not reply right away.'
         ) + replyHint;
         show('ok', text);
@@ -70,7 +70,7 @@
       } else if (r.status === 429 || d.error === 'rate_limited') {
         show('error', msg('留言过于频繁，请稍后再试。', 'Too many messages. Please try again later.'));
       } else {
-        show('error', (d.message && typeof d.message === 'string' ? d.message + ' ' : '') + msg('发送失败，请稍后重试，或到社区论坛联系站长。', 'Failed to send. Please try again later or reach the site owner on the forum.'));
+        show('error', (d.message && typeof d.message === 'string' ? d.message + ' ' : '') + msg('发送失败，请稍后重试，或到社区论坛联系管理员。', 'Failed to send. Please try again later or reach the site owner on the forum.'));
       }
     }).catch(function () {
       setBusy(false);

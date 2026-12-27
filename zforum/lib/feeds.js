@@ -3,7 +3,7 @@
 /**
  * feeds.js — 根站 RSS 2.0 / Atom 1.0 / JSON Feed 1.1 动态生成与快照。
  *
- * 来源合并：站点更新（updates.json）+ 站内实时动态（live.json）+ 用户投稿（submissions）。
+ * 来源合并：站点更新（updates.json）+ 站内实时动态（live.json）+ 内容投稿（submissions）。
  * 路由：/feed.xml 与 /atom.xml → Atom；/rss.xml → RSS 2.0；/feed.json → JSON Feed。
  * 同时把最新快照写入 webRoot（feed.xml/rss.xml/atom.xml/feed.json），保证静态兜底与直接抓取也拿到新内容。
  */
@@ -55,8 +55,8 @@ class FeedBuilder {
     this.siteData = opts.siteData || null;
     this.submissions = opts.submissions || null;
     this.origin = String(opts.origin || 'https://example.com').replace(/\/+$/, '');
-    this.title = opts.title || 'Z-Studio 更新动态';
-    this.subtitle = opts.subtitle || 'Z 系软件能力与平台的最新进展：项目更新、能力发布与社区投稿';
+    this.title = opts.title || '星栈开发平台 更新动态';
+    this.subtitle = opts.subtitle || '平台软件能力与平台的最新进展：项目更新、能力发布与社区投稿';
     this.homeUrl = opts.homeUrl || '/updates.html';
   }
 
@@ -83,7 +83,7 @@ class FeedBuilder {
           url: link,
           time: d,
           tag: clean(u.tag || '更新', 40),
-          author: 'Z-Studio 运营',
+          author: '星栈开发平台 运营',
           image: '',
           source: 'update'
         });
@@ -106,7 +106,7 @@ class FeedBuilder {
           url: link,
           time: d,
           tag: clean(l.tag || (l.type === 'community' ? '社区' : '动态'), 40),
-          author: clean(l.author || 'Z-Studio', 60),
+          author: clean(l.author || '星栈开发平台', 60),
           image,
           source: 'live'
         });
@@ -125,7 +125,7 @@ class FeedBuilder {
           const firstImg = Array.isArray(s.images) && s.images.length ? absMedia(this.origin, s.images[0].url) : '';
           items.push({
             id: 'submission:' + String(s.id),
-            title: clean(s.title || '用户投稿', 200),
+            title: clean(s.title || '内容投稿', 200),
             summary: clean(s.text || '', 2000),
             url,
             time: d,
@@ -163,9 +163,9 @@ class FeedBuilder {
     lines.push('  <link href="' + escXml(origin + '/feed.xml') + '" rel="self" type="application/atom+xml"/>');
     lines.push('  <id>' + escXml(origin + '/') + '</id>');
     lines.push('  <updated>' + feed.updated.toISOString() + '</updated>');
-    lines.push('  <author><name>Z-Studio</name><uri>' + escXml(origin + '/') + '</uri></author>');
-    lines.push('  <rights>Z-Studio · example.com</rights>');
-    lines.push('  <generator uri="' + escXml(origin + '/feeds.html') + '">Z-Studio FeedBuilder</generator>');
+    lines.push('  <author><name>星栈开发平台</name><uri>' + escXml(origin + '/') + '</uri></author>');
+    lines.push('  <rights>星栈开发平台 · example.com</rights>');
+    lines.push('  <generator uri="' + escXml(origin + '/feeds.html') + '">星栈开发平台 FeedBuilder</generator>');
     for (const it of feed.items) {
       lines.push('  <entry>');
       lines.push('    <title>' + escXml(it.title) + '</title>');
@@ -173,7 +173,7 @@ class FeedBuilder {
       lines.push('    <link href="' + escXml(it.url) + '" rel="alternate" type="text/html"/>');
       lines.push('    <published>' + it.time.toISOString() + '</published>');
       lines.push('    <updated>' + it.time.toISOString() + '</updated>');
-      lines.push('    <author><name>' + escXml(it.author || 'Z-Studio') + '</name></author>');
+      lines.push('    <author><name>' + escXml(it.author || '星栈开发平台') + '</name></author>');
       if (it.tag) lines.push('    <category term="' + escXml(it.tag) + '"/>');
       if (it.summary) lines.push('    <summary type="text">' + escXml(it.summary) + '</summary>');
       if (it.image) lines.push('    <link rel="enclosure" href="' + escXml(it.image) + '" type="image/jpeg"/>');
@@ -197,7 +197,7 @@ class FeedBuilder {
     lines.push('  <description>' + escXml(this.subtitle) + '</description>');
     lines.push('  <language>zh-CN</language>');
     lines.push('  <lastBuildDate>' + feed.updated.toUTCString() + '</lastBuildDate>');
-    lines.push('  <generator>Z-Studio FeedBuilder</generator>');
+    lines.push('  <generator>星栈开发平台 FeedBuilder</generator>');
     lines.push('  <image><url>' + escXml(origin + '/assets/og-cover.jpg') + '</url><title>' + escXml(this.title) + '</title><link>' + escXml(home) + '</link></image>');
     for (const it of feed.items) {
       lines.push('  <item>');
@@ -232,7 +232,7 @@ class FeedBuilder {
           title: it.title,
           content_text: it.summary || it.title,
           date_published: it.time.toISOString(),
-          authors: [{ name: it.author || 'Z-Studio' }],
+          authors: [{ name: it.author || '星栈开发平台' }],
           tags: it.tag ? [it.tag] : []
         };
         if (it.image) row.image = it.image;

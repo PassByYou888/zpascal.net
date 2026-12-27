@@ -181,7 +181,7 @@ class Smser {
 
   async sendTest(text) {
     const c = this.getConfig();
-    const body = String(text || c.testTemplate || '【ZStudio】通知测试：联系站长短信通道已配置成功。').trim();
+    const body = String(text || c.testTemplate || '【ZStudio】通知测试：联系管理员短信通道已配置成功。').trim();
     return this.send(body, { kind: 'test', meta: {} });
   }
 

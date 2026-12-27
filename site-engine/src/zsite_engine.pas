@@ -1,6 +1,6 @@
 program zsite_engine;
 { ============================================================================
-  zsite_engine v2 - Z-Studio operating site data / recommendation / search backend
+  zsite_engine v2 - 星栈开发平台 operating site data / recommendation / search backend
   Pure Free Pascal / Object Pascal (Z series).
   - /api/recommend : Z.Learn.Recommend with personas and multi-kind content
                      kinds: capability | solution | project | update | image | all
@@ -319,7 +319,7 @@ end;
 
 function PersonaWhoEn(const Id: TStr): TStr;
 begin
-  if Id = 'developer' then Result := 'A developer integrating Z-series capabilities into desktop tools, services and cross-language projects.'
+  if Id = 'developer' then Result := 'A developer working with open-source desktop tools, services and cross-language projects.'
   else if Id = 'industry' then Result := 'A technical lead evaluating local, deployable vision, quality control and data solutions.'
   else if Id = 'creator' then Result := 'A creator or media engineer building voice, subtitle, audio and video production workflows.'
   else if Id = 'researcher' then Result := 'An AI learner or researcher exploring local models, vision, speech and cross-language bridges.'
@@ -331,7 +331,7 @@ begin
   if Id = 'developer' then Result := 'desktop tools, SQLite/data, cross-language APIs, automation and practical integration'
   else if Id = 'industry' then Result := 'industrial vision, measurement, quality control, MQTT, local data and deployment'
   else if Id = 'creator' then Result := 'TTS, ASR, captions, streaming, codecs, audio and video production'
-  else if Id = 'researcher' then Result := 'SAM3 vision, speech recognition, translation, chart data, expressions and AI agents'
+  else if Id = 'researcher' then Result := 'vision models, speech recognition, translation, chart data and AI tools'
   else Result := 'a balanced tour of real capabilities, solutions, projects and interface screenshots';
 end;
 
@@ -344,7 +344,7 @@ begin
   else if Id = 'creator' then
     Result := 'tts asr caption subtitle dubbing stream media streaming codec h264 h265 audio video ffmpeg mini audio chart'
   else if Id = 'researcher' then
-    Result := 'sam3 segmentation vision model speech sensevoice whisper translation chinese expression data chart ai agent'
+    Result := 'visual model speech recognition translation data chart automation agent'
   else
     Result := 'zstudio overview real screenshots desktop starter cross language voice vision chart media industry systems';
 end;
@@ -1078,7 +1078,7 @@ begin
     ',"persona":' + PersonaJson(Profile) +
     ',"personas":' + PersonasListJson +
     ',"attribution":{"engine":"Z.Learn.Recommend","runtime":"Object Pascal / Free Pascal",' +
-      '"label_en":"Powered by Z-Series Recommendation Engine","label_zh":"Z-Series Recommendation Engine"}' +
+      '"label_en":"Powered by StarStack Recommendation Engine","label_zh":"星栈开发平台推荐引擎"}' +
     ',"latency_ms":' + IntToStr(Round((Now - T0) * MSecsPerDay)) +
     ',"items":[' + ItemsJson + ']}';
 end;

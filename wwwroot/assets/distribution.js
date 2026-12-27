@@ -1,7 +1,7 @@
 /* ==========================================================================
-   Z-Studio — one-click distribution (dist.html + global distribute buttons)
+   星栈开发平台 — one-click distribution (dist.html + global distribute buttons)
    - Reads assets/distribution.json
-   - Capability / solution / Z-series module detail pages with copyable URL
+   - Capability / solution / platform module detail pages with copyable URL
    - Works on any domain and under any deployment directory (relative URLs)
    ========================================================================== */
 (function () {
@@ -120,8 +120,8 @@
           DB_MAP = {};
           (DB.items || []).forEach(function (it) {
             if (!it || !it.id) return;
-            // Exact, case-sensitive ids win (e.g. capability slug "zchinese" vs
-            // module repository id "zChinese"); the lowercase map is a fallback.
+            // Exact, case-sensitive ids win (e.g. capability slug vs
+            // module repository id "中文处理"); the lowercase map is a fallback.
             DB_EXACT[String(it.id)] = it;
             DB_MAP[String(it.id).toLowerCase()] = DB_MAP[String(it.id).toLowerCase()] || it;
             if (it.repo_name) DB_MAP[String(it.repo_name).toLowerCase()] = DB_MAP[String(it.repo_name).toLowerCase()] || it;
@@ -211,7 +211,7 @@
       '<button class="dist-modal-x" type="button" aria-label="' + esc(T('关闭', 'Close')) + '" data-dist-modal-close="1">×</button>' +
       '<div class="dist-modal-kicker">' + esc(T('一键分发 · 复制地址即可发送', 'One-click distribution · copy & send')) + '</div>' +
       '<h2 id="dist-modal-title"></h2>' +
-      '<p class="dist-modal-desc">' + esc(T('打开这个地址即可看到：真实项目截图、GitHub / Gitee 精确仓库地址、Demo 展示页，以及对应的 Z 系模块 / 库地址。', 'Open this URL to see real screenshots, exact GitHub / Gitee repository URLs, the demo page and the matching Z-Series module / library links.')) + '</p>' +
+      '<p class="dist-modal-desc">' + esc(T('打开这个地址即可看到：真实项目截图、GitHub / Gitee 精确仓库地址、Demo 展示页，以及对应的 项目模块 / 库地址。', 'Open this URL to see real screenshots, exact GitHub / Gitee repository URLs, the demo page and the matching StarStack module / library links.')) + '</p>' +
       '<div class="dist-modal-url-row"><input type="text" readonly class="dist-modal-url" aria-label="' + esc(T('分发地址', 'Distribution URL')) + '" data-dist-modal-url><button type="button" class="btn btn-primary btn-sm" data-dist-modal-copy="1">' + esc(T('再次复制', 'Copy again')) + '</button></div>' +
       '<p class="dist-modal-status" data-dist-modal-status aria-live="polite"></p>' +
       '<div class="dist-modal-actions">' +
@@ -302,9 +302,9 @@
   }
   function shotByline(item, shots) {
     var n = (shots || []).length;
-    if (item.kind === 'solution') return T(n + ' 张真实界面截图 · 覆盖 ' + item.modules.length + ' 个 Z 系模块', n + ' real UI screenshots · covering ' + item.modules.length + ' Z-Series modules');
+    if (item.kind === 'solution') return T(n + ' 张真实界面截图 · 覆盖 ' + item.modules.length + ' 个 项目模块', n + ' real UI screenshots · covering ' + item.modules.length + ' StarStack modules');
     if (item.kind === 'module') return T(n + ' 张真实界面截图 · 来自 ' + item.id + ' 仓库', n + ' real UI screenshots · from the ' + item.id + ' repository');
-    return T(n + ' 张真实界面截图 · 来自 ' + item.id + ' 与 ' + (item.module && item.module.name ? item.module.name : 'Z 系图库'), n + ' real UI screenshots · from the ' + item.id + ' page and Z-Series gallery');
+    return T(n + ' 张真实界面截图 · 来自 ' + item.id + ' 与 ' + (item.module && item.module.name ? item.module.name : '平台图库'), n + ' real UI screenshots · from the ' + item.id + ' page and StarStack gallery');
   }
   function githubAndGiteeButtons(item) {
     var html = '';
@@ -354,9 +354,9 @@
     var moduleLine = '';
     if (kind === 'solution') {
       var repoCount = (item.links || []).filter(function (l) { return l.kind === 'github'; }).length;
-      moduleLine = T((item.modules || []).length + ' 个 Z 系模块 / 库 · ' + repoCount + ' 个开源仓库', (item.modules || []).length + ' Z-Series modules / libraries · ' + repoCount + ' open-source repositories');
+      moduleLine = T((item.modules || []).length + ' 个 项目模块 / 库 · ' + repoCount + ' 个开源仓库', (item.modules || []).length + ' StarStack modules / libraries · ' + repoCount + ' open-source repositories');
     } else if (item.module && item.module.name) {
-      moduleLine = T('Z 系模块 / 库 · ' + item.module.name + ' · ' + typeLabel(item), 'Z-Series module / library · ' + item.module.name + ' · ' + typeLabel(item));
+      moduleLine = T('项目模块 / 库 · ' + item.module.name + ' · ' + typeLabel(item), 'StarStack module / library · ' + item.module.name + ' · ' + typeLabel(item));
     }
     var url = buildDistUrl(item.id);
     var demo = item.demo || { url: item.page || '#', label: 'Demo', label_en: 'Demo' };
@@ -383,7 +383,7 @@
     html += '<p class="dist-summary">' + esc(summary) + '</p>';
     html += '<div class="dist-url-box"><div class="dist-url-box-head"><span>' + esc(T('本页分发地址', 'Shareable URL for this page')) + '</span><small>' + esc(T('复制即可发送', 'Copy and send')) + '</small></div>';
     html += '<div class="dist-url-input-row"><input type="text" readonly value="' + esc(url) + '" data-dist-url-input aria-label="' + esc(T('本页分发地址', 'Shareable URL')) + '"><button type="button" class="btn btn-primary dist-copy-main" data-dist-copy-current>' + iconCopy() + T('复制本页分发地址', 'Copy shareable URL') + '</button></div>';
-    html += '<p class="dist-copy-status" data-dist-copy-status aria-live="polite">' + esc(T('打开后包含：项目截图、GitHub / Gitee 链接、Demo 展示与 Z 系模块地址。', 'Recipients get screenshots, exact GitHub / Gitee links, a demo link and Z-Series module links.')) + '</p></div>';
+    html += '<p class="dist-copy-status" data-dist-copy-status aria-live="polite">' + esc(T('打开后包含：项目截图、GitHub / Gitee 链接、Demo 展示与 项目模块地址。', 'Recipients get screenshots, exact GitHub / Gitee links, a demo link and StarStack module links.')) + '</p></div>';
     html += '<div class="dist-actions"><a class="btn btn-ghost" href="' + esc(safeUrl(demo.url)) + '">' + esc(demoLabel) + ' ' + iconExternal() + '</a>';
     if (item.page && item.page !== demo.url) html += '<a class="btn btn-ghost" href="' + esc(safeUrl(item.page)) + '">' + esc(T('打开详情页', 'Open detail page')) + '</a>';
     html += '</div>';
@@ -420,9 +420,9 @@
         html += '<section class="dist-section"><div class="dist-section-head"><span class="dist-eyebrow">' + esc(T('能力说明', 'ABOUT THIS CAPABILITY')) + '</span><h2>' + esc(T('它能做什么，交付什么', 'What it does and what you get')) + '</h2></div><div class="dist-info-grid">' + aboutItems.join('') + '</div></section>';
       }
 
-      html += '<section class="dist-section" id="dist-repos"><div class="dist-section-head"><span class="dist-eyebrow">' + esc(T('开源仓库与 Z 系模块', 'OPEN SOURCE & Z-SERIES MODULE')) + '</span><h2>' + esc(T('GitHub / Gitee 精确仓库与模块地址', 'Exact GitHub / Gitee repositories and module links')) + '</h2><p>' + esc(T('下面给出具体到项目仓库的地址（不是组织首页），以及与页面 Demo 的对应关系。', 'These are exact repository URLs (not organisation homepages), plus the matching demo page.')) + '</p></div>';
+      html += '<section class="dist-section" id="dist-repos"><div class="dist-section-head"><span class="dist-eyebrow">' + esc(T('开源仓库与 项目模块', 'OPEN SOURCE & PROJECT MODULES')) + '</span><h2>' + esc(T('GitHub / Gitee 精确仓库与模块地址', 'Exact GitHub / Gitee repositories and module links')) + '</h2><p>' + esc(T('下面给出具体到项目仓库的地址（不是组织首页），以及与页面 Demo 的对应关系。', 'These are exact repository URLs (not organisation homepages), plus the matching demo page.')) + '</p></div>';
       html += '<article class="dist-repo-card"><div class="dist-repo-icon">Z</div><div class="dist-repo-main">';
-      html += '<span class="dist-repo-role">' + esc(T('Z 系模块 / 库', 'Z-Series module / library')) + ' · ' + esc(repotype || T('模块', 'module')) + '</span>';
+      html += '<span class="dist-repo-role">' + esc(T('项目模块 / 库', 'StarStack module / library')) + ' · ' + esc(repotype || T('模块', 'module')) + '</span>';
       html += '<h3>' + esc(repoName) + '</h3>';
       html += '<p>' + esc(summary) + '</p>';
       html += '<div class="dist-repo-actions">' + githubAndGiteeButtons(item);
@@ -460,7 +460,7 @@
       if (note) html += '<p class="dist-note">' + esc(note) + '</p>';
       html += '</div></div></section>';
 
-      html += '<section class="dist-section" id="dist-modules"><div class="dist-section-head"><span class="dist-eyebrow">' + esc(T('方案涉及的 Z 系模块 / 库', 'Z-SERIES MODULES & LIBRARIES IN THIS SOLUTION')) + '</span><h2>' + esc(T('每个模块的真实截图、GitHub / Gitee 与 Demo', 'Real screenshots, GitHub / Gitee and demo for every module')) + '</h2></div>';
+      html += '<section class="dist-section" id="dist-modules"><div class="dist-section-head"><span class="dist-eyebrow">' + esc(T('方案涉及的 项目模块 / 库', 'PROJECT MODULES & LIBRARIES IN THIS SOLUTION')) + '</span><h2>' + esc(T('每个模块的真实截图、GitHub / Gitee 与 Demo', 'Real screenshots, GitHub / Gitee and demo for every module')) + '</h2></div>';
       html += '<div class="dist-modules-grid">';
       (item.modules || []).forEach(function (m) {
         var mTitle = LANG === 'en' ? (m.title_en || m.title || m.name) : (m.title || m.name);
@@ -496,7 +496,7 @@
     var related = [];
     relatedIds.forEach(function (rid) { var r = resolveItem(rid); if (r) related.push(r); });
     if (related.length) {
-      html += '<section class="dist-section"><div class="dist-section-head"><span class="dist-eyebrow">' + esc(T('继续探索', 'KEEP EXPLORING')) + '</span><h2>' + esc(T('相关的 Z 系能力、模块与解决方案', 'Related Z-Series capabilities, modules and solutions')) + '</h2></div><div class="dist-related-grid">';
+      html += '<section class="dist-section"><div class="dist-section-head"><span class="dist-eyebrow">' + esc(T('继续探索', 'KEEP EXPLORING')) + '</span><h2>' + esc(T('相关的 平台能力、模块与解决方案', 'Related StarStack capabilities, modules and solutions')) + '</h2></div><div class="dist-related-grid">';
       related.forEach(function (r) {
         var rTitle = pick(r, 'title');
         var rHead = pick(r, 'headline');
@@ -513,7 +513,7 @@
     }
 
     // bottom CTA
-    html += '<section class="dist-cta-band"><div><span class="dist-eyebrow">' + esc(T('一键分发', 'ONE-CLICK DISTRIBUTION')) + '</span><h2>' + esc(T('把需要的项目，直接发给需要的人', 'Send the right project to the right person')) + '</h2><p>' + esc(T('复制本页地址，粘贴到聊天、邮件或文档里即可。打开后就是真实截图、GitHub / Gitee 仓库、Demo 与 Z 系模块地址。', 'Copy this page URL and paste it into chat, email or docs. Recipients get real screenshots, GitHub / Gitee repositories, a demo and Z-Series module links.')) + '</p></div><div class="dist-cta-band-actions"><button type="button" class="btn btn-primary" data-dist-copy-current>' + iconCopy() + T('复制本页分发地址', 'Copy shareable URL') + '</button><a class="btn btn-ghost" href="dist.html">' + esc(T('浏览全部分发目录 →', 'Browse all shareable items →')) + '</a></div></section>';
+    html += '<section class="dist-cta-band"><div><span class="dist-eyebrow">' + esc(T('一键分发', 'ONE-CLICK DISTRIBUTION')) + '</span><h2>' + esc(T('把需要的项目，直接发给需要的人', 'Send the right project to the right person')) + '</h2><p>' + esc(T('复制本页地址，粘贴到聊天、邮件或文档里即可。打开后就是真实截图、GitHub / Gitee 仓库、Demo 与 项目模块地址。', 'Copy this page URL and paste it into chat, email or docs. Recipients get real screenshots, GitHub / Gitee repositories, a demo and StarStack module links.')) + '</p></div><div class="dist-cta-band-actions"><button type="button" class="btn btn-primary" data-dist-copy-current>' + iconCopy() + T('复制本页分发地址', 'Copy shareable URL') + '</button><a class="btn btn-ghost" href="dist.html">' + esc(T('浏览全部分发目录 →', 'Browse all shareable items →')) + '</a></div></section>';
     html += '</div>';
 
     app.innerHTML = html;
@@ -524,7 +524,7 @@
     document.body.setAttribute('data-dist-item', item.id);
     document.body.setAttribute('data-dist-kind', item.kind);
     var langSuffix = LANG === 'en' ? ' · English' : '';
-    document.title = pick(item, 'title') + ' · ' + kindLabel(item) + T(' · 一键分发 · Z-Studio', ' · One-click distribution · Z-Studio') + langSuffix;
+    document.title = pick(item, 'title') + ' · ' + kindLabel(item) + T(' · 一键分发 · 星栈开发平台', ' · One-click distribution · 星栈开发平台') + langSuffix;
     var desc = document.querySelector('meta[name="description"]');
     if (desc) desc.setAttribute('content', pick(item, 'title') + ' · ' + (pick(item, 'summary') || '').slice(0, 150));
     var ogTitle = document.querySelector('meta[property="og:title"]');
@@ -547,10 +547,10 @@
       } catch (e) {}
     }
     if (window.ZShare && window.ZShare.setContext) {
-      var shareTitle = pick(item, 'title') + ' · ' + kindLabel(item) + ' · Z-Studio';
+      var shareTitle = pick(item, 'title') + ' · ' + kindLabel(item) + ' · 星栈开发平台';
       var shareText = LANG === 'en'
-        ? 'One-click distribution from Z-Studio: ' + pick(item, 'title') + ' — real screenshots, exact GitHub / Gitee repositories, demo and Z-Series module links.'
-        : '来自 Z-Studio 的一键分发：' + pick(item, 'title') + '，包含真实项目截图、GitHub / Gitee 仓库、Demo 与 Z 系模块地址。';
+        ? 'One-click distribution from 星栈开发平台: ' + pick(item, 'title') + ' — real screenshots, exact GitHub / Gitee repositories, demo and StarStack module links.'
+        : '来自 星栈开发平台 的一键分发：' + pick(item, 'title') + '，包含真实项目截图、GitHub / Gitee 仓库、Demo 与 项目模块地址。';
       window.ZShare.setContext({ title: shareTitle, text: shareText });
     }
 
@@ -565,7 +565,7 @@
       copyText(currentUrl).then(function (ok) {
         var status = app.querySelector('[data-dist-copy-status]');
         if (status) {
-          status.textContent = ok ? T('地址已复制 ✓ 直接粘贴即可发送；打开后包含项目截图、GitHub / Gitee 仓库、Demo 与 Z 系模块地址。', 'URL copied ✓ paste and send; it opens real screenshots, exact GitHub / Gitee repositories, demo and Z-Series module links.') : T('自动复制未成功，请选中上方的本页分发地址手动复制。', 'Automatic copy failed — select the shareable URL above and copy manually.');
+          status.textContent = ok ? T('地址已复制 ✓ 直接粘贴即可发送；打开后包含项目截图、GitHub / Gitee 仓库、Demo 与 项目模块地址。', 'URL copied ✓ paste and send; it opens real screenshots, exact GitHub / Gitee repositories, demo and StarStack module links.') : T('自动复制未成功，请选中上方的本页分发地址手动复制。', 'Automatic copy failed — select the shareable URL above and copy manually.');
           status.classList.toggle('is-error', !ok);
         }
         setButtonCopied(btn, ok);
@@ -659,16 +659,16 @@
   function renderDirectory(app, db) {
     var items = db.items || [];
     var counts = db.counts || {};
-    document.title = T('一键分发目录 · 复制一个地址，把项目发给需要的人 · Z-Studio', 'One-click Distribution · Copy one URL and send the right project · Z-Studio');
+    document.title = T('一键分发目录 · 复制一个地址，把项目发给需要的人 · 星栈开发平台', 'One-click Distribution · Copy one URL and send the right project · 星栈开发平台');
     var total = counts.total || items.length;
     var html = '';
-    html += '<section class="dist-dir-hero"><div class="dist-dir-hero-copy"><span class="dist-eyebrow">' + esc(T('Z-STUDIO · 一键分发中心', 'Z-STUDIO · ONE-CLICK DISTRIBUTION HUB')) + '</span>';
+    html += '<section class="dist-dir-hero"><div class="dist-dir-hero-copy"><span class="dist-eyebrow">' + esc(T('STARSTACK · 一键分发中心', 'STARSTACK · ONE-CLICK DISTRIBUTION HUB')) + '</span>';
     html += '<h1>' + esc(T('复制一个地址，把需要的项目直接发出去。', 'Copy one URL. Send the right project directly.')) + '</h1>';
-    html += '<p class="dist-dir-lead">' + esc(T('每个分发地址都聚合了：真实项目截图、精确到仓库的 GitHub 与 Gitee 地址、Demo 展示页，以及它对应的 Z 系模块 / 库地址。用户粘贴链接就能看到全部，不需要再翻找。', 'Every shareable URL bundles real project screenshots, exact GitHub and Gitee repository URLs, a demo page and the matching Z-Series module / library links. Recipients paste the link and get everything in one place.')) + '</p>';
-    html += '<div class="dist-dir-stats"><div><b>' + esc(String(counts.capabilities || 0)) + '</b><span>' + esc(T('项能力', 'capabilities')) + '</span></div><div><b>' + esc(String(counts.solutions || 0)) + '</b><span>' + esc(T('套解决方案', 'solutions')) + '</span></div><div><b>' + esc(String(counts.modules || 0)) + '</b><span>' + esc(T('个 Z 系模块 / 库', 'Z-Series modules / libraries')) + '</span></div><div><b>' + esc(String(counts.screenshots || 0)) + '</b><span>' + esc(T('张关联截图', 'linked screenshots')) + '</span></div></div>';
+    html += '<p class="dist-dir-lead">' + esc(T('每个分发地址都聚合了：真实项目截图、精确到仓库的 GitHub 与 Gitee 地址、Demo 展示页，以及它对应的 项目模块 / 库地址。用户粘贴链接就能看到全部，不需要再翻找。', 'Every shareable URL bundles real project screenshots, exact GitHub and Gitee repository URLs, a demo page and the matching StarStack module / library links. Recipients paste the link and get everything in one place.')) + '</p>';
+    html += '<div class="dist-dir-stats"><div><b>' + esc(String(counts.capabilities || 0)) + '</b><span>' + esc(T('项能力', 'capabilities')) + '</span></div><div><b>' + esc(String(counts.solutions || 0)) + '</b><span>' + esc(T('套解决方案', 'solutions')) + '</span></div><div><b>' + esc(String(counts.modules || 0)) + '</b><span>' + esc(T('个 项目模块 / 库', 'StarStack modules / libraries')) + '</span></div><div><b>' + esc(String(counts.screenshots || 0)) + '</b><span>' + esc(T('张关联截图', 'linked screenshots')) + '</span></div></div>';
     html += '</div><div class="dist-dir-hero-note"><span class="dist-kind-badge dist-kind-module">' + esc(T('任意域名可用', 'Any domain')) + '</span><p>' + esc(T('分发链接使用相对路径生成，不绑定固定域名；站点搬家或更换域名后，旧地址结构仍然成立。', 'Distribution links are generated from relative paths with no fixed domain; the URL structure keeps working when the site moves or changes domain.')) + '</p></div></section>';
-    html += '<section class="dist-dir-controls"><div class="dist-dir-search-wrap"><label class="sr-only" for="dist-search">' + esc(T('搜索能力、方案、模块或仓库', 'Search capabilities, solutions, modules or repositories')) + '</label><input id="dist-search" class="dist-dir-search" type="search" data-dist-search placeholder="' + esc(T('搜索能力、解决方案、Z 系模块 / 仓库名…', 'Search capabilities, solutions, Z-Series modules / repos…')) + '" autocomplete="off"><button type="button" class="dist-dir-search-clear" data-dist-search-clear aria-label="' + esc(T('清空搜索', 'Clear search')) + '">×</button></div>';
-    html += '<div class="dist-dir-filters" role="group" aria-label="' + esc(T('按类型筛选', 'Filter by type')) + '"><button type="button" class="dist-filter-chip active" data-dist-filter="all">' + esc(T('全部 ', 'All ') + total) + '</button><button type="button" class="dist-filter-chip" data-dist-filter="capability">' + esc(T('能力 ', 'Capabilities ') + (counts.capabilities || 0)) + '</button><button type="button" class="dist-filter-chip" data-dist-filter="solution">' + esc(T('解决方案 ', 'Solutions ') + (counts.solutions || 0)) + '</button><button type="button" class="dist-filter-chip" data-dist-filter="module">' + esc(T('Z 系模块 / 库 ', 'Z-Series modules ') + (counts.modules || 0)) + '</button></div></section>';
+    html += '<section class="dist-dir-controls"><div class="dist-dir-search-wrap"><label class="sr-only" for="dist-search">' + esc(T('搜索能力、方案、模块或仓库', 'Search capabilities, solutions, modules or repositories')) + '</label><input id="dist-search" class="dist-dir-search" type="search" data-dist-search placeholder="' + esc(T('搜索能力、解决方案、项目模块 / 仓库名…', 'Search capabilities, solutions, StarStack modules / repos…')) + '" autocomplete="off"><button type="button" class="dist-dir-search-clear" data-dist-search-clear aria-label="' + esc(T('清空搜索', 'Clear search')) + '">×</button></div>';
+    html += '<div class="dist-dir-filters" role="group" aria-label="' + esc(T('按类型筛选', 'Filter by type')) + '"><button type="button" class="dist-filter-chip active" data-dist-filter="all">' + esc(T('全部 ', 'All ') + total) + '</button><button type="button" class="dist-filter-chip" data-dist-filter="capability">' + esc(T('能力 ', 'Capabilities ') + (counts.capabilities || 0)) + '</button><button type="button" class="dist-filter-chip" data-dist-filter="solution">' + esc(T('解决方案 ', 'Solutions ') + (counts.solutions || 0)) + '</button><button type="button" class="dist-filter-chip" data-dist-filter="module">' + esc(T('项目模块 / 库 ', 'StarStack modules ') + (counts.modules || 0)) + '</button></div></section>';
     html += '<section class="dist-dir-results"><div class="dist-dir-summary" data-dist-summary aria-live="polite"></div><div class="dist-dir-grid" data-dist-grid></div><div class="dist-dir-empty" data-dist-empty hidden><b>' + esc(T('没有找到匹配的条目', 'No matching items')) + '</b><span>' + esc(T('换个关键词，或点击“全部”查看所有可分发内容。', 'Try another keyword or click All to view every shareable item.')) + '</span></div></section>';
 
     app.innerHTML = html;
@@ -766,7 +766,7 @@
   }
 
   function renderNotFound(app, id) {
-    document.title = T('未找到分发条目 · Z-Studio', 'Distribution item not found · Z-Studio');
+    document.title = T('未找到分发条目 · 星栈开发平台', 'Distribution item not found · 星栈开发平台');
     app.innerHTML = '<section class="dist-dir-hero dist-notfound"><span class="dist-eyebrow">' + esc(T('一键分发', 'ONE-CLICK DISTRIBUTION')) + '</span><h1>' + esc(T('没有找到这个分发条目', 'Distribution item not found')) + '</h1><p class="dist-dir-lead">' + esc(T('地址中的条目 “{id}” 不在当前分发数据库里。你可以回到分发目录重新选择，或复制分发目录首页地址。', 'The item “{id}” is not in the current distribution database. Go back to the directory to choose another item, or copy the directory URL.')) + '</p><div class="dist-actions" style="margin-top:18px"><a class="btn btn-primary" href="dist.html">' + esc(T('打开一键分发目录 →', 'Open one-click distribution directory →')) + '</a></div></section>'.replace('{id}', esc(id || ''));
   }
 

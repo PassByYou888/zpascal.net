@@ -20,7 +20,7 @@
 /* ---------------------------------------------------------------- Home body */
 .home-block { margin-top: 34px; }
 .home-block:first-of-type { margin-top: 0; }
-/* 领域目录（最后一个折叠条）与 Z 系最近进展之间留出明确呼吸间距 */
+/* 领域目录（最后一个折叠条）与 平台最近进展之间留出明确呼吸间距 */
 #pcat-top + .home-block { margin-top: 44px; }
 @media (max-width: 760px) { #pcat-top + .home-block { margin-top: 30px; } }
 .home-pipeline { margin-bottom: 30px; }
@@ -269,7 +269,9 @@ html[data-theme="dark"] .hub-dl-btn.kind-local { background: var(--jade-soft); }
 .project-demo-title { min-width: 0; }
 .project-demo[hidden] { display: none !important; }
 .project-demo-list.is-dense { grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); align-items: start; gap: 12px; }
-.project-demo-list.is-dense .project-demo { padding: 14px 14px 13px; content-visibility: auto; contain-intrinsic-size: 280px; }
+.project-demo-list.is-dense.is-masonry { grid-auto-rows: 4px; grid-auto-flow: row dense; row-gap: 0; column-gap: 12px; }
+.project-demo-list.is-dense.is-masonry .project-demo { margin: 0 0 12px; }
+.project-demo-list.is-dense .project-demo { padding: 14px 14px 13px; }
 .project-demo-list.is-dense .project-demo h3 { font-size: 15.5px; }
 .project-demo-list.is-dense .project-demo-shots { grid-template-columns: repeat(auto-fit, minmax(138px, 1fr)); gap: 8px; margin-top: 11px; }
 .project-demo-list.is-dense .project-demo-head { gap: 8px 12px; }
@@ -432,6 +434,13 @@ a.help-channel:hover { border-color: var(--jade); transform: translateY(-2px); }
 .pcat-scope-bar a { color: var(--jade); text-decoration: none; }
 .pcat-scope-bar a:hover { text-decoration: underline; }
 .pcat-mode-home .pcat-all-link { padding-bottom: 0; align-self: flex-end; margin-bottom: 3px; }
+.pcat-domain-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px; align-items: start; margin-top: 12px;
+}
+.pcat-domain-grid.is-single { grid-template-columns: minmax(0, 1fr); }
+.pcat-domain-grid > .pcat-domain.pcat-acc { margin-top: 0; }
+.pcat-domain-grid > .pcat-domain.pcat-acc > summary.pcat-acc-summary { min-height: 148px; padding: 17px 18px; }
 .pcat-domain.pcat-acc {
   margin-top: 12px; padding: 0; border: 1px solid var(--line); border-radius: 16px;
   background: var(--white); overflow: hidden;
@@ -499,7 +508,7 @@ details[open] > summary .pcat-acc-arrow { transform: rotate(180deg); }
 .pcat-branch-body .pcat-branch-empty { padding: 12px 4px 4px; }
 .pcat-branch-body .pcat-grid { margin-top: 10px; }
 
-@media (max-width: 900px) {
+@media (max-width: 1080px) {
   .pcat-acc-summary .pcat-domain-count { display: none; }
 }
 @media (max-width: 560px) {
@@ -563,6 +572,11 @@ details[open] > summary .pcat-acc-arrow { transform: rotate(180deg); }
 }
 
 /* 推送多类别：时间线多个类别标签与项目推送类别 */
-.timeline-main .t-tag + .t-tag { margin-left: 6px; }
+.timeline-main .t-tag + .t-tag { margin-left: 6px; }@media (max-width: 760px) {
+  .pcat-domain-grid { grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
+  .pcat-domain-grid > .pcat-domain.pcat-acc { margin-top: 0; min-height: 0; }
+  .pcat-domain-grid > .pcat-domain.pcat-acc > summary.pcat-acc-summary { min-height: 0; padding: 14px 12px; }
+}
+
 .project-push-cat { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 999px; background: rgba(23,107,86,.1); color: var(--jade); white-space: nowrap; }
 html[data-theme="dark"] .project-push-cat { background: rgba(45,212,191,.14); color: #7ee8d3; }

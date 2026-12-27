@@ -1,5 +1,5 @@
 /*!
- * Z-Studio 个人中心：站点推送邮件订阅设置（zsite-push-mail.js）
+ * 星栈开发平台 个人中心：站点推送邮件订阅设置（zsite-push-mail.js）
  * - 接口：GET /api/auth/push-mail、POST /api/auth/push-mail
  * - 支持总开关、仅所选项目 / 全站所有推送（强提示大推送量）、项目搜索与多选
  */

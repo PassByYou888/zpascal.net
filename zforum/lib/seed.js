@@ -15,13 +15,13 @@ function seedInitialData(store, cfg) {
 
   const adminPassword = 'Zs-' + crypto.randomBytes(9).toString('base64url');
   const admin = store.createUser(
-    { username: 'zstudio', displayName: 'Z-Studio 官方', email: '', password: adminPassword, role: 'admin' },
+    { username: 'admin', displayName: '站点管理员', email: '', password: adminPassword, role: 'admin' },
     { deferSave: true }
   );
   if (!admin.ok) throw new Error('seed admin failed: ' + admin.error);
   const adminId = admin.user.id;
 
-  const invites = store.createInvites({ count: 10, note: '首批邀请码（初始生成）', createdBy: 'zstudio', maxUses: 1, expiresDays: 30 });
+  const invites = store.createInvites({ count: 10, note: '首批邀请码（初始生成）', createdBy: 'admin', maxUses: 1, expiresDays: 30 });
 
   const posts = [
     {
@@ -51,13 +51,13 @@ function seedInitialData(store, cfg) {
   const credText = [
     '# zforum 初始凭据（仅保存在服务器本机，不在公开站点内）',
     '创建时间: ' + new Date().toISOString(),
-    '管理员用户名: zstudio',
+    '管理员用户名: admin',
     '管理员初始密码: ' + adminPassword,
     '',
     '首批邀请码（每个可用 1 次，30 天有效）：',
     invites.map((i) => i.code).join('\n'),
     '',
-    '修改管理员密码：node admin.js passwd zstudio'
+    '修改管理员密码：node admin.js passwd admin'
   ].join('\n') + '\n';
   fs.writeFileSync(path.join(cfg.dataDir, 'initial_credentials.txt'), credText, 'utf8');
 

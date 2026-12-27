@@ -1,5 +1,5 @@
 /*!
- * Z-Studio 首页「我的好友 · 互动状态」模块（zsite-home-friends.js）
+ * 星栈开发平台 首页「我的好友 · 互动状态」模块（zsite-home-friends.js）
  * - 仅登录后展示：好友在线状态、正在看的页面/截图（来自站内访客行为）、最近互动时间
  * - 每个好友可直接发消息；仅好友可发文件（文件中转保留 5 天，后端强制校验好友关系）
  */
@@ -55,14 +55,14 @@
     if (!p || p === '/') return T('首页', 'Home');
     var map = {
       '/index.html': ['首页', 'Home'],
-      '/updates.html': ['Z 系进展', 'Updates'],
+      '/updates.html': ['平台进展', 'Updates'],
       '/profile.html': ['我的关注', 'My profile'],
       '/search.html': ['查找资源', 'Search'],
       '/topics.html': ['按方向浏览', 'Topics'],
       '/forum/': ['社区论坛', 'Forum'],
       '/im.html': ['消息与好友', 'Messages'],
-      '/about.html': ['关于 Z-Studio', 'About'],
-      '/contact.html': ['联系站长', 'Contact']
+      '/about.html': ['关于 星栈开发平台', 'About'],
+      '/contact.html': ['联系管理员', 'Contact']
     };
     if (map[p]) return T(map[p][0], map[p][1]);
     return p;
@@ -254,7 +254,7 @@
       var send = el('a', 'hub-more', T('发送消息 →', 'New message →'));
       send.href = '/im.html?compose=1';
       links.appendChild(send);
-      var push = el('a', 'hub-more hfr-push-link', T('推送到 Z-Studio →', 'Push to Z-Studio →'));
+      var push = el('a', 'hub-more hfr-push-link', T('推送到 星栈开发平台 →', 'Push to 星栈开发平台 →'));
       push.href = '/im.html?push=1';
       push.setAttribute('data-home-push', '');
       links.appendChild(push);

@@ -9,12 +9,12 @@ const path = require('path');
 const APP_DIR = path.resolve(__dirname, '..');
 
 const SITE = {
-  name: 'Z-Studio',
-  brandSub: 'Z 系软件能力平台',
+  name: '星栈开发平台',
+  brandSub: '开源软件开发平台',
   url: 'https://example.com',
   host: 'example.com',
-  forumTitle: 'Z-Studio 社区论坛',
-  forumDesc: 'Z 系开源项目与技术体系的公开交流区：Pascal / Free Pascal / Lazarus / Delphi、本地 AI 与智能体、LingoFuse 跨语言、Z-Studio 本机工作台。浏览与搜索开放，注册采用邀请码制；news（NNTP）为只读镜像。'
+  forumTitle: '星栈开发平台 社区论坛',
+  forumDesc: '开源空站模板社区论坛：支持板块、主题、回帖、站内消息与 NNTP 只读镜像。浏览与搜索开放，注册采用邀请码制。'
 };
 
 // 社区交流群信息（默认留空，部署后按需在后台或此处填写）
@@ -28,12 +28,9 @@ const QQ_GROUP = {
 
 // 板块即 NNTP 新闻组：一个板块对应一个新闻组
 const BOARDS = [
-  { id: 'announce', name: '站务公告', newsgroup: 'zsite.announce', desc: '论坛公告、社区规则与官方动态', adminOnly: true },
-  { id: 'general', name: '综合讨论', newsgroup: 'zsite.general', desc: 'Pascal、AI、软件工程与日常交流', adminOnly: false },
-  { id: 'pascal', name: 'Pascal 开发', newsgroup: 'zsite.pascal', desc: 'Free Pascal / Lazarus / Delphi 与 Pascal 生态', adminOnly: false },
-  { id: 'ai', name: 'AI 与智能体', newsgroup: 'zsite.ai', desc: '本地模型、机器学习、MCP、Agent 与自动化', adminOnly: false },
-  { id: 'lingofuse', name: 'LingoFuse 跨语言', newsgroup: 'zsite.lingofuse', desc: '跨语言 ABI、代码生成器与多语言桥接', adminOnly: false },
-  { id: 'zstudio', name: 'Z-Studio 与项目', newsgroup: 'zsite.zstudio', desc: 'Z-Studio 工作台、Z 系开源项目与 Demo', adminOnly: false },
+  { id: 'announce', name: '站务公告', newsgroup: 'zsite.announce', desc: '论坛公告与站点规则', adminOnly: true },
+  { id: 'general', name: '综合讨论', newsgroup: 'zsite.general', desc: '日常交流与综合话题', adminOnly: false },
+  { id: 'tech', name: '技术交流', newsgroup: 'zsite.tech', desc: '软件开发与技术讨论', adminOnly: false },
   { id: 'feedback', name: '站务与反馈', newsgroup: 'zsite.feedback', desc: '问题反馈、功能建议与论坛建设', adminOnly: false }
 ];
 

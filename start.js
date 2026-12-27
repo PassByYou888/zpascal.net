@@ -2,10 +2,10 @@
 'use strict';
 
 /**
- * Z-Studio 运营网站统一启动器（跨平台，零依赖）：
+ * 星栈开发平台 运营网站统一启动器（跨平台，零依赖）：
  *   1. 以包根目录为工作目录；
  *   2. 读取可选的 .env（KEY=VALUE，支持 # 注释与空行），不覆盖已存在的环境变量；
- *   3. 启动 Z 系推荐引擎（site-engine/zsite_engine.exe，可禁用/自定义路径）；
+ *   3. 启动 智能推荐引擎（site-engine/zsite_engine.exe，可禁用/自定义路径）；
  *   4. 启动 zforum（静态站 + 论坛 + 后台 + 运营 API + NNTP）。
  */
 const fs = require('fs');

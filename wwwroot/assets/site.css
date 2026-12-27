@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Z-Studio — site.css v3
+   星栈开发平台 — site.css v3
    暗色（html[data-theme="dark"]）与浅色（默认/light）双主题
    全站响应式（手机 360/390 起） + 图片等比缩放
    ========================================================================== */
@@ -289,7 +289,7 @@ html[data-theme="dark"] .cap-card:hover { box-shadow: 0 20px 48px rgba(0,0,0,.3)
 .solution-card:hover .solution-foot span:last-child { transform: translateX(3px); }
 .solution-foot span:last-child { transition: transform .2s; }
 
-/* ---------- Z-Studio spotlight ---------- */
+/* ---------- 星栈开发平台 spotlight ---------- */
 .zstudio-spot { display: grid; grid-template-columns: 1.05fr .95fr; gap: 60px; align-items: center; }
 .zstudio-media { position: relative; }
 .zstudio-media .shot-frame { background: #17211d; box-shadow: 0 30px 60px rgba(12,18,16,.2); padding: 10px; }
@@ -903,7 +903,7 @@ body.lightbox-open { overflow: hidden; }
 .gallery-toolbar .live-summary { flex: 1 1 100%; margin: 0; }
 
 /* ==========================================================================
-   v4 additions: Z.Learn.Recommend personas, live ticker/push feed, community,
+   v4 additions: recommendation personas, live ticker/push feed, community,
    English toggle, responsive safety
    ========================================================================== */
 .site-header .header-inner { gap: 20px; }
@@ -1243,7 +1243,7 @@ html[data-theme="dark"] .rec-picked-badge { background: var(--accent); color: va
 }
 
 /* ==========================================================================
-   Z-Series computing credit + Z.Share social propagation
+   Site template footer and shared UI styles
    ========================================================================== */
 .zpowered-note {
   display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
@@ -1361,7 +1361,7 @@ html[data-theme="dark"] .rec-picked-badge { background: var(--accent); color: va
 }
 
 /* ==========================================================================
-   Z-Studio site enhancements — lightbox + download centre (2026-12-25)
+   星栈开发平台 site enhancements — lightbox + download centre (2026-12-25)
    Appended to assets/site.css; uses theme variables for light/dark parity.
    ========================================================================== */
 img.zlb-eligible { cursor: zoom-in; }

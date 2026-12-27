@@ -1,5 +1,5 @@
 /*!
- * Z-Studio 站内即时通讯 IM 页面逻辑（zsite-im.js）
+ * 星栈开发平台 站内即时通讯 IM 页面逻辑（zsite-im.js）
  * 传输：REST（JSON）+ SSE（/api/im/stream，EventSource 自动重连）；SSE 断开时自动退回轮询。
  */
 (function () {

@@ -29,7 +29,26 @@ function encodeWord(value) {
   const s = sanitizeHeader(value);
   if (!s) return '';
   if (/^[\x20-\x7e]*$/.test(s)) return s;
-  return '=?UTF-8?B?' + Buffer.from(s, 'utf8').toString('base64') + '?=';
+  // RFC 2047: each encoded-word must be <= 75 chars and cannot split a UTF-8 character.
+  // Some clients (notably QQ Mail) show a single overlong encoded-word as raw garbage.
+  const prefix = '=?UTF-8?B?';
+  const suffix = '?=';
+  const maxBytes = Math.floor((75 - prefix.length - suffix.length) / 4) * 3;
+  const words = [];
+  let chunk = '';
+  let bytes = 0;
+  for (const ch of Array.from(s)) {
+    const b = Buffer.byteLength(ch, 'utf8');
+    if (bytes + b > maxBytes && chunk) {
+      words.push(prefix + Buffer.from(chunk, 'utf8').toString('base64') + suffix);
+      chunk = '';
+      bytes = 0;
+    }
+    chunk += ch;
+    bytes += b;
+  }
+  if (chunk) words.push(prefix + Buffer.from(chunk, 'utf8').toString('base64') + suffix);
+  return words.join('\r\n ');
 }
 
 function base64Lines(value) {
@@ -383,7 +402,7 @@ class Mailer {
       pass: String(pick('ZF_SMTP_PASS', 'pass', '')),
       from: String(pick('ZF_MAIL_FROM', 'from', '')).trim(),
       fromEmail: String(pick('ZF_MAIL_FROM_EMAIL', 'fromEmail', '')).trim(),
-      fromName: String(pick('ZF_MAIL_FROM_NAME', 'fromName', 'Z-Studio 社区')).trim(),
+      fromName: String(pick('ZF_MAIL_FROM_NAME', 'fromName', '星栈开发平台 社区')).trim(),
       replyTo: String(pick('ZF_MAIL_REPLY_TO', 'replyTo', '')).trim(),
       masterEmail: String(pick('ZF_MASTER_EMAIL', 'masterEmail', '')).trim(),
       helo: String(pick('ZF_SMTP_HELO', 'helo', '')).trim(),

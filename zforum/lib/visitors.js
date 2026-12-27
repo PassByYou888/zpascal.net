@@ -1,15 +1,15 @@
 'use strict';
 
 /**
- * 匿名访客身份、点击记录与知识画像（Z-Studio 运营网站）
+ * 匿名访客身份、点击记录与知识画像（星栈开发平台 运营网站）
  *
  * - 身份：HttpOnly 长期 Cookie `zf_vid`（v_ + 24 hex），不绑定账号，不依赖固定域名。
  * - 记录：页面访问在服务端记录；点击由前端 site.js 批量上报，写到 dataDir/visitors.json
  *   与 dataDir/visitor-events.ndjson（滚动日志）。
- * - 画像：根据点击的能力/领域/方案/项目关键词，为 5 个 Z 系画像累计权重，
+ * - 画像：根据点击的能力/领域/方案/项目关键词，为 5 个 平台画像累计权重，
  *   自动推导“知识画像”；用户手动选择画像时以手动选择为准。
  * - 推荐：Web 层把有效画像注入 /api/recommend 的 profile 参数；前端启动时读取
- *   /api/visitor/me，返回访客时所有推荐位按同一画像由 Z.Learn.Recommend 生成。
+ *   /api/visitor/me，返回访客时所有推荐位按同一画像由 推荐引擎 生成。
  *
  * 本文件不保存姓名、手机号、邮箱或原始 IP；仅保存匿名 ID、点击行为与兴趣统计。
  */
@@ -29,31 +29,8 @@ const EVENT_LOG_MAX_BYTES = 16 * 1024 * 1024;
 const DEFAULT_SESSION_GAP_MS = 30 * 60 * 1000;
 const COOKIE_MAX_AGE = 365 * 24 * 3600;
 
-// 能力目录不可用时的最小兜底（与 site-engine/data/catalog.json 的 22 个能力一致）
-const FALLBACK_CATALOG = {
-  'zstudio-desktop': { category: 'dev', product: 'Z-Studio Desktop' },
-  'tts-studio': { category: 'voice', product: 'TTS-LF' },
-  'asr-sensevoice': { category: 'voice', product: 'zASR-SenseVoice' },
-  'asr-whispercpp': { category: 'voice', product: 'zASR-WhisperCPP' },
-  'ctranslate2': { category: 'voice', product: 'CTranslate2-LF' },
-  'zchinese': { category: 'voice', product: 'zChinese' },
-  'caption-studio': { category: 'vision', product: 'zCaption Studio' },
-  'sam3-pascal': { category: 'vision', product: 'SAM3.Pascal' },
-  'cvtool': { category: 'vision', product: 'Z-CVTool' },
-  'chart-overview': { category: 'data', product: 'Z-Chart' },
-  'zdb2-suite': { category: 'data', product: 'ZDB2.0' },
-  'laya-earnedvalue': { category: 'data', product: 'LayaForPascal' },
-  'vision-gauge': { category: 'industry', product: 'zAnalysis' },
-  'spc-control': { category: 'industry', product: 'zAnalysis · SPC' },
-  'mediakit-streamlab': { category: 'media', product: 'Z-MediaKit' },
-  'h265-codec': { category: 'media', product: 'Z-H265' },
-  'h264-codec': { category: 'media', product: 'Z-H264' },
-  'miniaudio': { category: 'media', product: 'MiniAudioPortPascal' },
-  'ffmpeg-binding': { category: 'media', product: 'FFMPEG-9.0.2-ForPascal' },
-  'mqtt': { category: 'systems', product: 'Z-MQTT' },
-  'zexpression': { category: 'dev', product: 'zExpression' },
-  'zinstaller': { category: 'dev', product: 'ZInstaller2.0' }
-};
+// 能力目录不可用时的兜底索引为空（空站模板不预置能力条目）
+const FALLBACK_CATALOG = {};
 
 // 领域 → 画像的基础权重（数字是加到对应画像上的点击权重系数）
 const DOMAIN_PERSONA = {
@@ -80,19 +57,19 @@ const DOMAIN_ALIAS = {
 const KEYWORD_RULES = [
   {
     persona: 'creator',
-    kws: ['tts', 'asr', 'whisper', 'sensevoice', 'caption', 'subtitle', 'audio', 'video', 'h265', 'h264', 'ffmpeg', 'mediakit', 'miniaudio', 'stream', 'rtsp', 'rtmp', 'codec', 'media', 'speech', 'voice', 'dubbing', '配音', '语音', '字幕', '音频', '视频', '媒体', '录音', '转写']
+    kws: ['tts', 'asr', 'caption', 'subtitle', 'audio', 'video', 'codec', 'media', 'speech', 'voice', 'dubbing', '配音', '语音', '字幕', '音频', '视频', '媒体', '录音', '转写']
   },
   {
     persona: 'industry',
-    kws: ['gauge', 'spc', 'industrial', 'industry', 'vision-gauge', 'spc-control', 'measurement', 'measure', 'quality', 'mqtt', 'plc', 'sensor', '质检', '测量', '工业', '产线', '尺寸', '统计过程']
+    kws: ['spc', 'industrial', 'industry', 'measurement', 'measure', 'quality', 'mqtt', 'plc', 'sensor', '质检', '测量', '工业', '产线', '尺寸', '统计过程']
   },
   {
     persona: 'developer',
-    kws: ['zstudio', 'z-studio', 'desktop', 'sqlite', 'zdb', 'chart', 'zchart', 'zexpression', 'installer', 'zinstaller', 'cvtool', 'laya', 'earnedvalue', 'api', 'abi', 'mcp', 'cli', 'automation', 'agent', 'lingofuse', 'cross-language', 'compiler', 'pascal', 'free pascal', 'lazarus', 'delphi', '桌面', '开发', '数据', '图表', '跨语言', '自动化', '安装器', '工作台']
+    kws: ['desktop', 'sqlite', 'api', 'abi', 'mcp', 'cli', 'automation', 'agent', 'cross-language', 'compiler', 'pascal', 'free pascal', 'lazarus', 'delphi', '桌面', '开发', '数据', '图表', '跨语言', '自动化', '安装器', '工作台']
   },
   {
     persona: 'researcher',
-    kws: ['sam3', 'sam', 'ai', 'model', 'llm', 'translation', 'ctranslate', 'zchinese', 'whisper', 'caption', 'researcher', 'research', 'learn', '智能体', '模型', '识别', '分割', '翻译', '研究', '算法']
+    kws: ['ai', 'model', 'llm', 'researcher', 'research', 'learn', '智能体', '模型', '识别', '分割', '翻译', '研究', '算法']
   }
 ];
 

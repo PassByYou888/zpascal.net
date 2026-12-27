@@ -47,7 +47,6 @@
   // nativeint as int or int64 type variable when Modifier is overload
   {$UNDEF OVERLOAD_NATIVEINT}
 
-  // fast MD5 only delphi supported, https://github.com/PassByYou888/FastMD5
   {$UNDEF FastMD5}
 
   // stream is MemoryStream64 or MemoryStream, usage fastMD5 or PurePascal MD5
@@ -140,7 +139,6 @@
   // nativeint as int or int64 type variable when Modifier is overload
   {$DEFINE OVERLOAD_NATIVEINT}
 
-  // fast MD5 only delphi supported, https://github.com/PassByYou888/FastMD5
   {$DEFINE FastMD5}
 
   // stream is MemoryStream64 or MemoryStream, usage fastMD5 or PurePascal MD5

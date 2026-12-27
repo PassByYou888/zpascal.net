@@ -29,7 +29,7 @@
     live: ['动态流维护', '首页动态流与社区消息流'],
     invites: ['邀请码', '生成、复制与吊销论坛注册邀请码'],
     users: ['用户管理', '创建用户、重置密码、封禁/解封、清空邮箱与删除用户'],
-    contact: ['联系站长', '站长自己绑定社区接收账号 + 永久留言历史（只增不删）'],
+    contact: ['联系管理员', '管理员自己绑定社区接收账号 + 永久留言历史（只增不删）'],
     settings: ['安全与审计', '修改管理口令与查看操作审计']
   };
 
@@ -282,7 +282,7 @@
         '<div class="engine-cell">能力目录<b>' + esc(eng.catalog_items || 0) + '</b></div>' +
         '<div class="engine-cell">图库索引<b>' + esc(eng.gallery_items || 0) + '</b></div>' +
         '<div class="engine-cell">用户画像<b>' + esc(eng.personas || 0) + '</b></div></div>'
-      : '<div class="pill pill-red">Z 系引擎当前离线或被计划任务重启中</div>';
+      : '<div class="pill pill-red">平台引擎当前离线或被计划任务重启中</div>';
 
     $('#viewRoot').innerHTML =
       '<section class="hero"><div class="hero-row"><div><h2>' + greet + '，运营者</h2><p>这是 __SITE_HOST__ 的统一运营控制台：文章、论坛、全站内容、图库、社区动态、邀请码与用户管理都在这里完成，所有操作与 zops 命令行走同一份数据。</p>' +
@@ -310,7 +310,7 @@
       '<button class="quick-btn" data-go="analytics" type="button">流量数据<small>PV / UV / 来源</small></button>' +
       '<button class="quick-btn" data-go="settings" type="button">安全审计<small>口令与操作日志</small></button>' +
       '</div>' +
-      '<div class="divider"></div><div class="card-head" style="margin-bottom:8px"><div><h3 style="font-size:13.5px">Z 系推荐引擎</h3></div></div>' + engineCards +
+      '<div class="divider"></div><div class="card-head" style="margin-bottom:8px"><div><h3 style="font-size:13.5px">智能推荐引擎</h3></div></div>' + engineCards +
       '<div class="divider"></div><div class="small muted">动态内容：页面覆盖 ' + (c.pageOverrides || 0) + ' · 目录覆盖 ' + (c.catalogOverrides || 0) + ' · 方案覆盖 ' + (c.solutionOverrides || 0) + ' · 项目覆盖 ' + (c.projectOverrides || 0) + '</div>' +
       '</div></div>' +
       '<div class="card" style="margin-top:18px"><div class="card-head"><div><h2>最近操作审计</h2><p>后台所有写操作都会留痕</p></div><button class="btn btn-xs btn-ghost" data-go="settings" type="button">完整日志</button></div>' + auditHtml + '</div>';
@@ -347,7 +347,7 @@
       '</form></div>' +
       '<div class="card"><div class="card-head"><div><h2>发布动态 / 社区消息</h2><p>写入首页动态流、社区页与 30 秒自动刷新流</p></div><span class="pill pill-blue">动态</span></div>' +
       '<form id="pushForm">' +
-      '<div class="form-row"><label class="field"><span>类型</span><select name="type"><option value="community">社区动态（进入社区流）</option><option value="message">普通动态</option><option value="project">项目动态</option><option value="update">更新动态</option></select></label><label class="field"><span>作者</span><input name="author" type="text" value="Z-Studio" maxlength="40"></label></div>' +
+      '<div class="form-row"><label class="field"><span>类型</span><select name="type"><option value="community">社区动态（进入社区流）</option><option value="message">普通动态</option><option value="project">项目动态</option><option value="update">更新动态</option></select></label><label class="field"><span>作者</span><input name="author" type="text" value="星栈开发平台" maxlength="40"></label></div>' +
       '<div class="form-row"><label class="field"><span>标题（中文）</span><input name="title" type="text" maxlength="160" placeholder="一句话标题"></label><label class="field"><span>标题（English）</span><input name="title_en" type="text" maxlength="160" placeholder="Optional English title"></label></div>' +
       '<label class="field"><span>正文（中文）</span><textarea name="text" rows="4" placeholder="动态内容、要点或更新说明…"></textarea></label>' +
       '<label class="field"><span>正文（English）</span><textarea name="text_en" rows="3" placeholder="Optional English text…"></textarea></label>' +
@@ -357,13 +357,13 @@
       '<div class="form-actions"><button class="btn btn-primary" type="submit">发布动态</button><button class="btn btn-ghost" type="reset">清空</button></div>' +
       '</form></div>' +
       '</div>' +
-      '<div class="card"><div class="card-head"><div><h2>上传图片到图库</h2><p>上传后同时进入全站图库推荐池，由 Z 系推荐引擎按画像与筛选条件展示</p></div><span class="pill pill-teal">图库</span></div>' +
+      '<div class="card"><div class="card-head"><div><h2>上传图片到图库</h2><p>上传后同时进入全站图库推荐池，由 智能推荐引擎按画像与筛选条件展示</p></div><span class="pill pill-teal">图库</span></div>' +
       '<form id="galleryUploadForm"><div class="grid-2-even">' +
       '<div><label class="field"><span>选择图片（≤4MB，png / jpg / webp / gif）</span><input id="galleryFile" type="file" accept="image/*"></label>' +
       '<label class="field"><span>或使用已有图片地址</span><input name="image" type="text" placeholder="assets/… 或 https://…"></label>' +
       '<div class="upload-zone" id="galleryPreview" style="display:none"><img alt="预览" style="max-width:100%;max-height:180px;border-radius:8px;display:block"></div></div>' +
-      '<div><div class="form-row"><label class="field"><span>图片标题（中文）</span><input name="title" type="text" maxlength="200" placeholder="例如 Z-Studio 主界面"></label><label class="field"><span>图片标题（English）</span><input name="title_en" type="text" maxlength="200" placeholder="Optional"></label></div>' +
-      '<div class="form-row-3"><label class="field"><span>所属项目</span><input name="repo_name" type="text" maxlength="80" placeholder="Z-Studio"></label><label class="field"><span>领域</span><select name="domain"><option value="dev">dev 开发</option><option value="voice">voice 语音</option><option value="vision">vision 视觉</option><option value="industry">industry 工业</option><option value="media">media 媒体</option><option value="ai">ai 智能</option></select></label><label class="field"><span>能力标签</span><input name="cap" type="text" maxlength="80" placeholder="可选"></label></div>' +
+      '<div><div class="form-row"><label class="field"><span>图片标题（中文）</span><input name="title" type="text" maxlength="200" placeholder="例如 星栈开发平台 主界面"></label><label class="field"><span>图片标题（English）</span><input name="title_en" type="text" maxlength="200" placeholder="Optional"></label></div>' +
+      '<div class="form-row-3"><label class="field"><span>所属项目</span><input name="repo_name" type="text" maxlength="80" placeholder="星栈开发平台"></label><label class="field"><span>领域</span><select name="domain"><option value="dev">dev 开发</option><option value="voice">voice 语音</option><option value="vision">vision 视觉</option><option value="industry">industry 工业</option><option value="media">media 媒体</option><option value="ai">ai 智能</option></select></label><label class="field"><span>能力标签</span><input name="cap" type="text" maxlength="80" placeholder="可选"></label></div>' +
       '<div class="form-actions"><button class="btn btn-primary" type="submit">上传并入库</button></div></div></div>' +
       '</form></div>';
 
@@ -392,7 +392,7 @@
       var fd = new FormData(f);
       var payload = {
         type: fd.get('type') || 'community',
-        author: fd.get('author') || 'Z-Studio',
+        author: fd.get('author') || '星栈开发平台',
         title: fd.get('title'), title_en: fd.get('title_en'),
         text: fd.get('text'), text_en: fd.get('text_en'),
         tag: fd.get('tag'), link: fd.get('link'), repo: fd.get('repo'),
@@ -443,14 +443,14 @@
       try {
         var payload = {
           type: 'image', gallery: true,
-          title: fd.get('title') || 'Z-Studio screenshot',
+          title: fd.get('title') || '星栈开发平台 screenshot',
           title_en: fd.get('title_en') || '',
-          image_title: fd.get('title') || 'Z-Studio screenshot',
+          image_title: fd.get('title') || '星栈开发平台 screenshot',
           image_title_en: fd.get('title_en') || '',
-          repo_name: fd.get('repo_name') || 'Z-Studio',
+          repo_name: fd.get('repo_name') || '星栈开发平台',
           domain: fd.get('domain') || 'dev',
           cap: fd.get('cap') || '',
-          author: 'Z-Studio'
+          author: '星栈开发平台'
         };
         if (file) {
           var img = await fileToImage(file);
@@ -918,7 +918,7 @@
       return '<div class="shot-card"><div class="shot-media"><img loading="lazy" src="' + esc(url) + '" alt="' + esc(g.title || g.id) + '">' +
         '<span class="shot-badge pill ' + (g._source === 'pushed' ? 'pill-teal' : 'pill-blue') + '">' + (g._source === 'pushed' ? '动态入库' : '基础图库') + '</span>' +
         (g.hidden ? '<span class="shot-badge pill pill-red" style="left:auto;right:8px">已隐藏</span>' : '') + '</div>' +
-        '<div class="shot-body"><div class="shot-title" title="' + esc(g.title || g.id) + '">' + esc(g.title || g.id) + '</div><div class="shot-meta">' + esc(g.repo || 'Z-Studio') + ' · ' + esc(g.domain || 'dev') + '</div></div>' +
+        '<div class="shot-body"><div class="shot-title" title="' + esc(g.title || g.id) + '">' + esc(g.title || g.id) + '</div><div class="shot-meta">' + esc(g.repo || '星栈开发平台') + ' · ' + esc(g.domain || 'dev') + '</div></div>' +
         '<div class="shot-foot"><a class="btn btn-xs btn-ghost" href="' + esc(url) + '" target="_blank" rel="noopener">原图 ↗</a>' +
         (g.hidden
           ? (g.canRestore ? '<button class="btn btn-xs btn-primary" type="button" data-gallery-restore="' + esc(g.id) + '">恢复显示</button>' : '<span class="small muted">需重新上传</span>')
@@ -984,8 +984,8 @@
       '<label class="field"><span>选择图片文件（≤4MB，png / jpg / webp / gif）</span><input id="galModalFile" type="file" accept="image/*"></label>' +
       '<label class="field"><span>或使用已有图片地址</span><input name="image" type="text" placeholder="assets/… 或 https://…"></label>' +
       '<div class="upload-zone" id="galModalPreview" style="display:none"><img alt="预览" style="max-width:100%;max-height:180px;border-radius:8px;display:block"></div>' +
-      '<div class="form-row"><label class="field"><span>标题（中文）</span><input name="title" type="text" maxlength="200" placeholder="Z-Studio 主界面"></label><label class="field"><span>标题（English）</span><input name="title_en" type="text" maxlength="200"></label></div>' +
-      '<div class="form-row-3"><label class="field"><span>所属项目</span><input name="repo_name" type="text" value="Z-Studio" maxlength="80"></label><label class="field"><span>领域</span><select name="domain"><option value="dev">dev 开发</option><option value="voice">voice 语音</option><option value="vision">vision 视觉</option><option value="industry">industry 工业</option><option value="media">media 媒体</option><option value="ai">ai 智能</option></select></label><label class="field"><span>能力标签</span><input name="cap" type="text" maxlength="80"></label></div>' +
+      '<div class="form-row"><label class="field"><span>标题（中文）</span><input name="title" type="text" maxlength="200" placeholder="星栈开发平台 主界面"></label><label class="field"><span>标题（English）</span><input name="title_en" type="text" maxlength="200"></label></div>' +
+      '<div class="form-row-3"><label class="field"><span>所属项目</span><input name="repo_name" type="text" value="星栈开发平台" maxlength="80"></label><label class="field"><span>领域</span><select name="domain"><option value="dev">dev 开发</option><option value="voice">voice 语音</option><option value="vision">vision 视觉</option><option value="industry">industry 工业</option><option value="media">media 媒体</option><option value="ai">ai 智能</option></select></label><label class="field"><span>能力标签</span><input name="cap" type="text" maxlength="80"></label></div>' +
       '</form></div><div class="modal-foot"><button class="btn btn-ghost" type="button" data-close-modal>取消</button><button class="btn btn-primary" id="galModalSubmit" type="button">上传并入库</button></div>';
     openModal(html);
     var fileInput = $('#galModalFile');
@@ -1009,12 +1009,12 @@
       setLoading(btn, true, '上传中…');
       try {
         var payload = {
-          type: 'image', gallery: true, author: 'Z-Studio',
-          title: fd.get('title') || 'Z-Studio screenshot',
+          type: 'image', gallery: true, author: '星栈开发平台',
+          title: fd.get('title') || '星栈开发平台 screenshot',
           title_en: fd.get('title_en') || '',
-          image_title: fd.get('title') || 'Z-Studio screenshot',
+          image_title: fd.get('title') || '星栈开发平台 screenshot',
           image_title_en: fd.get('title_en') || '',
-          repo_name: fd.get('repo_name') || 'Z-Studio',
+          repo_name: fd.get('repo_name') || '星栈开发平台',
           domain: fd.get('domain') || 'dev',
           cap: fd.get('cap') || ''
         };
@@ -1038,7 +1038,7 @@
     function itemHtml(x, compact) {
       var label = PUSH_LABEL[x.type] || x.type || '动态';
       return '<div class="list-item"><div class="list-main"><div class="list-title"><span class="pill pill-teal">' + esc(label) + '</span> ' + esc(x.title || x.text || x.id) + '</div>' +
-        '<div class="list-sub">' + esc(fmtTime(x.time)) + ' · ' + esc(x.author || 'Z-Studio') + (x.link ? ' · ' + esc(x.link) : '') + '</div>' +
+        '<div class="list-sub">' + esc(fmtTime(x.time)) + ' · ' + esc(x.author || '星栈开发平台') + (x.link ? ' · ' + esc(x.link) : '') + '</div>' +
         (compact ? '' : (x.text && x.title ? '<div class="small muted" style="margin-top:4px">' + esc(String(x.text).slice(0, 200)) + '</div>' : '')) +
         (x.image ? '<div style="margin-top:7px"><img loading="lazy" src="' + esc(mediaUrl(x.image)) + '" alt="" style="max-width:160px;max-height:100px;border-radius:8px;border:1px solid #e4e7ec"></div>' : '') +
         '</div><button class="btn btn-xs btn-danger" type="button" data-live-remove="' + esc(x.id) + '">删除</button></div>';
@@ -1127,7 +1127,7 @@
       var statusPill = u.system
         ? '<span class="pill">系统账号</span>'
         : (u.banned ? '<span class="pill pill-red">已封禁</span>' : '<span class="pill pill-green">正常</span>');
-      var statusNote = u.banned && u.bannedReason ? '<div class="small muted">原因：' + esc(u.bannedReason) + '</div>' : (u.contactOwner ? '<div class="small muted">联系站长接收账号</div>' : '');
+      var statusNote = u.banned && u.bannedReason ? '<div class="small muted">原因：' + esc(u.bannedReason) + '</div>' : (u.contactOwner ? '<div class="small muted">联系管理员接收账号</div>' : '');
       var actions = '<div class="actions" style="flex-wrap:wrap">' +
         '<button class="btn btn-xs btn-ghost" type="button" data-user-passwd="' + u.id + '" data-username="' + esc(u.username) + '">改论坛密码</button>';
       if (!u.system) {
@@ -1299,7 +1299,7 @@
       '<div class="grid-2">' +
       '<div class="card"><div class="card-head"><div><h2>下载点击明细</h2><p>按下载项统计（窗口）</p></div></div>' + dlHtml + '</div>' +
       '<div class="card"><div class="card-head"><div><h2>UTM 来源</h2><p>按 source / medium / campaign 聚合（窗口）</p></div></div>' + utmHtml + '</div></div>' +
-      '<div class="card" style="margin-bottom:18px"><div class="card-head"><div><h2>Z 系推荐引擎状态</h2><p>Z.Learn.Recommend 本机服务健康检查</p></div></div>' + engHtml + '</div>' +
+      '<div class="card" style="margin-bottom:18px"><div class="card-head"><div><h2>智能推荐引擎状态</h2><p>推荐引擎 本机服务健康检查</p></div></div>' + engHtml + '</div>' +
       '<div class="grid-2">' +
       '<div class="card"><div class="card-head"><div><h2>每日访问趋势</h2><p>近 ' + (tr.windowDays || 14) + ' 天页面浏览与访客</p></div></div>' + daysHtml + '</div>' +
       '<div class="stack"><div class="card"><div class="card-head"><div><h2>热门页面</h2><p>按 PV 排序</p></div></div>' + topsHtml + '</div>' +
@@ -1308,7 +1308,7 @@
       '<div class="card" style="margin-top:18px"><div class="small muted">统计口径：每日 PV/UV 与转化事件落盘 data/traffic-daily.json（保留 ' + ((tr.persistence && tr.persistence.retentionDays) || 90) + ' 天），重启或 access.log 轮转不归零；UV 只保存匿名访客 ID 的当日加盐哈希，不保存原始 IP，也不加载第三方统计脚本。最近落盘：' + esc((tr.persistence && tr.persistence.updatedAt) || '—') + '；当前来源：' + esc(tr.source || 'access.log') + '。</div></div>';
   }
 
-  /* ---------------- contact（联系站长：接收账号 + 永久留言历史） ---------------- */
+  /* ---------------- contact（联系管理员：接收账号 + 永久留言历史） ---------------- */
   function contactStatusLabel(st) {
     if (st === 'new') return ['新留言', 'pill-amber'];
     if (st === 'read') return ['已读', ''];
@@ -1334,7 +1334,7 @@
     var accOpts = (d.accounts || []).map(function (a) {
       return '<option value="' + a.id + '"' + (a.isOwner ? ' selected' : '') + '>#' + a.id + ' ' + esc(a.username) + (a.displayName ? '（' + esc(a.displayName) + '）' : '') + (a.qqMasked ? ' · QQ ' + esc(a.qqMasked) : '') + (a.role === 'admin' ? ' · 管理员' : '') + '</option>';
     }).join('');
-    var formHtml = '<form id="contactBindForm"><label class="field"><span>选择站长的社区账号（站长本人也是社区成员）</span><select name="userId" required>' +
+    var formHtml = '<form id="contactBindForm"><label class="field"><span>选择管理员的社区账号（管理员本人也是社区成员）</span><select name="userId" required>' +
       '<option value="">请选择账号…</option>' + accOpts + '</select></label>' +
       '<div class="form-actions"><button class="btn btn-primary" type="submit">' + (owner ? '改绑到该账号' : '绑定为接收账号') + '</button></div></form>';
 
@@ -1347,9 +1347,9 @@
         '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">' + (m.delivered ? '<span class="pill pill-green">已推送到账号</span>' : '<span class="pill">未绑定期间仅存档</span>') + '<span class="pill ' + sl[1] + '">' + sl[0] + '</span></div></div>' +
         '<div style="white-space:pre-wrap;line-height:1.8;font-size:14px">' + esc(m.message || '') + '</div>' +
         (m.replyBody ? '<div style="margin-top:10px;padding:10px 12px;border-radius:10px;background:#f6f8f6"><b>已回复内容（' + esc(fmtTime(m.repliedAt)) + '）</b><div style="white-space:pre-wrap;margin-top:4px">' + esc(m.replyBody) + '</div></div>' : '') +
-        '<div class="small muted" style="margin-top:10px">信箱状态：' + (m.inMailbox ? '仍在站长留言后台信箱（/forum/admin/mailbox）' : '信箱记录已清理，本条由永久档案保留') + '</div>' +
+        '<div class="small muted" style="margin-top:10px">信箱状态：' + (m.inMailbox ? '仍在管理员留言后台信箱（/forum/admin/mailbox）' : '信箱记录已清理，本条由永久档案保留') + '</div>' +
         '</div>';
-    }).join('') : emptyRow('暂无留言历史。访客通过「联系站长」提交的留言会永久保存在这里（只增不删）。');
+    }).join('') : emptyRow('暂无留言历史。访客通过「联系管理员」提交的留言会永久保存在这里（只增不删）。');
 
     var pager = '<div style="display:flex;gap:10px;align-items:center;justify-content:center;margin:8px 0 2px">' +
       '<button class="btn btn-sm btn-ghost" type="button" id="contactPrevBtn"' + (h.page <= 1 ? ' disabled' : '') + '>上一页</button>' +
@@ -1372,28 +1372,28 @@
       '<label class="field"><span>发件账号</span><input name="user" value="' + esc(mail.user || '') + '" placeholder="noreply@__SITE_HOST__"></label>' +
       '<label class="field"><span>SMTP 密码（留空保持不变）</span><input name="pass" type="password" autocomplete="new-password" placeholder="' + (mail.hasPass ? '已保存，留空则保持不变' : '填写邮箱账号密码') + '"></label>' +
       '<label class="field"><span>发件邮箱</span><input name="fromEmail" value="' + esc(mail.fromEmail || mail.from || '') + '" placeholder="noreply@__SITE_HOST__" required></label>' +
-      '<label class="field"><span>发件人显示名</span><input name="fromName" value="' + esc(mail.fromName || 'Z-Studio 社区') + '"></label>' +
-      '<label class="field"><span>站长收件邮箱（新留言通知发到这里）</span><input name="masterEmail" value="' + esc(mail.masterEmail || '') + '" placeholder="webmaster@__SITE_HOST__"></label>' +
+      '<label class="field"><span>发件人显示名</span><input name="fromName" value="' + esc(mail.fromName || '星栈开发平台 社区') + '"></label>' +
+      '<label class="field"><span>管理员收件邮箱（新留言通知发到这里）</span><input name="masterEmail" value="' + esc(mail.masterEmail || '') + '" placeholder="webmaster@__SITE_HOST__"></label>' +
       '<label class="field"><span>启用状态</span><select name="enabled"><option value="1"' + (mail.enabled !== false ? ' selected' : '') + '>启用真实外发</option><option value="0"' + (mail.enabled === false ? ' selected' : '') + '>停用（只入队不发送）</option></select></label>' +
       '<div style="grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn btn-primary btn-sm" type="submit">保存 SMTP 配置</button><span class="small muted">填写 SMTP 主机、端口、发件账号与密码并保存；保存后 1 分钟内自动补发积压邮件，无需重启。</span></div></form></details>';
-    var channelsHtml = '<div class="card" id="contact-channels-card" style="margin-top:18px"><div class="card-head"><div><h2>通知通道（邮件为主）</h2><p>收到「联系站长」留言时给站长邮箱发一封通知邮件（站内消息由上方接收账号推送）</p></div></div>' +
+    var channelsHtml = '<div class="card" id="contact-channels-card" style="margin-top:18px"><div class="card-head"><div><h2>通知通道（邮件为主）</h2><p>收到「联系管理员」留言时给管理员邮箱发一封通知邮件（站内消息由上方接收账号推送）</p></div></div>' +
       '<div class="list-item"><div class="list-main"><div class="list-title">邮箱通知 ' + mailBadge + '</div>' +
-      '<div class="list-sub">' + mailStatusText + ' · 站长收件地址：' + esc(mail.masterEmail || '—') + ' · 邮件队列：已发 ' + esc(String(mailCounts.sent || 0)) + ' / 待发 ' + esc(String((mailCounts.waiting_smtp || 0) + (mailCounts.queued || 0))) + ' / 失败 ' + esc(String(mailCounts.failed || 0)) + '</div>' + mailFormHtml + '</div>' +
+      '<div class="list-sub">' + mailStatusText + ' · 管理员收件地址：' + esc(mail.masterEmail || '—') + ' · 邮件队列：已发 ' + esc(String(mailCounts.sent || 0)) + ' / 待发 ' + esc(String((mailCounts.waiting_smtp || 0) + (mailCounts.queued || 0))) + ' / 失败 ' + esc(String(mailCounts.failed || 0)) + '</div>' + mailFormHtml + '</div>' +
       '<div class="actions"><button class="btn btn-xs btn-ghost" type="button" id="contactTestMailBtn"' + (mail.smtpConfigured ? '' : ' disabled') + '>发送测试邮件</button><button class="btn btn-xs btn-ghost" type="button" id="contactMailRetryBtn">重试邮件队列</button></div></div>' +
       '<div class="list-item"><div class="list-main"><div class="list-title">短信通知 <span class="pill">已停用（按要求改走邮件）</span></div>' +
-      '<div class="list-sub">站长决定不注册短信服务，统一使用电子邮件通知；短信代码保留但未配置，不会发送任何短信。</div></div></div>' +
-      '<div class="list-item"><div class="list-main"><div class="list-title">通知规则</div><div class="list-sub">访客提交「联系站长」后：① 留言入信箱 + 永久档案；② 邮件通知站长（收件地址=站长收件邮箱，SMTP 启用后真实外发，未配置/停用时留在队列，配好后自动补发）；③ 若访客留了邮箱，给访客发一封确认回执；④ 绑定站长账号后进站内消息并全站弹窗。</div></div></div></div>';
+      '<div class="list-sub">管理员决定不注册短信服务，统一使用电子邮件通知；短信代码保留但未配置，不会发送任何短信。</div></div></div>' +
+      '<div class="list-item"><div class="list-main"><div class="list-title">通知规则</div><div class="list-sub">访客提交「联系管理员」后：① 留言入信箱 + 永久档案；② 邮件通知管理员（收件地址=管理员收件邮箱，SMTP 启用后真实外发，未配置/停用时留在队列，配好后自动补发）；③ 若访客留了邮箱，给访客发一封确认回执；④ 绑定管理员账号后进站内消息并全站弹窗。</div></div></div></div>';
 
     $('#viewRoot').innerHTML =
       '<div class="grid-2">' +
-      '<div class="card" id="contact-owner-card"><div class="card-head"><div><h2>联系站长 · 接收账号</h2><p>站点管理员在后台把接收留言的社区账号设为「联系站长」的接收账号</p></div>' + (owner ? '<span class="pill pill-green">已绑定</span>' : '<span class="pill">未绑定</span>') + '</div>' +
+      '<div class="card" id="contact-owner-card"><div class="card-head"><div><h2>联系管理员 · 接收账号</h2><p>站点管理员在后台把接收留言的社区账号设为「联系管理员」的接收账号</p></div>' + (owner ? '<span class="pill pill-green">已绑定</span>' : '<span class="pill">未绑定</span>') + '</div>' +
       ownerHtml + formHtml +
-      '<div class="list-item"><div class="list-main"><div class="list-title">绑定规则</div><div class="list-sub">① 这里与个人中心 /profile.html#contact-owner 都可以设置；② 仅站点管理员可绑定为「联系站长」接收账号；③ 绑定后每条留言同时进入后台信箱、邮件通知与账号站内消息。</div></div></div>' +
+      '<div class="list-item"><div class="list-main"><div class="list-title">绑定规则</div><div class="list-sub">① 这里与个人中心 /profile.html#contact-owner 都可以设置；② 仅站点管理员可绑定为「联系管理员」接收账号；③ 绑定后每条留言同时进入后台信箱、邮件通知与账号站内消息。</div></div></div>' +
       '</div>' +
       '<div class="card"><div class="card-head"><div><h2>说明</h2></div><span class="pill">永久档案 ' + h.total + ' 条</span></div>' +
-      '<div class="list-item"><div class="list-main"><div class="list-title">留言历史只增不删</div><div class="list-sub">每条「联系站长」留言都会写入独立档案 site-data/contact-history.json，后台没有删除入口；即使在站长留言后台信箱里删除某条留言，这里与站长账号内的留言历史仍然保留，可随时回读。</div></div></div>' +
-      '<div class="list-item"><div class="list-main"><div class="list-title">站长账号内查看</div><div class="list-sub">绑定站长账号后，站长登录即可在全站任意页面看到新消息弹出通知；点击通知或进入个人中心「我的关注」页（/profile.html#contact-owner）可回读全部留言历史；站内消息页 /im.html 也会收到「联系站长留言」的会话。</div></div></div>' +
-      '<div class="list-item"><div class="list-main"><div class="list-title">邮件与信箱</div><div class="list-sub">站长留言后台信箱：<a href="/forum/admin/mailbox" target="_blank" rel="noopener">/forum/admin/mailbox</a>（可按编号查看、回复留言；删除只影响信箱本身，不影响永久档案）。</div></div></div>' +
+      '<div class="list-item"><div class="list-main"><div class="list-title">留言历史只增不删</div><div class="list-sub">每条「联系管理员」留言都会写入独立档案 site-data/contact-history.json，后台没有删除入口；即使在管理员留言后台信箱里删除某条留言，这里与管理员账号内的留言历史仍然保留，可随时回读。</div></div></div>' +
+      '<div class="list-item"><div class="list-main"><div class="list-title">管理员账号内查看</div><div class="list-sub">绑定管理员账号后，管理员登录即可在全站任意页面看到新消息弹出通知；点击通知或进入个人中心「我的关注」页（/profile.html#contact-owner）可回读全部留言历史；站内消息页 /im.html 也会收到「联系管理员留言」的会话。</div></div></div>' +
+      '<div class="list-item"><div class="list-main"><div class="list-title">邮件与信箱</div><div class="list-sub">管理员留言后台信箱：<a href="/forum/admin/mailbox" target="_blank" rel="noopener">/forum/admin/mailbox</a>（可按编号查看、回复留言；删除只影响信箱本身，不影响永久档案）。</div></div></div>' +
       '</div></div>' +
       channelsHtml +
       '<div class="card" style="margin-top:18px"><div class="card-head"><div><h2>留言历史</h2><p>按编号倒序 · 永久保存 · 无删除操作</p></div></div>' +
@@ -1424,7 +1424,7 @@
     });
     var ub = $('#contactUnbindBtn');
     if (ub) ub.addEventListener('click', async function () {
-      if (!confirm('确认解除「联系站长」接收账号绑定？解除后新留言不再推送到账号站内消息（仍进入信箱与永久档案）。')) return;
+      if (!confirm('确认解除「联系管理员」接收账号绑定？解除后新留言不再推送到账号站内消息（仍进入信箱与永久档案）。')) return;
       setLoading(ub, true, '…');
       try {
         await api('/contact', { method: 'POST', body: { action: 'unbind' } });
@@ -1457,7 +1457,7 @@
       setLoading(tmb, true, '发送中…');
       try {
         var r = await api('/contact', { method: 'POST', body: { action: 'test_mail' } });
-        toast('测试邮件已入队（' + ((r.mail && r.mail.to) || '站长邮箱') + '），稍后到邮箱查看');
+        toast('测试邮件已入队（' + ((r.mail && r.mail.to) || '管理员邮箱') + '），稍后到邮箱查看');
         setLoading(tmb, false);
         await renderContact();
       } catch (err) { toast(err.message, 'error'); setLoading(tmb, false); }
@@ -1478,7 +1478,7 @@
       setLoading(tsb, true, '发送中…');
       try {
         var sr = await api('/contact', { method: 'POST', body: { action: 'test_sms' } });
-        toast('测试短信已提交发送 → ' + ((sr.sms && sr.sms.phoneMasked) || '站长手机号'));
+        toast('测试短信已提交发送 → ' + ((sr.sms && sr.sms.phoneMasked) || '管理员手机号'));
         setLoading(tsb, false);
         await renderContact();
       } catch (err) { toast(err.message, 'error'); setLoading(tsb, false); }

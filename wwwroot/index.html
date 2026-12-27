@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Z-Studio · Z 系开源项目、可运行 Demo 与软件能力</title>
-  <meta name="description" content="Z-Studio 网站入口直接罗列 Z 系开源项目：按领域 → 分支 → 具体项目浏览，查看可运行 Demo、应用、下载成品包与真实截图；同一个工具可同时属于多个分类。">
+  <title>星栈开发平台 · 开源网站空站模板</title>
+  <meta name="description" content="星栈开发平台开源空站模板：只包含网站框架、页面模式、论坛与后台源码，不预置任何项目、分类、截图、下载或用户数据。">
   <link rel="canonical" href="__SITE_ORIGIN__/index.html">
   <meta name="theme-color" content="#0c1210" id="theme-color-meta">
   <script>(function(){try{var k="zstudio-theme",t=localStorage.getItem(k);if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();(function(){try{var q=new URLSearchParams(location.search).get("lang"),s=null;try{s=localStorage.getItem("zstudio-lang");}catch(e0){}var l=null;if(q==="zh"||q==="en"){l=q;try{localStorage.setItem("zstudio-lang",l);}catch(e1){}}else if(s==="zh"||s==="en"){l=s;}else{var p="";try{p=(navigator.languages&&navigator.languages.length&&navigator.languages[0])||navigator.language||"";}catch(e2){}p=String(p||"").toLowerCase().replace(/_/g,"-");var z=p==="zh"||p==="zh-cn"||p==="zh-hans"||p.indexOf("zh-hans-")===0||p==="zh-sg"||p==="zh-my";l=z?"zh":"en";}document.documentElement.lang=l==="en"?"en":"zh-CN";document.documentElement.setAttribute("data-lang",l);document.documentElement.setAttribute("data-lang-auto",(q==="zh"||q==="en"||s==="zh"||s==="en")?"manual":"auto");}catch(e3){document.documentElement.setAttribute("data-lang","en");document.documentElement.lang="en";}})();</script>
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Z-Studio">
-  <meta property="og:title" content="Z-Studio · Z 系开源项目、可运行 Demo 与软件能力">
-  <meta property="og:description" content="Z 系开源项目、可运行 Demo、成品包、运行依赖与真实截图集中呈现，跟着研发进展直接下载和试用。">
+  <meta property="og:site_name" content="星栈开发平台">
+  <meta property="og:title" content="星栈开发平台 · 开源网站空站模板">
+  <meta property="og:description" content="星栈开发平台开源空站模板：只包含网站框架、页面模式、论坛与后台源码，不预置任何项目、分类、截图、下载或用户数据。">
   <meta property="og:url" content="__SITE_ORIGIN__/index.html">
   <meta property="og:image" content="__SITE_ORIGIN__/assets/og-cover.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -20,16 +20,16 @@
   <link rel="stylesheet" href="assets/content-hub.css?v=20261227z69">
   <link rel="stylesheet" href="assets/content-auto.css?v=20261227z69">
   <link rel="stylesheet" href="/assets/zsite-user.css?v=20261227z69">
-  <link rel="alternate" type="application/rss+xml" title="Z-Studio RSS 2.0" href="/rss.xml">
-  <link rel="alternate" type="application/atom+xml" title="Z-Studio Atom 1.0" href="/feed.xml">
-  <link rel="alternate" type="application/feed+json" title="Z-Studio JSON Feed" href="/feed.json">
+  <link rel="alternate" type="application/rss+xml" title="星栈开发平台 RSS 2.0" href="/rss.xml">
+  <link rel="alternate" type="application/atom+xml" title="星栈开发平台 Atom 1.0" href="/feed.xml">
+  <link rel="alternate" type="application/feed+json" title="星栈开发平台 JSON Feed" href="/feed.json">
 </head>
 <body>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="/index.html" aria-label="Z-Studio 首页">
-      <span class="brand-mark">Z</span>
-      <span class="brand-text"><strong>Z-Studio</strong><span>Z 系软件能力平台</span></span>
+    <a class="brand" href="/index.html" aria-label="星栈开发平台 首页">
+      <span class="brand-mark">星</span>
+      <span class="brand-text"><strong>星栈开发平台</strong><span>开源软件开发平台</span></span>
     </a>
     <nav class="main-nav" id="main-nav" aria-label="主导航"><a href="/index.html">首页</a><a href="/updates.html">动态</a><a href="/corridor.html">截图走廊</a><a href="/profile.html">我的关注</a><a href="/forum/">论坛</a><a href="/about.html">关于</a><a href="/im.html">消息</a></nav>
     <div class="header-tools">
@@ -47,30 +47,24 @@
 <main data-hub-page="home">
   <section class="page-hero hub-home-hero">
     <div class="wrap">
-      <span class="eyebrow">Z-STUDIO · Z 系开源软件与工具</span>
-      <h1><span data-hub-i18n data-zh="Z 系开源项目，" data-en="Z-series open-source projects — ">Z 系开源项目，</span><br><em data-hub-i18n data-zh="看得见、下得到、跑得起来" data-en="see them, download them, run them">看得见、下得到、跑得起来</em></h1>
-      <p class="hub-home-lead" data-hub-i18n data-zh="网站入口直接罗列 Z 系开源项目：按「领域 → 分支 → 具体项目」浏览，每个项目都带可运行 Demo、应用、成品包与真实截图，并标明下载渠道和运行依赖；同一个工具可同时归入多个分类。" data-en="Open-source projects are listed right at the entrance: browse by domain → branch → concrete project, each with runnable demos, apps, packages and real screenshots, plus download channels and runtime dependencies. One tool can belong to several categories.">网站入口直接罗列 Z 系开源项目：按「领域 → 分支 → 具体项目」浏览，每个项目都带可运行 Demo、应用、成品包与真实截图，并标明下载渠道和运行依赖；同一个工具可同时归入多个分类。</p>
-            <div class="hub-hero-quick">
-        <span data-hub-i18n data-zh="按领域直达" data-en="Jump to a domain">按领域直达</span>
-        <a href="topics.html" data-hub-i18n data-zh="全部领域" data-en="All domains">全部领域</a>
-        <a href="topics.html?domain=tools" data-hub-i18n data-zh="工具与应用" data-en="Tools &amp; Applications">工具与应用</a>
-        <a href="topics.html?domain=vision" data-hub-i18n data-zh="图形图像" data-en="Graphics &amp; Vision">图形图像</a>
-        <a href="topics.html?domain=media" data-hub-i18n data-zh="音频多媒体" data-en="Audio &amp; Media">音频多媒体</a>
-        <a href="topics.html?domain=voice" data-hub-i18n data-zh="语音" data-en="Speech">语音</a>
-        <a href="topics.html?domain=agents" data-hub-i18n data-zh="智能体" data-en="AI Agents">智能体</a>
-        <a href="topics.html?domain=data" data-hub-i18n data-zh="数据与数据科学" data-en="Data &amp; Data Science">数据与数据科学</a>
-        <a href="topics.html?domain=systems" data-hub-i18n data-zh="系统与网络" data-en="Systems &amp; Networking">系统与网络</a>
-        <a href="search.html?q=LingoFuse">LingoFuse</a>
-        <a href="/zstudio.html" data-hub-i18n data-zh="Z-Studio 下载" data-en="Z-Studio download">Z-Studio 下载</a>
+      <span class="eyebrow">STARSTACK · 开源软件开发平台</span>
+      <h1><span data-hub-i18n data-zh="开源软件开发平台" data-en="Open-source software development platform">开源软件开发平台</span><br><em data-hub-i18n data-zh="空站模板 · 内容由后台创建" data-en="blank template · content built in admin">空站模板 · 内容由后台创建</em></h1>
+      <p class="hub-home-lead" data-hub-i18n data-zh="这是星栈开发平台的开源空站模板：不预置项目、分类、下载、截图、帖子或用户数据。管理员可通过后台或数据接口自行创建内容。" data-en="This is the open-source blank-site template for StarStack Dev Platform: no preloaded projects, categories, downloads, screenshots, posts or user data. Administrators can create content from the admin backend or data APIs.">这是星栈开发平台的开源空站模板：不预置项目、分类、下载、截图、帖子或用户数据。管理员可通过后台或数据接口自行创建内容。</p>
+      <div class="hub-hero-quick">
+        <span data-hub-i18n data-zh="快速入口" data-en="Quick links">快速入口</span>
+        <a href="topics.html" data-hub-i18n data-zh="开源项目目录" data-en="Project directory">开源项目目录</a>
+        <a href="capabilities.html" data-hub-i18n data-zh="能力目录" data-en="Capabilities">能力目录</a>
+        <a href="gallery.html" data-hub-i18n data-zh="截图图库" data-en="Gallery">截图图库</a>
+        <a href="forum/" data-hub-i18n data-zh="社区论坛" data-en="Community forum">社区论坛</a>
       </div>
       <div class="hub-stats" data-home-stats aria-live="polite">
-        <div class="hub-state">正在加载 Z 系项目…</div>
+        <div class="hub-state">正在加载站点数据…</div>
       </div>
     </div>
   </section>
   <section class="section section-paper hub-section">
     <div class="wrap" data-home-root>
-      <div class="hub-state"><strong data-hub-i18n data-zh="正在加载 Z 系项目…" data-en="Loading Z-series projects…">正在加载 Z 系项目…</strong><span data-hub-i18n data-zh="正在整理项目、Demo、下载与最新进展。" data-en="Gathering projects, demos, downloads and the latest progress.">正在整理项目、Demo、下载与最新进展。</span></div>
+      <div class="hub-state"><strong data-hub-i18n data-zh="正在加载站点内容…" data-en="Loading site content…">正在加载站点内容…</strong><span data-hub-i18n data-zh="等待后台录入开源项目、分类与动态。" data-en="Waiting for projects, categories and updates to be added in the admin backend.">等待后台录入开源项目、分类与动态。</span></div>
     </div>
   </section>
 </main>
@@ -79,32 +73,29 @@
   <div class="wrap">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a class="brand" href="/index.html"><span class="brand-mark">Z</span><span class="brand-text"><strong>Z-Studio</strong><span>Z 系软件能力平台</span></span></a>
-        <p>Z 系开源项目的展示与取用入口：项目、可运行 Demo、成品包、运行依赖与真实截图集中在这里，随研发进展持续更新。</p>
+        <a class="brand" href="/index.html"><span class="brand-mark">星</span><span class="brand-text"><strong>星栈开发平台</strong><span>开源软件开发平台</span></span></a>
+        <p>开源空站模板：只包含网站框架与页面模式，内容、项目与下载均由管理员在后台自行创建。</p>
       </div>
       <div class="footer-col">
-        <h4>浏览 Z 系</h4>
-        <a href="/index.html">项目总览</a>
-        <a href="/topics.html">按方向浏览</a>
+        <h4>浏览站点</h4>
+        <a href="/index.html">首页</a>
+        <a href="/topics.html">开源项目目录</a>
         <a href="/corridor.html">截图走廊</a>
-        <a href="/search.html">查找项目与资源</a>
-        <a href="/updates.html">Z 系进展</a>
+        <a href="/search.html">全站搜索</a>
+        <a href="/updates.html">更新动态</a>
         <a href="/profile.html">我的关注</a>
       </div>
       <div class="footer-col">
         <h4>社区与联系</h4>
         <a href="/forum/">社区论坛</a>
         <a href="/im.html">消息与好友</a>
-        <a href="/about.html">关于 Z-Studio</a>
-        <a href="/contact.html" data-zcontact-open>联系站长</a>
-        <a href="https://github.com/PassByYou888" target="_blank" rel="noopener">GitHub 组织</a>
-        <a href="https://gitee.com/passbyyou888" target="_blank" rel="noopener">Gitee 组织</a>
-        <a href="https://modelscope.cn/organization/PassByYou888" target="_blank" rel="noopener">ModelScope 组织</a>
+        <a href="/about.html">关于本站</a>
+        <a href="/contact.html" data-zcontact-open>联系管理员</a>
         <a href="/feeds.html">RSS / Atom 订阅</a>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Z-Studio · __SITE_HOST__ · 公开展示 Z 系开源项目信息，内容随研发进展持续更新</span>
+      <span>© 2026 星栈开发平台 · __SITE_HOST__ · 开源空站模板，内容由管理员自行创建</span>
       
     </div>
   </div>

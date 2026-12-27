@@ -154,7 +154,7 @@ class PushMailer {
       if (item[k]) for (const id of this.extractLinkProjectIds(item[k])) add(id);
     }
     if (!found.length) {
-      // 没有结构化项目字段时，尝试从标题里匹配较长的项目名（如 zWiki-LF / Z-AgentHub）
+      // 没有结构化项目字段时，尝试从标题里匹配较长的项目名（如 zWiki-LF / 智能体工具）
       const hay = norm(item.title + ' ' + (item.title_en || '') + ' ' + (item.text || '') + ' ' + (item.summary || ''));
       if (hay) {
         for (const p of (this._catalog.projects || [])) {

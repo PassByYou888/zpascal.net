@@ -1,6 +1,6 @@
 // ZForumHost.exe —— zforum 的 Windows 服务包装器（.NET Framework 4.x，csc 编译）
 // 编译（在仓库根目录执行）：C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /target:winexe /out:zforum\ZForumHost.exe /r:System.ServiceProcess.dll zforum\service\ZForumHost.cs
-// 安装（示例，需填绝对路径）：sc.exe create ZForum binPath= "<repo>\zforum\ZForumHost.exe" start= auto DisplayName= "Z-Studio Forum (zforum)"
+// 安装（示例，需填绝对路径）：sc.exe create ZForum binPath= "<repo>\zforum\ZForumHost.exe" start= auto DisplayName= "星栈开发平台 Forum (zforum)"
 // 作用：以 Windows 服务方式常驻，启动 runtime\node.exe --openssl-legacy-provider server.js，
 //       stdout/stderr 追加到 logs\server.log（启动时若 >5MB 轮转到 server.log.1），进程退出后 3 秒自动拉起。
 using System;

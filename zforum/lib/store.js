@@ -409,7 +409,7 @@ class Store {
     return { ok: true, user };
   }
 
-  /** 记录用户同意《Z 系推送许可协议》（按版本号覆盖，旧版本自动失效） */
+  /** 记录用户同意《推送许可协议》（按版本号覆盖，旧版本自动失效） */
   recordPushAgreement(userId, version) {
     const user = this.getUser(userId);
     if (!user) return { ok: false, error: 'user_not_found' };
@@ -837,7 +837,7 @@ class Store {
     return { ok: true, user: found.user };
   }
 
-  // ---------- 站长信箱 ----------
+  // ---------- 管理员信箱 ----------
   addMailboxMessage({ name, email, subject, message, ipHash }) {
     const nm = cleanLine(name || '访客', 60) || '访客';
     const mail = cleanLine(email || '', LIMITS.emailMax);

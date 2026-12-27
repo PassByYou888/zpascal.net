@@ -10,12 +10,12 @@ function htmlShell(title, bodyHtml, footerExtra) {
     escapeHtml(title) + '</title></head><body style="margin:0;padding:0;background:#f3f5f2;font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',\'Microsoft YaHei\',sans-serif;color:#18211c;">' +
     '<div style="max-width:620px;margin:0 auto;padding:28px 18px;">' +
     '<div style="background:#0c1210;color:#f4f7f4;padding:18px 22px;border-radius:14px 14px 0 0;">' +
-    '<div style="font-size:12px;letter-spacing:.14em;color:#8fe3ba;">Z-STUDIO</div>' +
+    '<div style="font-size:12px;letter-spacing:.14em;color:#8fe3ba;">STARSTACK</div>' +
     '<h1 style="margin:8px 0 0;font-size:20px;line-height:1.4;">' + escapeHtml(title) + '</h1></div>' +
     '<div style="background:#ffffff;padding:22px;border-radius:0 0 14px 14px;border:1px solid #e2e8e3;border-top:0;">' +
     bodyHtml +
     '<p style="margin:22px 0 0;padding-top:14px;border-top:1px solid #e6ebe7;font-size:12px;color:#66736b;line-height:1.7;">' +
-    '这封邮件由 Z-Studio 社区论坛自动发送。请勿直接回复验证码/重置链接给他人；如非本人操作可忽略。' +
+    '这封邮件由 星栈开发平台 社区论坛自动发送。请勿直接回复验证码/重置链接给他人；如非本人操作可忽略。' +
     (footerExtra ? '<br>' + footerExtra : '') +
     '</p></div></div></body></html>';
 }
@@ -31,7 +31,7 @@ function button(href, label) {
 }
 
 function replyNotification(d) {
-  const subject = '[Z-Studio 论坛] 你的主题有新回复：' + d.thread.title;
+  const subject = '[星栈开发平台 论坛] 你的主题有新回复：' + d.thread.title;
   const url = d.origin + '/forum/t/' + d.thread.id + '#p-' + d.post.id;
   const text = [
     '你好，' + (d.recipient.displayName || d.recipient.username) + '：',
@@ -57,7 +57,7 @@ function replyNotification(d) {
 }
 
 function pmNotification(d) {
-  const subject = '[Z-Studio 论坛] 收到新私信：' + d.message.subject;
+  const subject = '[星栈开发平台 论坛] 收到新私信：' + d.message.subject;
   const url = d.origin + '/forum/messages/' + d.message.id;
   const text = [
     '你好，' + (d.recipient.displayName || d.recipient.username) + '：',
@@ -89,7 +89,7 @@ function imNotification(d) {
   const preview = isFile
     ? ('发来一个文件：' + ((d.message.file && d.message.file.name) || d.message.body || '文件') + '（文件中转保留 5 天，加好友后可互发文件）')
     : snippet((d.message && d.message.body) || '', 800);
-  const subject = '[Z-Studio 社区] ' + senderName + (isFile ? ' 给你发来一个文件' : ' 给你发来一条新消息');
+  const subject = '[星栈开发平台 社区] ' + senderName + (isFile ? ' 给你发来一个文件' : ' 给你发来一条新消息');
   const url = d.origin + '/im.html?peer=' + encodeURIComponent(d.sender.id);
   const text = [
     '你好，' + recipientName + '：', '',
@@ -109,7 +109,7 @@ function imNotification(d) {
 }
 
 function passwordReset(d) {
-  const subject = '[Z-Studio 论坛] 重置你的登录密码';
+  const subject = '[星栈开发平台 论坛] 重置你的登录密码';
   const minutes = d.expiresMinutes || 30;
   const text = [
     '你好，' + (d.user.displayName || d.user.username) + '：',
@@ -119,7 +119,7 @@ function passwordReset(d) {
     d.resetUrl,
     '',
     '如果不是你本人操作，请忽略这封邮件，你的密码不会改变。',
-    '如果你没有申请找回密码，但收到了多封同类邮件，请联系站长。'
+    '如果你没有申请找回密码，但收到了多封同类邮件，请联系管理员。'
   ].join('\n');
   const html = htmlShell('重置登录密码', [
     '<p style="margin:0 0 12px;font-size:15px;line-height:1.8;">你好，<b>' + escapeHtml(d.user.displayName || d.user.username) + '</b>：</p>',
@@ -133,9 +133,9 @@ function passwordReset(d) {
 
 function masterContact(d) {
   const item = d.item;
-  const subject = '[站长信箱] ' + (item.subject || '新来信');
+  const subject = '[管理员信箱] ' + (item.subject || '新来信');
   const text = [
-    '站长信箱收到一封新来信：',
+    '管理员信箱收到一封新来信：',
     '',
     '编号：' + item.id,
     '姓名：' + (item.name || '访客'),
@@ -148,8 +148,8 @@ function masterContact(d) {
     '',
     '后台查看：' + d.origin + '/forum/admin/mailbox'
   ].join('\n');
-  const html = htmlShell('站长信箱有新来信', [
-    '<p style="margin:0 0 12px;font-size:15px;line-height:1.8;">站长信箱收到一封新来信：</p>',
+  const html = htmlShell('管理员信箱有新来信', [
+    '<p style="margin:0 0 12px;font-size:15px;line-height:1.8;">管理员信箱收到一封新来信：</p>',
     '<table style="border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;margin-bottom:14px;">' +
       '<tr><td style="padding:4px 10px 4px 0;color:#66736b;white-space:nowrap;">编号</td><td>' + escapeHtml(item.id) + '</td></tr>' +
       '<tr><td style="padding:4px 10px 4px 0;color:#66736b;white-space:nowrap;">姓名</td><td>' + escapeHtml(item.name || '访客') + '</td></tr>' +
@@ -158,63 +158,63 @@ function masterContact(d) {
       '<tr><td style="padding:4px 10px 4px 0;color:#66736b;white-space:nowrap;">时间</td><td>' + escapeHtml(item.createdAt || '') + '</td></tr>' +
     '</table>',
     '<div style="background:#f5f8f5;border:1px solid #e1e9e2;border-radius:10px;padding:14px 16px;white-space:pre-wrap;font-size:15px;line-height:1.8;">' + escapeHtml(item.message || '') + '</div>',
-    button(d.origin + '/forum/admin/mailbox', '进入站长信箱后台')
+    button(d.origin + '/forum/admin/mailbox', '进入管理员信箱后台')
   ].join(''), '回复此信将直接发送到来信人留下的邮箱（如已填写）。');
   return { subject, text, html, replyTo: item.email || '' };
 }
 
 function contactReceipt(d) {
   const item = d.item;
-  const subject = '[Z-Studio] 已收到你的来信：' + item.subject;
+  const subject = '[星栈开发平台] 已收到你的来信：' + item.subject;
   const text = [
     '你好，' + (item.name || '朋友') + '：',
     '',
-    '站长信箱已收到你的来信，编号 ' + item.id + '。',
+    '管理员信箱已收到你的来信，编号 ' + item.id + '。',
     '主题：' + item.subject,
     '来信内容：',
     item.message,
     '',
-    '站长会通过你留下的邮箱回复。',
+    '管理员会通过你留下的邮箱回复。',
     '如需查看社区内容，可访问：' + d.origin + '/forum/'
   ].join('\n');
   const html = htmlShell('已收到你的来信', [
     '<p style="margin:0 0 12px;font-size:15px;line-height:1.8;">你好，<b>' + escapeHtml(item.name || '朋友') + '</b>：</p>',
-    '<p style="margin:0 0 14px;font-size:15px;line-height:1.8;">站长信箱已收到你的来信，编号 <b>' + escapeHtml(item.id) + '</b>，主题：<b>' + escapeHtml(item.subject) + '</b>。</p>',
+    '<p style="margin:0 0 14px;font-size:15px;line-height:1.8;">管理员信箱已收到你的来信，编号 <b>' + escapeHtml(item.id) + '</b>，主题：<b>' + escapeHtml(item.subject) + '</b>。</p>',
     '<div style="background:#f5f8f5;border:1px solid #e1e9e2;border-radius:10px;padding:14px 16px;white-space:pre-wrap;font-size:15px;line-height:1.8;">' + escapeHtml(item.message) + '</div>',
-    '<p style="margin:16px 0 0;font-size:14px;line-height:1.8;">站长会通过你留下的邮箱回复。感谢你关注 Z-Studio。</p>',
-    button(d.origin + '/forum/', '进入 Z-Studio 社区')
+    '<p style="margin:16px 0 0;font-size:14px;line-height:1.8;">管理员会通过你留下的邮箱回复。感谢你关注 星栈开发平台。</p>',
+    button(d.origin + '/forum/', '进入 星栈开发平台 社区')
   ].join(''));
   return { subject, text, html };
 }
 
 /**
- * 管理员回复站长信箱（通过邮件发送给来信人）
+ * 管理员回复管理员信箱（通过邮件发送给来信人）
  */
 function masterReply(d) {
-  const subject = '[Z-Studio 站长信箱] 回复：' + (d.subject || d.original.subject);
+  const subject = '[星栈开发平台 管理员信箱] 回复：' + (d.subject || d.original.subject);
   const text = [
     '你好，' + (d.name || '朋友') + '：',
     '',
-    '以下是站长对你来信《' + d.original.subject + '》的回复：',
+    '以下是管理员对你来信《' + d.original.subject + '》的回复：',
     '',
     d.body,
     '',
-    '—— Z-Studio 站长',
+    '—— 星栈开发平台 管理员',
     d.origin
   ].join('\n');
-  const html = htmlShell('站长回复', [
+  const html = htmlShell('管理员回复', [
     '<p style="margin:0 0 12px;font-size:15px;line-height:1.8;">你好，<b>' + escapeHtml(d.name || '朋友') + '</b>：</p>',
-    '<p style="margin:0 0 14px;font-size:15px;line-height:1.8;">以下是站长对你来信 <b>《' + escapeHtml(d.original.subject) + '》</b> 的回复：</p>',
+    '<p style="margin:0 0 14px;font-size:15px;line-height:1.8;">以下是管理员对你来信 <b>《' + escapeHtml(d.original.subject) + '》</b> 的回复：</p>',
     '<div style="background:#f5f8f5;border:1px solid #e1e9e2;border-radius:10px;padding:14px 16px;white-space:pre-wrap;font-size:15px;line-height:1.8;">' + escapeHtml(d.body) + '</div>',
-    '<p style="margin:16px 0 0;font-size:14px;line-height:1.8;">—— Z-Studio 站长</p>'
+    '<p style="margin:16px 0 0;font-size:14px;line-height:1.8;">—— 星栈开发平台 管理员</p>'
   ].join(''), '你的原始来信：' + escapeHtml(snippet(d.original.message, 300)));
   return { subject, text, html };
 }
 
 function testEmail(d) {
-  const subject = '[Z-Studio] 邮件发送测试';
-  const text = ['这是一封来自 Z-Studio 社区论坛的测试邮件。', '', '测试时间：' + new Date().toISOString(), '发信来源：' + d.origin].join('\n');
-  const html = htmlShell('邮件发送测试', '<p style="margin:0;font-size:15px;line-height:1.8;">这是一封来自 Z-Studio 社区论坛的测试邮件。收到它说明 SMTP 发件配置工作正常。</p><p style="margin:14px 0 0;font-size:13px;color:#66736b;">测试时间：' + escapeHtml(new Date().toISOString()) + '<br>发信来源：' + escapeHtml(d.origin) + '</p>');
+  const subject = '[星栈开发平台] 邮件发送测试';
+  const text = ['这是一封来自 星栈开发平台 社区论坛的测试邮件。', '', '测试时间：' + new Date().toISOString(), '发信来源：' + d.origin].join('\n');
+  const html = htmlShell('邮件发送测试', '<p style="margin:0;font-size:15px;line-height:1.8;">这是一封来自 星栈开发平台 社区论坛的测试邮件。收到它说明 SMTP 发件配置工作正常。</p><p style="margin:14px 0 0;font-size:13px;color:#66736b;">测试时间：' + escapeHtml(new Date().toISOString()) + '<br>发信来源：' + escapeHtml(d.origin) + '</p>');
   return { subject, text, html };
 }
 
@@ -229,7 +229,7 @@ function sitePushNotification(d) {
   const url = d.url || (d.origin + '/updates.html');
   const settingsUrl = d.settingsUrl || (d.origin + '/profile.html#mail-push');
   const scopeLabel = d.scope === 'all' ? '全站所有推送' : ('所选项目：' + (projectNames.join('、') || '—'));
-  const subject = '[Z-Studio 推送]' + (projectNames.length ? ' ' + projectNames.slice(0, 2).join(' / ') + '：' : ' ') + title;
+  const subject = '[星栈开发平台 推送]' + (projectNames.length ? ' ' + projectNames.slice(0, 2).join(' / ') + '：' : ' ') + title;
   const text = [
     '你好，' + recipientName + '：',
     '',

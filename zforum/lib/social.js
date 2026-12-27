@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Z-Studio 全站社交与即时通讯存储（好友关系 + 站内私信 IM + SSE 实时推送 + 应用令牌）。
+ * 星栈开发平台 全站社交与即时通讯存储（好友关系 + 站内私信 IM + SSE 实时推送 + 应用令牌）。
  * 账号沿用论坛用户（store.js），本模块只保存社交关系与消息，落盘到 data/social.json。
  * 实时通道采用 SSE（HTTP/1.1 Server-Sent Events）：零第三方依赖、可穿透 CDN/反代、移动端浏览器原生支持；
  * 写入走普通 JSON POST，失败时前端可退回轮询 /api/im/bootstrap。

@@ -1,24 +1,24 @@
 'use strict';
 
 /**
- * Z-Studio 网站侧动态运行数据生成器（2026-12-26，Z-Studio 2.11 数据统一到网站）。
+ * 站点侧动态运行数据生成器（空站模板）。
  *
  * 定位：
- *   - Z-Studio 客户端启动时从 GET /api/zstudio/bootstrap.json 下载“关键运行数据”；
+ *   - 星栈开发平台 客户端启动时从 GET /api/zstudio/bootstrap.json 下载“关键运行数据”；
  *     客户端不再自带 repos/demos/models/knowledge/预览图 等数据，也不再把截图打进安装包。
  *   - 本模块在每次请求时动态组装：
- *       * 网站维护的 Z-Studio 数据集（forum/data/site-data/zstudio/dataset.json）
+ *       * 网站维护的 星栈开发平台 数据集（forum/data/site-data/zstudio/dataset.json）
  *       * 下载规则（rules.json：download_packages / dependency_assets）
  *       * 实时站点动态（siteData.getBundle() 的 projects / updates）
  *   - 另提供命令行：`node lib/zstudio-data.js --status | --snapshot <file>`
  *     可随时把当前数据动态生成一份 bootstrap JSON 快照。
- *   - /forum/api/ops/zstudio（X-Ops-Token）供 运维端 的 zops 上传数据集与演示截图。
+ *   - /forum/api/ops/zstudio（X-Ops-Token）供 管理员后台上传数据集与演示截图。
  */
 const fs = require('fs');
 const path = require('path');
 
 const SCHEMA = 1;
-const PRODUCT = 'Z-Studio';
+const PRODUCT = '星栈开发平台';
 const IMAGE_DIR_REL = 'assets/zstudio/demo';
 const IMAGE_URL_PREFIX = '/' + IMAGE_DIR_REL + '/';
 const IMAGE_NAME_RE = /^[A-Za-z0-9][A-Za-z0-9_.-]{0,80}$/;
@@ -43,11 +43,7 @@ function normalizeImageUrl(img) {
     if (/^assets\//i.test(rawUrl)) return '/' + rawUrl;
   }
   const src = String((img && img.source_url) || '').trim();
-  if (src) {
-    const m = /^https?:\/\/(?:www\.)?zpascal\.net(\/.*)$/i.exec(src);
-    if (m) return m[1];
-    if (/^https?:\/\//i.test(src)) return src;
-  }
+  if (src && /^https?:\/\//i.test(src)) return src;
   const id = String((img && img.id) || '').trim();
   if (id) return IMAGE_URL_PREFIX + id + '.jpg';
   return '';
@@ -178,7 +174,7 @@ class ZStudioData {
         origin: '__SITE_ORIGIN__',
         account: { login: '/forum/login', register: '/forum/register', me: '/api/auth/me', tokens: '/api/auth/tokens', remember_days: [7, 30] },
         im: { page: '/im.html', bootstrap: '/api/im/bootstrap', stream: '/api/im/stream', messages: '/api/im/messages', auth: 'Bearer zsim_ token or session cookie' },
-        push: { page: '/push.html', api: '/api/zstudio/submissions', permalink: '/submission.html?id=', auth: 'session cookie or Bearer token', all_registered_users: true, agreement_api: '/api/auth/push-agreement', agreement_required: true, paste_images: true, max_images: 4, max_image_mb: 4, paste_files: true, max_files: 4, max_file_mb: 4, review: 'Z 系 COO 每小时定时审核' },
+        push: { page: '/push.html', api: '/api/zstudio/submissions', permalink: '/submission.html?id=', auth: 'session cookie or Bearer token', all_registered_users: true, agreement_api: '/api/auth/push-agreement', agreement_required: true, paste_images: true, max_images: 4, max_image_mb: 4, paste_files: true, max_files: 4, max_file_mb: 4, review: '平台 COO 每小时定时审核' },
         feeds: { rss: '/rss.xml', atom: '/feed.xml', atom_alias: '/atom.xml', json: '/feed.json', forum_rss: '/forum/feed.xml', sitemap: '/sitemap.xml', llms: '/llms.txt', hub: '/feeds.html' }
       },
       counts,

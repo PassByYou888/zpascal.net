@@ -117,7 +117,6 @@ uses Z.MemoryStream;
   https://github.com/maximmasiutin/MD5_Transform-x64
 
   Delphi imp by Z-Series contributors
-  https://github.com/PassByYou888/FastMD5
 
   For 32‑bit Windows, the external object file Z.MD5_32.obj contains the
   386‑optimized MD5_Transform routine by Peter Sawatzki.

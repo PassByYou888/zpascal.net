@@ -11,7 +11,7 @@
  */
 const fs = require('fs');
 
-const BOT_RE = /bot|crawler|spider|slurp|curl|wget|python-urllib|python-requests|go-http-client|okhttp|java\/|libwww|lynx|w3m|headless|monitor|uptime|pingdom|zgrab|masscan|nmap|httpclient|powershell|postman|insomnia|zpascal-ops/i;
+const BOT_RE = /bot|crawler|spider|slurp|curl|wget|python-urllib|python-requests|go-http-client|okhttp|java\/|libwww|lynx|w3m|headless|monitor|uptime|pingdom|zgrab|masscan|nmap|httpclient|powershell|postman|insomnia|site-ops/i;
 
 function isBotUa(ua) {
   return BOT_RE.test(String(ua || ''));

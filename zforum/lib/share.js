@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Z-Studio 一键传播：桌面端生成分享记录与截图，官网提供只读分享落地页。
+ * 星栈开发平台 一键传播：桌面端生成分享记录与截图，官网提供只读分享落地页。
  * 数据落在 <dataDir>/shares/<id>.json 与 <id>.png，不保存 IP、账号等个人信息。
  */
 const fs = require('fs');
@@ -74,7 +74,7 @@ class ShareStore {
       kind,
       kindLabel: cleanText(p.kindLabel, 40) || kind,
       entityId: cleanText(p.id, 120),
-      siteUrl: safeHttpUrl(p.siteUrl, 900) || (this.siteBase + '/zstudio.html'),
+      siteUrl: safeHttpUrl(p.siteUrl, 900) || (this.siteBase + '/index.html'),
       projectUrl: safeHttpUrl(p.projectUrl, 900),
       opsHeadline: cleanText(p.opsHeadline, 220),
       zstudioUrl: this.siteBase + '/download/ZStudio-Setup-2.10.0.exe',

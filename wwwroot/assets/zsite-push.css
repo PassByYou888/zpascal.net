@@ -1,4 +1,4 @@
-/* zsite-push.css — 推送到 Z-Studio（投稿页 / 投稿详情页 / 订阅页）主题化样式，全亮/全黑均只使用 site.css 变量 */
+/* zsite-push.css — 推送到 星栈开发平台（投稿页 / 投稿详情页 / 订阅页）主题化样式，全亮/全黑均只使用 site.css 变量 */
 .push-main {
   background: var(--paper);
   color: var(--text);

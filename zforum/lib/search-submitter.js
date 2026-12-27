@@ -4,9 +4,9 @@
  * search-submitter.js — 网站最新状态的自动化搜索引擎提交。
  *
  * 能力：
- *   - IndexNow（api.indexnow.org + www.bing.com/indexnow）：用户投稿或站点更新后异步提交最新 URL；
- *   - 百度普通收录 API（受每日配额限制，默认 10 条/日，仅用于用户投稿等新增内容页）；
- *   - 同步更新 sitemap.xml 的 lastmod / 新增用户投稿独立页 URL；
+ *   - IndexNow（api.indexnow.org + www.bing.com/indexnow）：内容投稿或站点更新后异步提交最新 URL；
+ *   - 百度普通收录 API（受每日配额限制，默认 10 条/日，仅用于内容投稿等新增内容页）；
+ *   - 同步更新 sitemap.xml 的 lastmod / 新增内容投稿独立页 URL；
  *   - 持久化队列（失败重试最多 5 次）、每日百度配额、JSONL 提交日志，可在 /api/zstudio/status 查看脱敏状态。
  *
  * 凭据只在 zforum/data/search-submit.config.json 中读取，绝不写入公开目录或日志。
@@ -66,13 +66,13 @@ class SearchSubmitter {
       origin: String(cfg.origin || this.origin).replace(/\/+$/, ''),
       indexnow: {
         enabled: idx.enabled !== false && !!idx.key,
-        key: String(idx.key || process.env.ZPASCAL_INDEXNOW_KEY || ''),
+        key: String(idx.key || process.env.SITE_INDEXNOW_KEY || ''),
         keyLocation: String(idx.key_location || idx.keyLocation || ''),
         endpoints: Array.isArray(idx.endpoints) && idx.endpoints.length ? idx.endpoints.slice(0, 4) : ['https://api.indexnow.org/indexnow', 'https://www.bing.com/indexnow']
       },
       baidu: {
         enabled: bd.enabled !== false && !!bd.token,
-        token: String(bd.token || process.env.ZPASCAL_BAIDU_TOKEN || ''),
+        token: String(bd.token || process.env.SITE_BAIDU_TOKEN || ''),
         site: String(bd.site || cfg.origin || this.origin).replace(/^https?:\/\//i, '').replace(/\/.*$/, ''),
         quota: Math.max(0, parseInt(bd.daily_quota, 10) || 10)
       }

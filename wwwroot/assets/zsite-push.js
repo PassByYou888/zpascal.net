@@ -1,5 +1,5 @@
 /*!
- * zsite-push.js — 用户投稿（推送到 Z-Studio）前端
+ * zsite-push.js — 内容投稿（推送到 星栈开发平台）前端
  * - /im.html?push=1：在消息页弹窗内粘贴剪贴板图片（Ctrl+V / 长按 / 读取剪贴板）、写文字、选分类、提交
  * - /submission.html?id=：投稿独立内容页
  */
@@ -477,7 +477,7 @@
 
     function applyEditorMode() {
       if (editorTitleEl) editorTitleEl.textContent = editingId ? T('编辑投稿', 'Edit submission') : T('编辑内容', 'Compose');
-      if (submitEl) submitEl.textContent = editingId ? T('保存修改', 'Save changes') : T('推送到 Z-Studio', 'Push to Z-Studio');
+      if (submitEl) submitEl.textContent = editingId ? T('保存修改', 'Save changes') : T('推送到 星栈开发平台', 'Push to 星栈开发平台');
       if (clearEl) clearEl.textContent = editingId ? T('取消编辑', 'Cancel editing') : T('清空', 'Clear');
       if (editBarEl) editBarEl.hidden = !editingId;
       updatePasteHint();
@@ -544,7 +544,7 @@
       setMsg('', false);
       if (resultEl) resultEl.hidden = true;
       lastResultId = '';
-      if (editNoteEl) editNoteEl.textContent = T('正在编辑：', 'Editing: ') + (item.title || T('用户投稿', 'Community submission')) + T('（保存后会重新进入等待审核，审核通过后同步更新内容页、站内动态与 RSS / Atom）', ' (saving returns it to the review queue; after approval it syncs to the permalink page, site activity and RSS / Atom)');
+      if (editNoteEl) editNoteEl.textContent = T('正在编辑：', 'Editing: ') + (item.title || T('内容投稿', 'Community submission')) + T('（保存后会重新进入等待审核，审核通过后同步更新内容页、站内动态与 RSS / Atom）', ' (saving returns it to the review queue; after approval it syncs to the permalink page, site activity and RSS / Atom)');
       applyEditorMode();
       setMineMsg('', false);
       renderMine();
@@ -583,8 +583,8 @@
       resultEl.hidden = false;
       resultEl.appendChild(el('h2', '', updated ? T('已提交修改，进入等待审核', 'Update submitted — waiting for review') : T('已提交，进入等待审核', 'Submitted — waiting for review')));
       var p = el('p', '', updated
-        ? T('修改已保存，继续进入等待审核。审核由 AI 团队负责运营，Z 系 COO 每小时定时审核一次；你无需留在页面等待，可以先去做自己的事，结果会站内通知你。', 'Your changes are saved and queued for review. The review is operated by the AI team, with the Z-Series COO reviewing hourly. No need to wait here — go do your own thing; the result will arrive in your site inbox.')
-        : T('已收到你的推送，进入等待审核。审核由 AI 团队负责运营，Z 系 COO 每小时定时审核一次；你无需在页面等待，可以先去做自己的事。审核条件：项目开源，且使用 Z 系任何分支/子项目或为独立开源仓库；通过后才会展示在 __SITE_HOST__、站内动态与 RSS 上，并站内通知你。', 'Received and queued for review. The review is operated by the AI team, with the Z-Series COO reviewing hourly — no need to wait on this page; go do your own thing. Criteria: open source, and uses any Z-Series branch/sub-project or is an independent open-source repository. Once approved it appears on __SITE_HOST__, site activity and RSS, and we notify you in your site inbox.'));
+        ? T('修改已保存，继续进入等待审核。审核由 AI 团队负责运营，平台 COO 每小时定时审核一次；你无需留在页面等待，可以先去做自己的事，结果会站内通知你。', 'Your changes are saved and queued for review. The review is operated by the AI team, with the StarStack COO reviewing hourly. No need to wait here — go do your own thing; the result will arrive in your site inbox.')
+        : T('已收到你的推送，进入等待审核。审核由 AI 团队负责运营，平台 COO 每小时定时审核一次；你无需在页面等待，可以先去做自己的事。审核条件：项目开源，且使用 平台任何分支/子项目或为独立开源仓库；通过后才会展示在 __SITE_HOST__、站内动态与 RSS 上，并站内通知你。', 'Received and queued for review. The review is operated by the AI team, with the StarStack COO reviewing hourly — no need to wait on this page; go do your own thing. Criteria: open source, and uses any StarStack branch/sub-project or is an independent open-source repository. Once approved it appears on __SITE_HOST__, site activity and RSS, and we notify you in your site inbox.'));
       resultEl.appendChild(p);
       resultEl.appendChild(el('p', '', T('提示：审核是定时进行的，页面不会自动刷新；你可以关闭窗口，结果会通过站内消息送达。', 'Note: reviews run on a schedule, so this page will not live-refresh. You can close this window; the result will arrive via site inbox.')));
       var meta = el('div', 'push-result-meta');
@@ -616,7 +616,7 @@
     async function submit() {
       var text = (textEl && textEl.value || '').trim();
       if (text.length < 2) {
-        setMsg(T('正文至少写 2 个字，再推送到 Z-Studio。', 'Write at least a couple of characters before pushing.'), true);
+        setMsg(T('正文至少写 2 个字，再推送到 星栈开发平台。', 'Write at least a couple of characters before pushing.'), true);
         if (textEl) textEl.focus();
         return;
       }
@@ -669,7 +669,7 @@
           return;
         }
         if (resp.status === 403 && data.code === 'push_agreement_required') {
-          setMsg(T('推送前需要先阅读并同意《Z 系推送许可协议》。', 'Please read and accept the Z-Series Push License before pushing.'), true);
+          setMsg(T('推送前需要先阅读并同意《推送许可协议》。', 'Please read and accept the StarStack Push License before pushing.'), true);
           if (window.ZUser && ZUser.refresh) ZUser.refresh();
           if (agreementEl) agreementEl.hidden = false;
           if (app) app.hidden = true;
@@ -705,7 +705,7 @@
         if (data.error === 'image_too_large') { setMsg(T('单张图片超过 4MB，请压缩后再试。', 'An image is over 4 MB; compress it and try again.'), true); return; }
         setMsg(T('保存失败：' + (data.error || ('HTTP ' + resp.status)) + '，请稍后重试。', 'Save failed: ' + (data.error || ('HTTP ' + resp.status)) + '. Please try again.'), true);
       } catch (e) {
-        setMsg(T('网络异常，未能保存到 Z-Studio，请检查网络后重试。', 'Network error; could not save to Z-Studio. Check your connection and try again.'), true);
+        setMsg(T('网络异常，未能保存到 星栈开发平台，请检查网络后重试。', 'Network error; could not save to 星栈开发平台. Check your connection and try again.'), true);
       } finally {
         submitEl.disabled = false;
         setStatus('');
@@ -744,7 +744,7 @@
           } else thumb.textContent = T('文字', 'Text');
           a.appendChild(thumb);
           var body = el('span', 'push-recent-body');
-          body.appendChild(el('b', '', item.title || T('用户投稿', 'Community submission')));
+          body.appendChild(el('b', '', item.title || T('内容投稿', 'Community submission')));
           var p = el('p', '', item.text || '');
           body.appendChild(p);
           body.appendChild(el('span', 'push-recent-meta', statusText(item)));
@@ -764,7 +764,7 @@
       if (!mineListEl) return;
       mineListEl.innerHTML = '';
       if (!mineItems.length) {
-        mineListEl.appendChild(el('div', 'push-empty', T('你还没有推送过内容；在上方编辑框写好就能推送到 Z-Studio。', 'You have not pushed anything yet — write something above to push it to Z-Studio.')));
+        mineListEl.appendChild(el('div', 'push-empty', T('你还没有推送过内容；在上方编辑框写好就能推送到 星栈开发平台。', 'You have not pushed anything yet — write something above to push it to 星栈开发平台.')));
         if (mineStatsEl) mineStatsEl.textContent = T('共 0 条', '0 total');
         return;
       }
@@ -782,7 +782,7 @@
         } else thumb.textContent = T('文字', 'Text');
         row.appendChild(thumb);
         var body = el('div', 'push-mine-body');
-        body.appendChild(el('div', 'push-mine-title', item.title || T('用户投稿', 'Community submission')));
+        body.appendChild(el('div', 'push-mine-title', item.title || T('内容投稿', 'Community submission')));
         body.appendChild(el('p', 'push-mine-text', item.text || ''));
         var changed = item.updated_at && item.created_at && String(item.updated_at) !== String(item.created_at);
         var metaBits = [nameOf(item.author), catNames(item).l3, fmtDate(item.updated_at || item.created_at)];
@@ -916,7 +916,7 @@
       var en = lang() === 'en';
       var current = catEl.value;
       catEl.innerHTML = '';
-      var auto = el('option', '', T('自动分类（由 Z-Studio 分类器判断）', 'Auto classify (chosen by Z-Studio classifier)'));
+      var auto = el('option', '', T('自动分类（由 星栈开发平台 分类器判断）', 'Auto classify (chosen by 星栈开发平台 classifier)'));
       auto.value = '';
       catEl.appendChild(auto);
       data.l1.forEach(function (a) {
@@ -1071,7 +1071,7 @@
       var a = (u && u.pushAgreement) || {};
       if (!a.accepted) { policyAckEl.hidden = true; policyAckEl.textContent = ''; return; }
       policyAckEl.hidden = false;
-      var bits = [T('已同意《Z 系推送许可协议》', 'Accepted the Z-Series Push License')];
+      var bits = [T('已同意《推送许可协议》', 'Accepted the StarStack Push License')];
       if (a.acceptedVersion) bits.push(T('版本 ', 'version ') + a.acceptedVersion);
       if (a.acceptedAt) bits.push(fmtDate(a.acceptedAt));
       policyAckEl.textContent = bits.join(' · ');
@@ -1126,7 +1126,7 @@
     });
     if (agreementAccept) agreementAccept.addEventListener('click', async function () {
       if (!agreementCheck || !agreementCheck.checked) {
-        setAgreementMsg(T('请先勾选“我已阅读并同意《Z 系推送许可协议》”。', 'Please tick "I have read and agree to the Z-Series Push License" first.'), true);
+        setAgreementMsg(T('请先勾选“我已阅读并同意《推送许可协议》”。', 'Please tick "I have read and agree to the StarStack Push License" first.'), true);
         return;
       }
       var u = currentUser();
@@ -1206,7 +1206,7 @@
       var actions = el('div', 'push-result-actions');
       actions.style.justifyContent = 'center';
       actions.style.marginTop = '12px';
-      var back = el('a', 'push-btn-primary', T('去推送到 Z-Studio', 'Push to Z-Studio'));
+      var back = el('a', 'push-btn-primary', T('去推送到 星栈开发平台', 'Push to 星栈开发平台'));
       back.href = '/im.html?push=1';
       actions.appendChild(back);
       card.appendChild(actions);
@@ -1221,21 +1221,21 @@
           return;
         }
         var item = res.data.item;
-        document.title = (item.title || T('用户投稿', 'Community submission')) + ' · Z-Studio';
+        document.title = (item.title || T('内容投稿', 'Community submission')) + ' · 星栈开发平台';
         if (titleEl) {
           titleEl.removeAttribute('data-zh');
           titleEl.removeAttribute('data-en');
           titleEl.setAttribute('data-no-i18n', '');
-          titleEl.textContent = item.title || T('用户投稿', 'Community submission');
+          titleEl.textContent = item.title || T('内容投稿', 'Community submission');
         }
         var cat = catNames(item);
         container.innerHTML = '';
         var head = el('div', 'push-article-head');
         var meta = el('div', 'push-article-meta');
-        meta.appendChild(el('span', 'push-chip is-accent', cat.l3 || T('用户投稿', 'Community submission')));
+        meta.appendChild(el('span', 'push-chip is-accent', cat.l3 || T('内容投稿', 'Community submission')));
         meta.appendChild(el('span', 'push-chip', nameOf(item.author)));
         meta.appendChild(el('span', 'push-chip', fmtDate(item.created_at)));
-        meta.appendChild(el('span', 'push-chip', T('来源：Z-Studio 用户投稿', 'Source: Z-Studio community')));
+        meta.appendChild(el('span', 'push-chip', T('来源：星栈开发平台 内容投稿', 'Source: 星栈开发平台 community')));
         head.appendChild(meta);
         container.appendChild(head);
         var card = el('div', 'push-card');
@@ -1298,7 +1298,7 @@
           else window.prompt(T('复制链接', 'Copy link'), text);
         });
         actions.appendChild(copy);
-        var more = el('a', 'push-btn-primary', T('推送到 Z-Studio', 'Push to Z-Studio'));
+        var more = el('a', 'push-btn-primary', T('推送到 星栈开发平台', 'Push to 星栈开发平台'));
         more.href = '/im.html?push=1';
         actions.appendChild(more);
         var feeds = el('a', 'push-btn-ghost', T('RSS / Atom 订阅', 'RSS / Atom feeds'));
@@ -1345,7 +1345,7 @@
               try { data = await resp.json(); } catch (e) { data = {}; }
               if (resp.status === 200 && data.ok) {
                 if (titleEl) { titleEl.removeAttribute('data-zh'); titleEl.removeAttribute('data-en'); titleEl.setAttribute('data-no-i18n', ''); titleEl.textContent = T('投稿已删除', 'Submission deleted'); }
-                document.title = T('投稿已删除', 'Submission deleted') + ' · Z-Studio';
+                document.title = T('投稿已删除', 'Submission deleted') + ' · 星栈开发平台';
                 emptyCard(T('这条投稿已删除，内容页、站内动态与 RSS / Atom 已同步清理。', 'This submission was deleted; its permalink page, site activity entry and RSS / Atom item were cleaned up.'), false);
                 return;
               }

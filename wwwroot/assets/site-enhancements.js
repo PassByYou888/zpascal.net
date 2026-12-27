@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Z-Studio site enhancements (2026-12-25)
+   星栈开发平台 site enhancements (2026-12-25)
    1) Full-screen lightbox for content images across the site
    2) Download centre / dependency matrix renderer (assets/downloads.json)
    Works under any domain and any deployment sub-directory. No hard-coded host.

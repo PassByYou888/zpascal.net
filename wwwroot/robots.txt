@@ -1,4 +1,4 @@
-# Z-Studio / __SITE_HOST__ robots
+# 星栈开发平台 / __SITE_HOST__ robots
 # LLM-readable index: __SITE_ORIGIN__/llms.txt
 User-agent: *
 Allow: /

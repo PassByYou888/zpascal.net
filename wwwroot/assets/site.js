@@ -185,7 +185,7 @@
     var s = String(raw);
     var hit = lookupDict(s);
     if (hit != null) return String(hit);
-    if (/·\s*站长\s*$/.test(s)) return s.replace(/·\s*站长\s*$/, '· the site owner');
+    if (/·\s*管理员\s*$/.test(s)) return s.replace(/·\s*管理员\s*$/, '· the site owner');
     var r, gx;
     if (r = s.match(/^(.+?) · (.+)$/)) { gx = lookupDict(r[2]); if (gx != null) return r[1] + ' · ' + gx; }
     if (r = s.match(/^Enlarge (.+)$/)) { gx = translateValue(r[1]); if (gx != null) return 'Enlarge ' + gx; }
@@ -200,11 +200,11 @@
     if (r = s.match(/^(.+) · (数据与采集|语音与语言|图像与视觉|媒体与流媒体|工业与行业方案|工业与行业|系统与网络|工程与桌面|平台与社区)$/)) { var dm = translateValue(r[2]); if (dm != null) return r[1] + ' · ' + dm; }
     if (r = s.match(/^以 (.+) 的身份回复$/)) { var rep = translateValue(r[1]) || r[1]; return 'Replying as ' + rep; }
     if (r = s.match(/^(.+) \| ([^\u3400-\u9fff]+)$/)) { var bh = translateValue(r[1]); if (bh != null) return bh; }
-    if (r = s.match(/^(.+) — Z-Studio 社区论坛$/)) { var fd = translateValue(r[1]); if (fd != null) return fd + ' — Z-Studio Community Forum'; }
+    if (r = s.match(/^(.+) — 星栈开发平台 社区论坛$/)) { var fd = translateValue(r[1]); if (fd != null) return fd + ' — 星栈开发平台 Community Forum'; }
     if (r = s.match(/^BOARD · 新闻组 (.+)$/)) return 'BOARD · Newsgroup ' + r[1];
     if (r = s.match(/^(.+) · 共 (\d+) 个主题。$/)) { var bt = translateValue(r[1]); if (bt != null) return bt + ' · ' + r[2] + ' topic' + (r[2] === '1' ? '' : 's') + '.'; }
     if (r = s.match(/^(.+) · 主题列表$/)) { var tl = translateValue(r[1]); if (tl != null) return tl + ' · Topic list'; }
-    if (r = s.match(/^Z-Studio 精选 · (.+)$/)) return 'Z-Studio featured · ' + r[1];
+    if (r = s.match(/^星栈开发平台 精选 · (.+)$/)) return '星栈开发平台 featured · ' + r[1];
     if (r = s.match(/^(.+) 视频归档清单 Demo (\d+)$/)) return r[1] + ' Video Archive Manifest Demo ' + r[2];
     return null;
   }
@@ -308,15 +308,15 @@
     function translateHead() {
       if (document.title) {
         var dt = translateValue(document.title);
-        if (dt == null && / · Z-Studio Community Forum$/.test(document.title)) {
-          var eb = document.title.replace(/ · Z-Studio Community Forum$/, '');
+        if (dt == null && / · 星栈开发平台 Community Forum$/.test(document.title)) {
+          var eb = document.title.replace(/ · 星栈开发平台 Community Forum$/, '');
           var ebt = translateValue(eb);
-          if (ebt != null) dt = ebt + ' · Z-Studio Community Forum';
+          if (ebt != null) dt = ebt + ' · 星栈开发平台 Community Forum';
         }
-        if (dt == null && / · Z-Studio 社区论坛$/.test(document.title)) {
-          var base = document.title.replace(/ · Z-Studio 社区论坛$/, '');
+        if (dt == null && / · 星栈开发平台 社区论坛$/.test(document.title)) {
+          var base = document.title.replace(/ · 星栈开发平台 社区论坛$/, '');
           var bh = translateValue(base);
-          if (bh != null) dt = bh + ' · Z-Studio Community Forum';
+          if (bh != null) dt = bh + ' · 星栈开发平台 Community Forum';
         }
         if (dt != null) document.title = dt;
       }
@@ -324,15 +324,15 @@
         var v = meta.getAttribute('content');
         if (!v) return;
         var h = translateValue(v);
-        if (h == null && / · Z-Studio Community Forum$/.test(v)) {
-          var eb2 = v.replace(/ · Z-Studio Community Forum$/, '');
+        if (h == null && / · 星栈开发平台 Community Forum$/.test(v)) {
+          var eb2 = v.replace(/ · 星栈开发平台 Community Forum$/, '');
           var ebt2 = translateValue(eb2);
-          if (ebt2 != null) h = ebt2 + ' · Z-Studio Community Forum';
+          if (ebt2 != null) h = ebt2 + ' · 星栈开发平台 Community Forum';
         }
-        if (h == null && / · Z-Studio 社区论坛$/.test(v)) {
-          var base2 = v.replace(/ · Z-Studio 社区论坛$/, '');
+        if (h == null && / · 星栈开发平台 社区论坛$/.test(v)) {
+          var base2 = v.replace(/ · 星栈开发平台 社区论坛$/, '');
           var b2 = translateValue(base2);
-          if (b2 != null) h = b2 + ' · Z-Studio Community Forum';
+          if (b2 != null) h = b2 + ' · 星栈开发平台 Community Forum';
         }
         if (h != null && h !== v) meta.setAttribute('content', h);
       });
@@ -373,8 +373,8 @@
       en: { name: 'Technical Explorer (default)', short: 'Explorer', who: 'a first-time visitor exploring runnable software capabilities and real interfaces', focus: 'a balanced mix of voice, vision, data, media, platform and industry solutions' }
     },
     developer: {
-      zh: { name: '独立开发者', short: '独立开发者', who: '正在把 Z 系能力集成到桌面工具、服务与跨语言项目中的开发者', focus: '桌面工具、SQLite/数据、跨语言 API、自动化与可落地集成' },
-      en: { name: 'Independent Developer', short: 'Developer', who: 'a developer integrating Z-series capabilities into desktop tools, services and cross-language projects', focus: 'desktop tools, SQLite/data, cross-language APIs, automation and practical integration' }
+      zh: { name: '独立开发者', short: '独立开发者', who: '正在把 平台能力集成到桌面工具、服务与跨语言项目中的开发者', focus: '桌面工具、SQLite/数据、跨语言 API、自动化与可落地集成' },
+      en: { name: 'Independent Developer', short: 'Developer', who: 'a developer integrating platform capabilities into desktop tools, services and cross-language projects', focus: 'desktop tools, SQLite/data, cross-language APIs, automation and practical integration' }
     },
     industry: {
       zh: { name: '工业技术负责人', short: '工业负责人', who: '正在评估可本地部署的视觉、质检、数据分析与交付方案的技术负责人', focus: '工业视觉、测量、质量控制、MQTT、本地数据与部署交付' },
@@ -385,32 +385,32 @@
       en: { name: 'Content & Media Creator', short: 'Creator', who: 'a creator or media engineer building voice, subtitle, audio and video production workflows', focus: 'TTS, ASR, captions, streaming, codecs, audio and video production' }
     },
     researcher: {
-      zh: { name: 'AI 研究者 / 学习者', short: 'AI 研究者', who: '正在探索本地模型、视觉、语音与跨语言桥接的学习者或研究者', focus: 'SAM3 视觉、语音识别、翻译、图表数据、表达式与 AI 智能体' },
-      en: { name: 'AI Researcher & Learner', short: 'Researcher', who: 'an AI learner or researcher exploring local models, vision, speech and cross-language bridges', focus: 'SAM3 vision, speech recognition, translation, chart data, expressions and AI agents' }
+      zh: { name: 'AI 研究者 / 学习者', short: 'AI 研究者', who: '正在探索本地模型、视觉、语音与跨语言桥接的学习者或研究者', focus: '视觉模型、语音识别、翻译、图表数据、表达式与 AI 智能体' },
+      en: { name: 'AI Researcher & Learner', short: 'Researcher', who: 'an AI learner or researcher exploring local models, vision, speech and cross-language bridges', focus: 'vision models, speech recognition, translation, chart data, expressions and AI agents' }
     },
     voice: {
       zh: { name: '配音与语音应用玩家', short: '语音应用玩家', who: '寻找本地 TTS、声音克隆、配音与语音转写工具的个人创作者、主播或语音应用玩家', focus: 'TTS 引擎、声音克隆、多语种 ASR、字幕转写与本地配音工作流' },
       en: { name: 'Voice & Dubbing Enthusiast', short: 'Voice User', who: 'a creator, streamer or voice enthusiast looking for local TTS, voice cloning, dubbing and speech transcription tools', focus: 'TTS engines, voice cloning, multilingual ASR, captioning and local dubbing workflows' }
     },
     data: {
-      zh: { name: '数据分析与可视化工程师', short: '数据可视化', who: '需要本地数据存储、统计学习、图表可视化、SPC 质量分析与数据采集的工程师', focus: 'Z-Chart 图表、ZDB2.0 存储、统计与决策引擎、SPC 质量分析、采集与清洗' },
-      en: { name: 'Data & Visualization Engineer', short: 'Data & Viz', who: 'an engineer working with local storage, statistical learning, charting, SPC quality analysis and data collection', focus: 'Z-Chart, ZDB2.0 storage, statistics and decision engines, SPC quality analysis, collection and cleaning' }
+      zh: { name: '数据分析与可视化工程师', short: '数据可视化', who: '需要本地数据存储、统计学习、图表可视化、SPC 质量分析与数据采集的工程师', focus: '图表工具、本地存储、统计与决策引擎、SPC 质量分析、采集与清洗' },
+      en: { name: 'Data & Visualization Engineer', short: 'Data & Viz', who: 'an engineer working with local storage, statistical learning, charting, SPC quality analysis and data collection', focus: 'charting tools, local storage, statistics and decision engines, SPC quality analysis, collection and cleaning' }
     },
     systems: {
-      zh: { name: '系统与网络工程师', short: '系统网络', who: '关注跨语言 RPC/IPC、MQTT 物联网、网络内核、加密隧道与本地服务编排的工程师', focus: '跨语言通信、Z-MQTT、网络与分布式内核、加密文件隧道、本地服务集成' },
-      en: { name: 'Systems & Network Engineer', short: 'Systems', who: 'an engineer focused on cross-language RPC/IPC, MQTT IoT, network kernels, encrypted tunnels and local service orchestration', focus: 'cross-language messaging, Z-MQTT, network and distributed kernels, encrypted file tunnels and local service integration' }
+      zh: { name: '系统与网络工程师', short: '系统网络', who: '关注跨语言 RPC/IPC、MQTT 物联网、网络内核、加密隧道与本地服务编排的工程师', focus: '跨语言通信、消息协议、网络与分布式内核、加密文件隧道、本地服务集成' },
+      en: { name: 'Systems & Network Engineer', short: 'Systems', who: 'an engineer focused on cross-language RPC/IPC, MQTT IoT, network kernels, encrypted tunnels and local service orchestration', focus: 'cross-language messaging, 消息协议, network and distributed kernels, encrypted file tunnels and local service integration' }
     },
     gamedev: {
-      zh: { name: '图形与游戏引擎开发者', short: '图形游戏', who: '从事 2D/3D 渲染、游戏引擎、图像编解码、视觉分析与沉浸式交互界面的开发者', focus: 'Z-Raster 渲染、LayaForPascal 游戏引擎、图像与视频编解码、视觉算法与真实界面演示' },
-      en: { name: 'Graphics & Game Engine Developer', short: 'Graphics', who: 'a developer working on 2D/3D rendering, game engines, image codecs, vision analysis and immersive interfaces', focus: 'Z-Raster rendering, LayaForPascal game engine, image and video codecs, vision algorithms and real UI demos' }
+      zh: { name: '图形与游戏引擎开发者', short: '图形游戏', who: '从事 2D/3D 渲染、游戏引擎、图像编解码、视觉分析与沉浸式交互界面的开发者', focus: '渲染引擎、游戏引擎、图像与视频编解码、视觉算法与真实界面演示' },
+      en: { name: 'Graphics & Game Engine Developer', short: 'Graphics', who: 'a developer working on 2D/3D rendering, game engines, image codecs, vision analysis and immersive interfaces', focus: '渲染引擎 rendering, 游戏引擎 game engine, image and video codecs, vision algorithms and real UI demos' }
     },
     language: {
-      zh: { name: '语言与本地化工作者', short: '语言本地化', who: '处理中文分词、机器翻译、多模态描述、网页正文提取与多语种内容本地化的译者或语言工程师', focus: 'zChinese 中文处理、CTranslate2 翻译、多语种语音识别、正文抽取与多语言资料整理' },
-      en: { name: 'Language & Localization Specialist', short: 'Language', who: 'a translator or language engineer handling Chinese NLP, machine translation, multimodal captions, article extraction and multilingual localization', focus: 'zChinese NLP, CTranslate2 translation, multilingual ASR, article extraction and multilingual content preparation' }
+      zh: { name: '语言与本地化工作者', short: '语言本地化', who: '处理中文分词、机器翻译、多模态描述、网页正文提取与多语种内容本地化的译者或语言工程师', focus: '中文处理、机器翻译、多语种语音识别、正文抽取与多语言资料整理' },
+      en: { name: 'Language & Localization Specialist', short: 'Language', who: 'a translator or language engineer handling Chinese NLP, machine translation, multimodal captions, article extraction and multilingual localization', focus: '中文处理 NLP, 机器翻译 translation, multilingual ASR, article extraction and multilingual content preparation' }
     },
     community: {
-      zh: { name: '开源共建与社区贡献者', short: '社区共建', who: '希望提交项目、上传截图、参与论坛讨论并跟踪 Z 系仓库发布与社区动态的开源贡献者', focus: '社区论坛、项目提交与审核、推送历史、GitHub/Gitee/魔搭仓库动态、可复现的项目资料' },
-      en: { name: 'Open-source & Community Contributor', short: 'Community', who: 'an open-source contributor who wants to submit projects, upload screenshots, join forum discussions and follow Z-series releases', focus: 'community forum, project submissions and review, push history, GitHub/Gitee/ModelScope activity and reproducible project assets' }
+      zh: { name: '开源共建与社区贡献者', short: '社区共建', who: '希望提交项目、上传截图、参与论坛讨论并跟踪 开源仓库发布与社区动态的开源贡献者', focus: '社区论坛、项目提交与审核、推送历史、GitHub/Gitee/魔搭仓库动态、可复现的项目资料' },
+      en: { name: 'Open-source & Community Contributor', short: 'Community', who: 'an open-source contributor who wants to submit projects, upload screenshots, join forum discussions and follow platform releases', focus: 'community forum, project submissions and review, push history, GitHub/Gitee/ModelScope activity and reproducible project assets' }
     }
   };
   // The Pascal recommendation engine only knows the original 5 profiles;
@@ -465,20 +465,20 @@
     var m = personaMeta(key);
     if (visitorState) {
       if (visitorState.personaExplicit) {
-        if (LANG === 'en') return 'Recommended by Z-Series engine Z.Learn.Recommend · Your knowledge profile: ' + m.name + ' (persona you chose) — you get: ' + m.focus;
-        return '由 Z 系推荐引擎 Z.Learn.Recommend 实时推荐 · 你的知识画像：' + m.name + '（你手动选择） — 为你推荐：' + m.focus;
+        if (LANG === 'en') return 'Recommended by the site recommendation engine · Your knowledge profile: ' + m.name + ' (persona you chose) — you get: ' + m.focus;
+        return '由站点推荐引擎实时推荐 · 你的知识画像：' + m.name + '（你手动选择） — 为你推荐：' + m.focus;
       }
       if ((visitorState.clicks || 0) === 0) {
-        if (LANG === 'en') return 'Recommended by Z-Series engine Z.Learn.Recommend · Your knowledge profile starts as ' + m.name + ' (default; it learns from your clicks) — you get: ' + m.focus;
-        return '由 Z 系推荐引擎 Z.Learn.Recommend 实时推荐 · 你的知识画像：' + m.name + '（初始默认，点击后自动学习） — 为你推荐：' + m.focus;
+        if (LANG === 'en') return 'Recommended by the site recommendation engine · Your knowledge profile starts as ' + m.name + ' (default; it learns from your clicks) — you get: ' + m.focus;
+        return '由站点推荐引擎实时推荐 · 你的知识画像：' + m.name + '（初始默认，点击后自动学习） — 为你推荐：' + m.focus;
       }
-      if (LANG === 'en') return 'Recommended by Z-Series engine Z.Learn.Recommend · Your knowledge profile: ' + m.name + ' (inferred from your clicks) — you get: ' + m.focus;
-      return '由 Z 系推荐引擎 Z.Learn.Recommend 实时推荐 · 你的知识画像：' + m.name + '（按你的点击自动识别） — 为你推荐：' + m.focus;
+      if (LANG === 'en') return 'Recommended by the site recommendation engine · Your knowledge profile: ' + m.name + ' (inferred from your clicks) — you get: ' + m.focus;
+      return '由站点推荐引擎实时推荐 · 你的知识画像：' + m.name + '（按你的点击自动识别） — 为你推荐：' + m.focus;
     }
     if (LANG === 'en') {
-      return 'Recommended by Z-Series engine Z.Learn.Recommend · Current persona: ' + m.name + ' — ' + m.who + '; you get: ' + m.focus;
+      return 'Recommended by the site recommendation engine · Current persona: ' + m.name + ' — ' + m.who + '; you get: ' + m.focus;
     }
-    return '由 Z 系推荐引擎 Z.Learn.Recommend 实时推荐 · 当前画像：' + m.name + ' — ' + m.who + '；为你推荐：' + m.focus;
+    return '由站点推荐引擎实时推荐 · 当前画像：' + m.name + ' — ' + m.who + '；为你推荐：' + m.focus;
   }
 
   /* ======================================================================
@@ -666,7 +666,7 @@
     var qPush = el('a', 'zvis-quick-btn');
     qPush.href = '/im.html?push=1';
     qPush.setAttribute('data-zvis-quick', 'push');
-    qPush.setAttribute('title', T('推送到 Z-Studio', 'Push to Z-Studio'));
+    qPush.setAttribute('title', T('推送到 星栈开发平台', 'Push to 星栈开发平台'));
     qPush.innerHTML = '<svg class="zvis-quick-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 20h16"/></svg>';
     qPush.appendChild(el('span', 'zvis-quick-text', T('推送', 'Push')));
     quick.appendChild(qPush);
@@ -743,7 +743,7 @@
     recent.setAttribute('data-zvis-recent', '1');
     panel.appendChild(recent);
 
-    panel.appendChild(el('div', 'zvis-engine', T('本页推荐由 Z 系推荐引擎 Z.Learn.Recommend 按你的知识画像实时生成。', 'Recommendations on this page are generated by Z.Learn.Recommend from your knowledge profile.')));
+    panel.appendChild(el('div', 'zvis-engine', T('本页推荐由 智能站点推荐引擎 按你的知识画像实时生成。', 'Recommendations on this page are generated by 推荐引擎 from your knowledge profile.')));
 
     var actions = el('div', 'zvis-actions');
     var autoBtn = el('button', 'zvis-btn zvis-btn-primary', T('按点击自动识别', 'Auto from clicks'));
@@ -884,9 +884,9 @@
     var evType = 'click';
     var dlItem = '';
     if (/\/download\/ZStudio\.exe/i.test(href)) dlItem = 'zstudio';
-    else if (/github\.com\/[^/]+\/Z-Chart\/releases\/download\/.*quickstart/i.test(href)) dlItem = 'zchart-quickstart';
-    else if (/github\.com\/[^/]+\/Z-Chart\/releases\/download\/.*demos/i.test(href)) dlItem = 'zchart-demos';
-    else if (/github\.com\/[^/]+\/Z-Chart\/releases\/download\/.*SHA256SUMS/i.test(href)) dlItem = 'zchart-sha256sums';
+    else if (/github\.com\/[^/]+\/图表工具\/releases\/download\/.*quickstart/i.test(href)) dlItem = 'zchart-quickstart';
+    else if (/github\.com\/[^/]+\/图表工具\/releases\/download\/.*demos/i.test(href)) dlItem = 'zchart-demos';
+    else if (/github\.com\/[^/]+\/图表工具\/releases\/download\/.*SHA256SUMS/i.test(href)) dlItem = 'zchart-sha256sums';
     if (dlItem) {
       evType = 'download_click';
       data.item = dlItem;
@@ -1581,7 +1581,7 @@
   }
 
   /* ======================================================================
-     Z.Learn.Recommend UI: persona controls, cards, notes
+     推荐引擎 UI: persona controls, cards, notes
      ====================================================================== */
   function renderPersonaBars() {
     Array.prototype.forEach.call(document.querySelectorAll('[data-persona-bar], [data-gallery-persona-bar]'), function (bar) {
@@ -1652,7 +1652,7 @@
 
     var rb = el('div', 'rec-body');
     var meta = el('div', 'rec-meta');
-    meta.appendChild(el('span', 'rec-engine-chip', T('Z 系推荐', 'Z Engine')));
+    meta.appendChild(el('span', 'rec-engine-chip', T('智能推荐', 'Z Engine')));
     meta.appendChild(el('span', 'rec-kind-chip', kindLabel(kind)));
     var cat = item.tag || domainName(item);
     if (cat) meta.appendChild(el('span', 'rec-cat', cat));
@@ -1708,7 +1708,7 @@
       var host = card ? (card.closest('.cap-card') || card) : null;
       if (!host) return;
       var body = host.querySelector('.cap-body') || host;
-      var badge = el('span', 'cat-rec-badge', T('Z 系推荐 #' + (idx + 1), 'Z Pick #' + (idx + 1)));
+      var badge = el('span', 'cat-rec-badge', T('智能推荐 #' + (idx + 1), 'Z Pick #' + (idx + 1)));
       body.insertBefore(badge, body.firstChild);
     });
   }
@@ -1725,7 +1725,7 @@
       if (!b) return;
       b.classList.add('rec-picked');
       if (idx < 3) {
-        var badge = el('span', 'rec-picked-badge', T('Z 系推荐 #' + (idx + 1) + ' · 画像匹配', 'Z Pick #' + (idx + 1) + ' · persona match'));
+        var badge = el('span', 'rec-picked-badge', T('智能推荐 #' + (idx + 1) + ' · 画像匹配', 'Z Pick #' + (idx + 1) + ' · persona match'));
         var head = b.querySelector('.sol-index');
         if (head) head.parentNode.insertBefore(badge, head); else b.insertBefore(badge, b.firstChild);
       }
@@ -1811,7 +1811,7 @@
       box.innerHTML = '';
       var loading = el('div', 'rec-state');
       loading.appendChild(el('span', 'rec-loading-dot'));
-      loading.appendChild(document.createTextNode(T('Z 系推荐引擎正在计算…', 'Z Recommendation Engine is computing…')));
+      loading.appendChild(document.createTextNode(T('智能推荐引擎正在计算…', 'Z Recommendation Engine is computing…')));
       box.appendChild(loading);
     }
     if (note) note.classList.add('is-loading');
@@ -1826,7 +1826,7 @@
           if (!items.length) throw new Error('empty');
           box.innerHTML = '';
           items.forEach(function (it) { box.appendChild(recCard(it)); });
-          box.setAttribute('data-engine', data.engine || 'Z.Learn.Recommend');
+          box.setAttribute('data-engine', data.engine || '推荐引擎');
           var pid = (data.persona && data.persona.id) || currentProfile;
           box.setAttribute('data-persona', pid);
           if (note) { note.textContent = personaNote(pid); note.classList.remove('is-loading'); }
@@ -2214,7 +2214,7 @@
   }
   function galleryCaption(it) {
     if (!it) return '';
-    if (it.repo === 'Z-Studio 精选') return pickField(it, 'title') || T('Z-Studio 精选界面', 'Z-Studio curated UI');
+    if (it.repo === '星栈开发平台 精选') return pickField(it, 'title') || T('站点精选界面', 'Site curated UI');
     return (it.repo ? it.repo + ' · ' : '') + (pickField(it, 'title') || T('真实截图', 'Real screenshot'));
   }
   function buildGalleryPools(manifest) {
@@ -2225,7 +2225,7 @@
     });
     var curated = manifest.curated || {}, cache = {};
     var FALLBACK_REPOS = {
-      'asr-sensevoice': ['zASR-SenseVoice', 'zASR-WhisperCPP', 'zASR-Qwen3-ASR', 'zASR-SherpaOnnx', 'zASR-VoskAPI']
+      'asr-sensevoice': ['语音识别-SenseVoice', '语音识别-WhisperCPP', '语音识别-Qwen3-ASR', '语音识别-SherpaOnnx', '语音识别-VoskAPI']
     };
     return {
       all: all,
@@ -2323,9 +2323,9 @@
         }
       }
     }
-    if (opts.floatTitle) opts.floatTitle.textContent = it.repo === 'Z-Studio 精选' ? T('Z-Studio 精选界面', 'Z-Studio curated UI') : (it.repo || T('Z-Studio 本机工作台', 'Z-Studio Desktop'));
+    if (opts.floatTitle) opts.floatTitle.textContent = it.repo === '星栈开发平台 精选' ? T('星栈开发平台 精选界面', '星栈开发平台 curated UI') : (it.repo || T('站点截图', 'Site screenshot'));
     if (opts.floatSub) opts.floatSub.textContent = (pickField(it, 'title') || T('真实运行截图', 'Real UI screenshot')) + (it.repo_url ? T(' · 来自公开仓库', ' · public repository') : '');
-    if (opts.topbarEl) opts.topbarEl.textContent = (it.repo && it.repo !== 'Z-Studio 精选' ? it.repo : 'Z-STUDIO') + ' · LIVE UI CAPTURE';
+    if (opts.topbarEl) opts.topbarEl.textContent = (it.repo && it.repo !== '星栈开发平台 精选' ? it.repo : 'STARSTACK') + ' · LIVE UI CAPTURE';
     if (opts.countEl && typeof opts.index === 'number' && typeof opts.total === 'number') opts.countEl.textContent = (opts.index + 1) + ' / ' + opts.total;
   }
 
@@ -2421,7 +2421,7 @@
       rotators.push({ img: img, id: id, domain: domain, pool: pool, showEngineItem: showEngineItem, show: show });
     });
 
-    // One batch request ranks the gallery with Z.Learn.Recommend for the active persona and seeds cards from it.
+    // One batch request ranks the gallery with 推荐引擎 for the active persona and seeds cards from it.
     engineImageQuery({ limit: 600, seed: freshSeed() }).then(function (items) {
       if (!items.length) return;
       var byCap = {}, byDomain = {};
@@ -2456,7 +2456,7 @@
         var link = it.detail_path ? absPath(it.detail_path) : 'gallery.html';
         a.href = link; a.title = (it.repo || '') + ' · ' + (pickField(it, 'title') || '');
         var im = el('img'); im.src = gallerySrc(it.src); im.alt = (it.repo || '') + ' · ' + (pickField(it, 'title') || '') + T(' 真实运行截图', ' real UI screenshot'); im.loading = 'lazy'; im.decoding = 'async';
-        a.appendChild(im); a.appendChild(el('span', '', it.repo || 'Z-Studio'));
+        a.appendChild(im); a.appendChild(el('span', '', it.repo || '星栈开发平台'));
         strip.appendChild(a);
       });
     }
@@ -2580,7 +2580,7 @@
       if (summary) {
         var capped = (state.view.length >= 300 && allItems.length > 300);
         summary.textContent = T(
-          '由 Z 系推荐引擎选出 ' + state.view.length + ' / ' + allItems.length + ' 张' + (capped ? '（按画像排序前 300 张，可用筛选缩小范围）' : '') + ' · 画像：' + personaMeta(currentProfile).name + ' · 已显示 ' + state.shown + ' 张',
+          '由 智能推荐引擎选出 ' + state.view.length + ' / ' + allItems.length + ' 张' + (capped ? '（按画像排序前 300 张，可用筛选缩小范围）' : '') + ' · 画像：' + personaMeta(currentProfile).name + ' · 已显示 ' + state.shown + ' 张',
           'Z Engine selected ' + state.view.length + ' of ' + allItems.length + ' shots' + (capped ? ' (top 300 ranked by persona; refine filters to narrow)' : '') + ' · Persona: ' + personaMeta(currentProfile).name + ' · showing ' + state.shown
         );
       }
@@ -2609,7 +2609,7 @@
       if (state.repo) opts.repo = state.repo;
       if (state.domain !== 'all') opts.domain = state.domain;
       if (state.cap) opts.cap = state.cap;
-      if (summary) summary.textContent = T('Z 系推荐引擎正在按画像与筛选条件选图…', 'Z engine is selecting screenshots for your persona and filters…');
+      if (summary) summary.textContent = T('智能推荐引擎正在按画像与筛选条件选图…', 'Z engine is selecting screenshots for your persona and filters…');
       engineImageQuery(opts).then(function (items) {
         if (seq !== state.reqSeq) return;
         state.view = items || [];
@@ -2718,7 +2718,7 @@
     if (!link) return true;
     var s = String(link).trim();
     if (!s) return true;
-    s = s.replace(/^https?:\/\/(?:www\.)?zpascal\.net(?=\/|$)/i, '');
+    s = s.replace(/^https?:\/\/[^/?#]+(?=\/|$)/i, '');
     s = s.replace(/^\/+/, '');
     if (s === '' || s === '#' || s.charAt(0) === '#') return true;
     return /^(?:index\.html)?(?:[?#].*)?$/i.test(s);
@@ -2741,9 +2741,9 @@
     var out = [], seen = {};
     function pushEntry(e) { if (!e || !e.key || seen[e.key]) return; seen[e.key] = true; out.push(e); }
     var TAG_EN = { '图库': 'Gallery', '推荐引擎': 'Recommendation Engine', '运营工具': 'Ops Tools', '项目更新': 'Project Update', '社区': 'Community', '消息': 'Message', '动态': 'Update', '能力上新': 'New Capability', '发布': 'Release' };
-    var AUTHOR_EN = { '站长': 'the site owner', 'Z-Studio 运营': 'Z-Studio Ops', '自动化运营': 'Automation', 'Z-Studio 维护者': 'Z-Studio Maintainer' };
+    var AUTHOR_EN = { '管理员': 'the site owner', '星栈开发平台 运营': '星栈开发平台 Ops', '自动化运营': 'Automation', '星栈开发平台 维护者': '星栈开发平台 Maintainer' };
     function pickTag(it) { var t = pickField(it, 'tag'); if (LANG === 'en' && TAG_EN[t]) return TAG_EN[t]; return t || liveKindLabel(it.type); }
-    function pickAuthor(it) { var a = pickField(it, 'author'); if (LANG === 'en' && AUTHOR_EN[a]) return AUTHOR_EN[a]; return a || 'Z-Studio'; }
+    function pickAuthor(it) { var a = pickField(it, 'author'); if (LANG === 'en' && AUTHOR_EN[a]) return AUTHOR_EN[a]; return a || '星栈开发平台'; }
     function pickRole(it) { var r = pickField(it, 'role'); if (LANG === 'en' && AUTHOR_EN[r]) return AUTHOR_EN[r]; return r || ''; }
     (live.community || []).forEach(function (c) {
       var text = pickField(c, 'text') || pickField(c, 'title');
@@ -2762,7 +2762,7 @@
       var type = isGroup ? (it.latest_type || 'update') : (it.type || 'message');
       pushEntry({
         key: isGroup ? ('g-' + it.key) : (id || ('i-' + text.slice(0, 30))),
-        type: type, tag: tag, cats: itemCategories(it), author: 'Z-Studio', role: '',
+        type: type, tag: tag, cats: itemCategories(it), author: '星栈开发平台', role: '',
         time: time || '', title: title, text: text,
         link: liveEntryLink(it.link), image: it.image || '', id: id, raw: it
       });
@@ -2817,7 +2817,7 @@
     var text = e.text || '';
     if (text && text !== e.title) body.appendChild(el('p', '', text));
     var foot = el('div', 'live-pushed-foot');
-    foot.appendChild(el('span', '', (e.author || 'Z-Studio') + (e.role ? ' · ' + e.role : '')));
+    foot.appendChild(el('span', '', (e.author || '星栈开发平台') + (e.role ? ' · ' + e.role : '')));
     if (href) { var a = el('a', '', T('查看 →', 'Open →')); a.href = safeUrl(href); foot.appendChild(a); }
     body.appendChild(foot);
     art.appendChild(body);
@@ -2853,7 +2853,7 @@
       row.appendChild(avatar);
       var main = el('div', 'community-body');
       var meta = el('div', 'community-meta');
-      meta.appendChild(el('b', '', e.author || 'Z-Studio'));
+      meta.appendChild(el('b', '', e.author || '星栈开发平台'));
       if (e.role) meta.appendChild(el('span', 'community-role', e.role));
       meta.appendChild(el('span', 'live-tag', e.tag || liveKindLabel(e.type)));
       meta.appendChild(el('time', 'community-time', timeAgo(e.time)));
@@ -2907,7 +2907,7 @@
   }
 
   /* ======================================================================
-     Z-Series computing credit and social share / referral loop (Z.Share)
+     StarStack computing credit and social share / referral loop (Z.Share)
      ====================================================================== */
   function isSharePanelOpen() {
     var panel = document.getElementById('zshare-panel');
@@ -2964,14 +2964,14 @@
   }
   function sharePageTitle() {
     if (shareOverride && shareOverride.title) return String(shareOverride.title);
-    var title = (document.title || 'Z-Studio').replace(/\s+/g, ' ').trim();
-    return title || 'Z-Studio';
+    var title = (document.title || '星栈开发平台').replace(/\s+/g, ' ').trim();
+    return title || '星栈开发平台';
   }
   function sharePageText() {
     if (shareOverride && shareOverride.text) return String(shareOverride.text);
     var md = document.querySelector('meta[name="description"]');
     if (md && md.getAttribute('content')) return String(md.getAttribute('content')).replace(/\s+/g, ' ').trim().slice(0, 180);
-    return T('Z-Studio｜把复杂的软件能力，变成可交付的方案。真实能力、真实截图，Z 系推荐引擎按你的兴趣推荐。', 'Z-Studio — real software capabilities, real screenshots, recommended by the Z.Learn.Recommend engine.');
+    return T('星栈开发平台 · 开源网站空站模板，内容由管理员自行创建。', 'StarStack Dev Platform — open-source blank site template, content managed by the administrator.');
   }
   function withShareRef(raw) {
     if (!raw) return '';
@@ -3341,7 +3341,7 @@
     text = text.slice(0, 180);
     if (!url) url = window.location.href;
     if (!title) return null;
-    return { title: '【Z-Studio · ' + kind + '】' + title, text: text, url: url, kind: kind };
+    return { title: '【星栈开发平台 · ' + kind + '】' + title, text: text, url: url, kind: kind };
   }
   function shareBtnHost(host) {
     var cls = host.classList || { contains: function () { return false; } };
@@ -3439,7 +3439,7 @@
     if (!box) return;
     var n = visitorState && visitorState.referrals ? Number(visitorState.referrals) : 0;
     box.textContent = n > 0
-      ? T('你已带来 ' + n + ' 位新朋友，Z 系推荐会继续按他们的兴趣服务。', 'You have brought ' + n + ' new friend' + (n === 1 ? '' : 's') + ' — Z-Series recommendations will serve their interests.')
+      ? T('你已带来 ' + n + ' 位新朋友，智能推荐会继续按他们的兴趣服务。', 'You have brought ' + n + ' new friend' + (n === 1 ? '' : 's') + ' — platform recommendations will serve their interests.')
       : T('让需要的人，直接找到他要的东西。分享链接会带上你的匿名推荐码。', 'Help the right people find what they need. Share links carry your anonymous referral code.');
   }
   function initShareEnhancements() {
@@ -3529,14 +3529,14 @@
       fab.setAttribute('aria-controls', 'zcontact-panel');
       fab.appendChild(el('span', 'zcontact-fab-ico', '\u2709'));
       var fabText = el('span', 'zcontact-fab-text');
-      fabText.appendChild(el('span', '', T('联系站长', 'Contact the site owner')));
-      fabText.appendChild(el('span', 'zcontact-fab-hint', T('（不一定会马上回复）', ' (may not reply right away)')));
+      fabText.appendChild(el('span', '', T('联系管理员', 'Contact administrator')));
+      fabText.appendChild(el('span', 'zcontact-fab-hint', T('（留言保存在后台）', ' (saved to backend)')));
       fab.appendChild(fabText);
       var dock = el('div', 'zcontact-dock');
       dock.appendChild(fab);
       var dockNote = el('div', 'zcontact-dock-note');
-      dockNote.appendChild(el('b', '', T('本网站由无人自动化系统运营', 'This site is run by an autonomous unmanned system')));
-      dockNote.appendChild(el('span', '', T('站长是缔造者 · 重大决策 / 合作再找他', 'the site owner is the creator · major decisions / partnerships')));
+      dockNote.appendChild(el('b', '', T('开源空站模板', 'Open-source blank site template')));
+      dockNote.appendChild(el('span', '', T('内容与联系方式由管理员自行配置', 'Content and contact details are configured by the administrator')));
       dock.appendChild(dockNote);
       root.appendChild(dock);
 
@@ -3549,10 +3549,10 @@
       var headMain = el('div', 'zcontact-head-main');
       var titleEl = el('strong', 'zcontact-title');
       titleEl.id = 'zcontact-title';
-      titleEl.appendChild(el('span', '', T('联系站长', 'Contact the site owner')));
-      titleEl.appendChild(el('span', 'zcontact-title-hint', T('（不一定会马上回复）', ' (may not reply right away)')));
+      titleEl.appendChild(el('span', '', T('联系管理员', 'Contact administrator')));
+      titleEl.appendChild(el('span', 'zcontact-title-hint', T('（留言保存在后台）', ' (saved to backend)')));
       headMain.appendChild(titleEl);
-      headMain.appendChild(el('span', 'zcontact-sub', T('本网站由无人自动化系统运营，站长是缔造者；合作、重大决策、方向性建议再找他。', 'This site runs on an autonomous unmanned system. the site owner is the creator — reach him for partnerships, major decisions and directional suggestions.')));
+      headMain.appendChild(el('span', 'zcontact-sub', T('留言会保存到站点后台，由管理员自行查看和处理。', 'Messages are saved in the site backend for the administrator to review and handle.')));
       head.appendChild(headMain);
       var closeBtn = el('button', 'zcontact-close', '\u00d7');
       closeBtn.type = 'button';
@@ -3563,7 +3563,7 @@
 
       var mech = el('div', 'zcontact-mech');
       mech.appendChild(el('b', '', T('留言机制：', 'How it works: ')));
-      mech.appendChild(el('span', '', T('站长不会主动逐条翻看这里。你提交后，后台无人 AI 会整理并给站长发站内消息；站长用手机看到后再决定是否处理。具体时间说不准，不一定会马上回复。', "the site owner does not actively read this inbox. After you submit, the site's autonomous AI organizes the message and sends him an in-site notification; he reads it on his phone and decides whether to follow up. Timing varies — you may not get an immediate reply.")));
+      mech.appendChild(el('span', '', T('留言提交后保存在后台，由管理员自行查看和处理。', 'Messages are saved to the backend for the administrator to review.')));
       panel.appendChild(mech);
 
       var form = el('form', 'zcontact-form');
@@ -3572,16 +3572,16 @@
       var ta = el('textarea', '');
       ta.setAttribute('data-zcontact-message', '1');
       ta.setAttribute('maxlength', '5000');
-      ta.setAttribute('placeholder', T('长话短说：说清来意 + 关键信息 + 希望站长怎么处理（建议 300 字以内）', 'Keep it short: your purpose + key details + what you hope the site owner can do (about 300 characters recommended)'));
+      ta.setAttribute('placeholder', T('请说明来意与关键信息（建议 300 字以内）', 'Describe your request and key details (about 300 characters recommended)'));
       ta.setAttribute('aria-label', T('留言内容', 'Message'));
       form.appendChild(ta);
-      form.appendChild(el('div', 'zcontact-hint', T('请长话短说，信息越具体越好；不用客套。', 'Please keep it short and specific — no formalities needed.')));
+      form.appendChild(el('div', 'zcontact-hint', T('请尽量写清关键信息，方便管理员处理。', 'Please include the key details so the administrator can handle it.')));
       var emailInput = el('input', '');
       emailInput.type = 'email';
       emailInput.setAttribute('data-zcontact-email-input', '1');
       emailInput.setAttribute('maxlength', '120');
       emailInput.setAttribute('autocomplete', 'email');
-      emailInput.setAttribute('placeholder', T('邮箱（选填；站长决定回复时用）', 'Email (optional; if the site owner decides to reply)'));
+      emailInput.setAttribute('placeholder', T('邮箱（选填；用于接收回复）', 'Email (optional; for replies)'));
       emailInput.setAttribute('aria-label', T('你的邮箱（选填）', 'Your email (optional)'));
       form.appendChild(emailInput);
       var hp = el('input', 'zcontact-hp');
@@ -3596,7 +3596,7 @@
       submitBtn.type = 'submit';
       submitBtn.setAttribute('data-zcontact-submit', '1');
       actions.appendChild(submitBtn);
-      actions.appendChild(el('span', 'zcontact-tip', T('请长话短说 · 后台 AI 整理后通知站长', 'Keep it short · the site AI notifies the site owner')));
+      actions.appendChild(el('span', 'zcontact-tip', T('留言保存在站点后台', 'Message saved to site backend')));
       form.appendChild(actions);
       var statusBox = el('div', 'zcontact-status');
       statusBox.setAttribute('data-zcontact-status', '1');
@@ -3606,7 +3606,7 @@
       panel.appendChild(form);
 
       var direct = el('div', 'zcontact-direct');
-      direct.appendChild(el('div', 'zcontact-direct-title', T('直接联系站长（任选）', 'Direct contact (pick one)')));
+      direct.appendChild(el('div', 'zcontact-direct-title', T('直接联系管理员（任选）', 'Direct contact (pick one)')));
       var mailRow = el('div', 'zcontact-row');
       mailRow.appendChild(el('span', 'zcontact-label', 'Email'));
       var mailVal = el('span', 'zcontact-val zcontact-email');
@@ -3621,7 +3621,7 @@
       mailTo.setAttribute('data-zcontact-mailto', '1');
       mailRow.appendChild(mailTo);
       direct.appendChild(mailRow);
-      direct.appendChild(el('div', 'zcontact-alt', T('站长的微信 / 电话不公开：可在留言里留下你的微信 / 电话，方便站长决定回复时联系你。', "the site owner's WeChat / phone are not published: leave your WeChat / phone in the message so the site owner can reach you if they decide to reply.")));
+      direct.appendChild(el('div', 'zcontact-alt', T('本站不预置真实联系方式；如管理员配置了邮箱，会显示在这里。', 'No real contact details are bundled; if the administrator configures an email, it will appear here.')));
       panel.appendChild(direct);
       root.appendChild(panel);
       document.body.appendChild(root);
@@ -3655,7 +3655,7 @@
           body: JSON.stringify({
             name: '网站访客',
             email: email,
-            subject: T('联系站长 · 网站留言', 'Contact the site owner · Website message'),
+            subject: T('联系管理员 · 网站留言', 'Contact administrator · Website message'),
             message: message,
             website: trap
           })
@@ -3669,14 +3669,14 @@
           var d = r.data || {};
           if (r.status === 200 && d.ok) {
             var replyHint = email
-              ? T('如站长决定回复，会通过你留下的邮箱联系你。', 'If the site owner decides to reply, he will contact you at the email you left.')
+              ? T('如管理员决定回复，会通过你留下的邮箱联系你。', 'If the administrator decides to reply, they will contact you at the email you left.')
               : T('如需回复，请在留言里留下联系方式。', 'For a reply, leave your contact details in the message.');
             var okText = T(
-              '留言已收到（编号 #' + (d.id || '-') + '）。后台无人 AI 会整理并给站长发站内消息；站长不会主动逐条翻看，也不一定会马上回复。',
+              '留言已收到（编号 #' + (d.id || '-') + '）。留言已保存到站点后台，由管理员自行查看和处理。',
               'Message received (#' + (d.id || '-') + '). The site AI will organize it and notify the site owner in-site; he does not actively read every message and may not reply right away.'
             ) + replyHint;
             contactShowStatus('ok', okText);
-            shareToast(T('留言已提交，后台 AI 将通知站长', 'Message submitted — the site AI will notify the site owner'));
+            shareToast(T('留言已提交，站点后台 将通知管理员', 'Message submitted — the site AI will notify the site owner'));
             ta.value = '';
             emailInput.value = '';
           } else if (r.status === 429 || d.error === 'rate_limited') {
@@ -3705,7 +3705,7 @@
       var mailCopyBtn = target.closest('[data-zcontact-copy-email]');
       if (mailCopyBtn) {
         ev.preventDefault();
-        contactCopyValue(decodeContactEmail(), mailCopyBtn, '已复制站长邮箱', "Copied the site owner's email");
+        contactCopyValue(decodeContactEmail(), mailCopyBtn, '已复制管理员邮箱', "Copied the site owner's email");
         return;
       }
       var mailToBtn = target.closest('[data-zcontact-mailto]');
@@ -3739,12 +3739,12 @@
       var note = el('div', 'zpowered-note');
       note.setAttribute('data-z-powered', 'footer');
       note.setAttribute('data-no-i18n', '1');
-      note.appendChild(el('span', 'zpowered-mark', 'Z'));
+      note.appendChild(el('span', 'zpowered-mark', '星'));
       var copy = el('div', 'zpowered-copy');
-      copy.appendChild(el('strong', '', T('全站计算由 Z 系驱动', 'All computations on this site are powered by the Z-Series')));
-      copy.appendChild(el('span', '', T('推荐引擎 Z.Learn.Recommend、检索与排序、知识画像、图库配图选择与社交传播算法，均由 Z 系自研算法在本站提供，不依赖第三方推荐或广告算法。', 'Recommendations (Z.Learn.Recommend), retrieval & ranking, knowledge profiles, screenshot selection and social propagation are all Z-Series in-house algorithms — no third-party recommendation or ad algorithms.')));
+      copy.appendChild(el('strong', '', T('开源网站空站模板', 'Open-source blank site template')));
+      copy.appendChild(el('span', '', T('站点推荐引擎、检索与排序、知识画像、图库配图选择与社交传播算法，均由 平台自研算法在本站提供，不依赖第三方推荐或广告算法。', 'The site template includes local recommendation, search, profile and image selection modules.')));
       note.appendChild(copy);
-      var link = el('a', 'zpowered-link', T('了解 Z 系技术体系 →', 'Explore the Z-Series stack →'));
+      var link = el('a', 'zpowered-link', T('了解模板说明 →', 'About this template →'));
       link.href = absPath('platform.html');
       note.appendChild(link);
       var bottom = footerWrap.querySelector('.footer-bottom');
@@ -3756,7 +3756,7 @@
       line.setAttribute('data-z-powered', 'hero');
       line.setAttribute('data-no-i18n', '1');
       line.appendChild(el('span', 'hero-zpowered-dot'));
-      line.appendChild(el('span', '', T('全站计算由 Z 系提供 · 推荐引擎 / 检索排序 / 知识画像 / 配图选择 / 社交传播', 'All site computation is powered by the Z-Series · recommendation engine / search & ranking / knowledge profiles / image selection / social propagation')));
+      line.appendChild(el('span', '', T('开源空站模板 · 内容由管理员自行创建', 'Open-source blank site template · content configured by the administrator')));
       heroMetrics.parentNode.insertBefore(line, heroMetrics);
     }
   }

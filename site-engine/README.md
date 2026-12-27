@@ -1,6 +1,6 @@
 # site-engine
 
-`site-engine` 是 Z-Studio 网站的 Pascal 推荐与数据服务，默认监听 `127.0.0.1:18090`，由根目录的 `start.js` 按需拉起。它读取：
+`site-engine` 是 星栈开发平台 网站的 Pascal 推荐与数据服务，默认监听 `127.0.0.1:18090`，由根目录的 `start.js` 按需拉起。它读取：
 
 - `site-engine/data/catalog.json`：站点能力/项目目录（仓库内为空白模板）
 - `site-engine/data/solutions.json`：行业方案（空白模板）

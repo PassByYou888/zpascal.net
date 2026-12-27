@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Z-Studio 人类运营后台（/admin）
+ * 星栈开发平台 人类运营后台（/admin）
  * - 独立口令登录（scrypt 哈希存 data/admin-console.json），12 小时签名会话
  * - /admin/api/*：概览、内容管理、文章/论坛、推送、图库、邀请码、用户、流量、审计、改密
  * - 所有写操作要求会话 CSRF 头 X-Admin-CSRF，并写入 data/admin-audit.jsonl
@@ -784,7 +784,7 @@ class AdminConsole {
     const merged = this._galleryMerged();
     const repoCounts = {};
     for (const g of merged.all) {
-      const r = g.repo || 'Z-Studio';
+      const r = g.repo || '星栈开发平台';
       repoCounts[r] = (repoCounts[r] || 0) + 1;
     }
     const repos = Object.keys(repoCounts).map((k) => ({ repo: k, count: repoCounts[k] })).sort((a, b) => b.count - a.count);
@@ -794,7 +794,7 @@ class AdminConsole {
       else if (show === 'pushed') list = list.filter((g) => g._source === 'pushed');
       else list = list.filter((g) => !merged.removed.has(String(g.id)));
     }
-    if (repo) list = list.filter((g) => String(g.repo || 'Z-Studio') === repo);
+    if (repo) list = list.filter((g) => String(g.repo || '星栈开发平台') === repo);
     if (domain) list = list.filter((g) => String(g.domain || 'dev') === domain);
     if (q) {
       list = list.filter((g) => {
@@ -966,14 +966,14 @@ class AdminConsole {
       try {
         const owner = this.app && this.app.getContactOwner ? this.app.getContactOwner() : null;
         if (owner && owner.userId === id && this.app.saveContactOwner) { this.app.saveContactOwner(null, ''); unboundContact = true; }
-      } catch (e) { /* 解除联系站长绑定失败不影响删除 */ }
+      } catch (e) { /* 解除联系管理员绑定失败不影响删除 */ }
       this.audit('user.delete', '永久删除用户：' + target.username + '（#' + id + (target.email ? '，' + target.email : '') + '）；释放用户名/邮箱/QQ/微信；保留历史帖子 ' + r.removed.threads + ' 主题 / ' + r.removed.posts + ' 回复', { id, username: target.username, email: target.email || '', removed: r.removed, unboundContact });
       return { ok: true, removed: r.removed, unboundContact };
     }
     throw new Error('不支持的用户操作：' + action);
   }
 
-  /* ---------------- 联系站长：接收账号绑定 + 永久留言历史 ---------------- */
+  /* ---------------- 联系管理员：接收账号绑定 + 永久留言历史 ---------------- */
   apiContactGet(url) {
     const app = this.app;
     const owner = app.getContactOwner ? app.getContactOwner() : null;
@@ -1002,13 +1002,13 @@ class AdminConsole {
       if (!target || target.system) throw new Error('账号不存在（或为系统账号，不能绑定）。');
       const doc = app.saveContactOwner(target, 'admin-console');
       if (!doc) throw new Error('写入绑定失败。');
-      this.audit('contact.bind', '联系站长接收账号绑定：' + target.username + '（#' + target.id + '）', { userId: target.id });
+      this.audit('contact.bind', '联系管理员接收账号绑定：' + target.username + '（#' + target.id + '）', { userId: target.id });
       return { ok: true, owner: app.getContactOwner() };
     }
     if (action === 'unbind') {
       const doc = app.saveContactOwner(null, '');
       if (!doc) throw new Error('解除绑定失败。');
-      this.audit('contact.unbind', '联系站长接收账号已解除绑定', {});
+      this.audit('contact.unbind', '联系管理员接收账号已解除绑定', {});
       return { ok: true, owner: null };
     }
     if (action === 'test') {
@@ -1016,7 +1016,7 @@ class AdminConsole {
       if (!owner) throw new Error('尚未绑定接收账号。');
       const r = app.sendContactTest(owner);
       if (!r || !r.ok) throw new Error('发送测试消息失败。');
-      this.audit('contact.test', '发送联系站长站内消息测试 → ' + owner.username, { messageId: r.messageId });
+      this.audit('contact.test', '发送联系管理员站内消息测试 → ' + owner.username, { messageId: r.messageId });
       return { ok: true, messageId: r.messageId };
     }
     if (action === 'test_mail') {
@@ -1034,7 +1034,7 @@ class AdminConsole {
     if (action === 'test_sms') {
       const r = await app.sms.sendTest();
       this.audit('contact.notify.sms', '发送短信通知通道测试 → ' + (r.phoneMasked || ''), { ok: r.ok, code: r.code });
-      if (!r.ok) throw new Error(r.skipped ? '短信通道尚未配置：请先在服务器 data/sms-config.json 填写短信宝用户名、密码/ApiKey 与站长手机号。' : ('短信发送失败：' + (r.message || r.code || '未知错误')));
+      if (!r.ok) throw new Error(r.skipped ? '短信通道尚未配置：请先在服务器 data/sms-config.json 填写短信宝用户名、密码/ApiKey 与管理员手机号。' : ('短信发送失败：' + (r.message || r.code || '未知错误')));
       return { ok: true, sms: r, channels: app.notifyChannelsStatus() };
     }
     if (action === 'save_mail_config') {
@@ -1044,7 +1044,7 @@ class AdminConsole {
       this.audit('mail.config', '保存邮件通知通道配置：' + (c.host || '') + ':' + (c.port || '') + ' · ' + (c.fromEmail || '') + (c.enabled ? '（启用）' : '（停用）'), { host: c.host, port: c.port, user: c.user, enabled: c.enabled, passChanged: !!(body.config && body.config.pass) });
       return { ok: true, config: c, channels: app.notifyChannelsStatus() };
     }
-    throw new Error('不支持的联系站长操作：' + action);
+    throw new Error('不支持的联系管理员操作：' + action);
   }
 }
 

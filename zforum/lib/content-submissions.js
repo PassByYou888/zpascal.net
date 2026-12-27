@@ -1,14 +1,14 @@
 'use strict';
 
 /**
- * content-submissions.js — 注册用户投稿（推送到 Z-Studio）存储、图片落盘与自动分类。
+ * content-submissions.js — 注册内容投稿（推送到 星栈开发平台）存储、图片落盘与自动分类。
  *
  * 定位：
  *   - 登录用户在前台 /push.html 粘贴图片、写文字、选分类后提交；
  *   - 本模块负责校验、图片落盘（webRoot/assets/uploads/submissions）、按站内三级分类器自动归类，
  *     并把投稿持久化到 <siteDataDir>/submissions.json；
  *   - ZStudioData.buildBootstrap() 会把公开投稿并入 /api/zstudio/bootstrap.json 的 user_submissions 字段，
- *     供 Z-Studio 下一步作为数据供给；ContentHub / FeedBuilder 同时把投稿纳入站内动态与 RSS/Atom。
+ *     供 星栈开发平台 下一步作为数据供给；ContentHub / FeedBuilder 同时把投稿纳入站内动态与 RSS/Atom。
  */
 const fs = require('fs');
 const path = require('path');
@@ -257,7 +257,7 @@ class ContentSubmissions {
   bootstrapView(s) {
     if (!s) return null;
     const v = this._publicCore(s, { bootstrap: true });
-    // 对 Z-Studio 侧提供绝对 URL，桌面客户端无需再拼站点域名
+    // 对 星栈开发平台 侧提供绝对 URL，桌面客户端无需再拼站点域名
     v.url_abs = this.origin + v.url;
     v.images = v.images.map((im) => Object.assign({}, im, { url_abs: /^https?:/i.test(im.url) ? im.url : (this.origin + im.url) }));
     v.files = (v.files || []).map((f) => Object.assign({}, f, { url_abs: /^https?:/i.test(f.url) ? f.url : (this.origin + f.url) }));
@@ -335,7 +335,7 @@ class ContentSubmissions {
       const first = text.split(/\r?\n/).map((x) => x.replace(/^[#>\-*\s]+/, '').trim()).find((x) => x.length > 0) || '';
       title = cleanText(first || text, 80);
     }
-    if (title.length < 2) title = cleanText(text, 80) || '用户投稿';
+    if (title.length < 2) title = cleanText(text, 80) || '内容投稿';
     const userL3 = cleanText(payload.l3 || payload.category || '', 80);
     const rawImages = Array.isArray(payload.images) ? payload.images : [];
     if (rawImages.length > MAX_IMAGES) {
@@ -573,7 +573,7 @@ class ContentSubmissions {
       const first = text.split(/\r?\n/).map((x) => x.replace(/^[#>\-*\s]+/, '').trim()).find((x) => x.length > 0) || '';
       title = cleanText(first || text, 80);
     }
-    if (title.length < 2) title = cleanText(text, 80) || '用户投稿';
+    if (title.length < 2) title = cleanText(text, 80) || '内容投稿';
     const userL3 = (payload.l3 !== undefined || payload.category !== undefined)
       ? cleanText(payload.l3 || payload.category || '', 80)
       : (s.user_selected ? cleanText(s.hint_l3 || '', 80) : '');

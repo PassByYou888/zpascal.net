@@ -229,7 +229,7 @@ mark { background: var(--accent); color: var(--ink); padding: 0 2px; border-radi
   .forum-section-head .forum-search { flex: 1 1 100%; }
   .data-table tbody th { width: auto; }
 }
-/* ---------- 站长信箱 / 私信 / 密码找回（2026-12-24） ---------- */
+/* ---------- 管理员信箱 / 私信 / 密码找回（2026-12-24） ---------- */
 .post-pm { display: inline-block; margin-top: 8px; font-size: 12px; color: var(--jade); border: 1px solid currentColor; border-radius: 6px; padding: 2px 8px; text-decoration: none; }
 .post-pm:hover { background: var(--jade); color: #fff; }
 .pm-tabs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 16px; }

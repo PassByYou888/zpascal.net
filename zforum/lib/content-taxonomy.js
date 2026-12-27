@@ -1,8 +1,8 @@
 'use strict';
 
 /**
- * content-taxonomy.js — 三级分类树、NLP 关键词规则与轻量分类器（与 tools/build_content_graph.py 同源）。
- * 运行时读取 wwwroot/assets/taxonomy.json（由构建脚本生成，含关键词/别名/画像权重）。
+ * content-taxonomy.js — 三级分类树、NLP 关键词规则与轻量分类器。
+ * 运行时读取 wwwroot/assets/taxonomy.json（由后台/配置文件提供，含关键词/别名/画像权重）。
  */
 const fs = require('fs');
 const path = require('path');
@@ -20,14 +20,14 @@ const SYNONYMS = {
   'asr': ['语音识别', '转写', 'asr', 'transcription'],
   '语音识别': ['asr', '转写'],
   '转写': ['asr', '语音识别', 'transcription'],
-  '翻译': ['translation', 'ctranslate2', '多语言'],
+  '翻译': ['translation', '多语言'],
   '截图': ['图库', '截图', 'screenshot', '实机'],
   '图库': ['截图', 'screenshot', 'gallery'],
-  '图表': ['z-chart', '可视化', 'chart'],
-  '可视化': ['图表', 'z-chart', 'chart'],
-  '安装': ['安装器', '打包', 'installer', 'zinstaller'],
-  '安装器': ['zinstaller', 'installer', '打包'],
-  '桌面': ['工作台', 'z-studio', 'desktop', '桌面'],
+  '图表': ['可视化', 'chart'],
+  '可视化': ['图表', 'chart'],
+  '安装': ['安装器', '打包', 'installer'],
+  '安装器': ['installer', '打包'],
+  '桌面': ['工作台', 'desktop', '桌面'],
   '推荐': ['推荐引擎', 'recommend', '画像'],
   '搜索': ['search', 'nlp', '搜索'],
   '下载': ['下载包', 'release', 'download', '安装包'],
@@ -36,16 +36,14 @@ const SYNONYMS = {
   '语音': ['tts', 'asr', 'voice', '语音'],
   '视觉': ['图像', 'cv', 'vision', '质检'],
   '图像': ['视觉', 'vision', 'cv'],
-  '分割': ['sam3', '抠图', 'segment'],
-  '抠图': ['分割', 'sam3', 'segment'],
-  '跨语言': ['lingofuse', 'abi', 'rpc'],
-  'lingofuse': ['跨语言', 'abi', 'rpc'],
-  '智能体': ['z-agenthub', 'agenthub', 'agent', 'mcp'],
-  'z-agenthub': ['agenthub', '智能体', 'mcp'],
+  '分割': ['抠图', 'segment'],
+  '抠图': ['分割', 'segment'],
+  '跨语言': ['abi', 'rpc'],
+  '智能体': ['agent', 'mcp'],
   '视频': ['流媒体', 'ffmpeg', 'h265', 'video'],
   '流媒体': ['视频', 'ffmpeg', 'media'],
   '工业': ['质检', '方案', 'industry', 'quality'],
-  '质检': ['zanalysis', '测量', 'spc', 'quality'],
+  '质检': ['测量', 'spc', 'quality'],
 };
 
 const RE_SPECIAL = /[.*+?^${}()|[\]\\]/g;

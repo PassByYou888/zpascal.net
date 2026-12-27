@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * 重建 Z 系开源项目分类目录静态快照：
+ * 重建 开源项目分类目录静态快照：
  *   node rebuild-project-catalog.js
  * 线上 /api/discover/catalog 会按 mtime 实时重建；这个脚本生成 assets/project-catalog.json 供前端兜底和巡检使用。
  */

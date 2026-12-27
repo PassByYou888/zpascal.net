@@ -38,7 +38,7 @@
     var title = lang === 'en'
       ? (raw.title_en || raw.title || '')
       : (raw.title || raw.title_en || '');
-    var repo = repoName(raw.repo || raw.repo_name || raw.repo_url || 'Z-Studio') || 'Z-Studio';
+    var repo = repoName(raw.repo || raw.repo_name || raw.repo_url || '星栈开发平台') || '星栈开发平台';
     var url = repoUrl(raw.repo_url || raw.repoUrl || raw.url || raw.link);
     return {
       id: raw.id || src,

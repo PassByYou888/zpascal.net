@@ -1,5 +1,5 @@
 /*!
- * Z-Studio 知识画像页：消息提示条 + 在线人数 + 同行广场（zsite-profile-msg.js）
+ * 星栈开发平台 知识画像页：消息提示条 + 在线人数 + 同行广场（zsite-profile-msg.js）
  * - 消息：SSE（/api/im/stream，失败退回轮询 /api/im/bootstrap）实时未读 + 右上角新消息提示
  * - 在线：/api/social/online 实时在线人数，显示在消息条提示与发送按钮之间
  * - 同行广场：/api/im/recommend 由推荐引擎按知识画像推荐相近的同行，可加好友/接受并聊天/换一批
@@ -117,7 +117,7 @@
       var push = el('a', 'pmsg-send pmsg-push');
       push.href = '/im.html?push=1';
       push.setAttribute('data-pmsg-push', '');
-      push.title = T('把图文内容推送到 Z-Studio', 'Push content to Z-Studio');
+      push.title = T('把图文内容推送到 星栈开发平台', 'Push content to 星栈开发平台');
       push.innerHTML = pushSvg();
       push.appendChild(document.createTextNode(T('推送内容', 'Push')));
       card.appendChild(push);

@@ -74,7 +74,7 @@
   function isHomeHref(u) {
     var s = String(u == null ? '' : u).trim();
     if (!s) return true;
-    s = s.replace(/^https?:\/\/(?:www\.)?zpascal\.net(?=\/|$)/i, '').replace(/^\/+/, '');
+    s = s.replace(/^https?:\/\/[^/?#]+(?=\/|$)/i, '').replace(/^\/+/, '');
     if (s === '' || s === '#' || s.charAt(0) === '#') return true;
     return /^(?:index\.html)?(?:[?#].*)?$/i.test(s);
   }
@@ -489,7 +489,7 @@
       var h1 = qs('[data-hub-title]'); if (h1) h1.textContent = title;
       var sub = qs('[data-hub-sub]'); if (sub) sub.textContent = subtitle || '';
       var cr = qs('[data-hub-crumb]'); if (cr) cr.textContent = crumb || L('内容地图', 'Content map');
-      document.title = title + ' · ' + L('内容地图', 'Content Map') + ' · Z-Studio';
+      document.title = title + ' · ' + L('内容地图', 'Content Map') + ' · 星栈开发平台';
     }
     function go(pathStr) {
       curPath = pathStr || '';
@@ -704,8 +704,8 @@
       { id: 'update,live,community,forum', zh: '动态与社区', en: 'Updates & community' },
       { id: 'announcement', zh: '通知公告', en: 'Notices' }
     ];
-    var HOT = ['语音合成', '视觉质检', 'LingoFuse', 'Z-AgentHub', 'Z-Chart', 'SAM3', '流媒体', '安装包', '截图', '字幕'];
-    var HOT_EN = ['TTS', 'visual inspection', 'LingoFuse', 'Z-AgentHub', 'Z-Chart', 'SAM3', 'streaming', 'installer', 'screenshots', 'caption'];
+    var HOT = [];
+    var HOT_EN = [];
 
     function readState() {
       var sp = new URLSearchParams(location.search);
@@ -735,7 +735,7 @@
       }).join('');
     }
     function setTitle(q) {
-      document.title = (q ? q + ' · ' : '') + L('全站搜索', 'Full-site search') + ' · Z-Studio';
+      document.title = (q ? q + ' · ' : '') + L('全站搜索', 'Full-site search') + ' · 星栈开发平台';
     }
     function runSearch(append) {
       if (!state.q && !state.l1 && !state.l2 && !state.l3) { renderExplore(); return; }
@@ -801,7 +801,7 @@
       if (metaEl) metaEl.innerHTML = '<span>' + esc(L('全站搜索', 'Full-site search')) + '</span><span>·</span><span>' + esc(L('用自然语言描述你需要的功能、项目、截图或动态', 'Describe the capability, project, screenshot or update you need')) + '</span>';
       var hot = isEn() ? HOT_EN : HOT;
       var h = '<div class="hub-guide"><div class="hub-guide-kicker"><span>' + esc(L('怎么搜更快', 'Search tips')) + '</span></div>' +
-        '<p>' + esc(L('请使用页面顶部的全站搜索框输入场景或问题，例如“把录音转成文字”“需要 Python 依赖下载”“看 Z-Chart 的界面截图”“最新发布”；系统会识别意图并同时检索能力、方案、项目、截图、动态、论坛与通知公告。', 'Use the site-wide search box at the top to type a scenario or a question, e.g. “speech to text”, “Python dependency download”, “Z-Chart screenshots”, “latest releases”. The search detects intent and looks across capabilities, solutions, projects, screenshots, updates, forum threads and site notices.')) + '</p>' +
+        '<p>' + esc(L('请使用页面顶部的全站搜索框输入关键词；空站状态下暂无内容可检索。', 'Use the site-wide search box at the top to enter keywords; the blank site has no indexed content yet.')) + '</p>' +
         '<div class="hub-suggestions"><span>' + esc(L('试试：', 'Try:')) + '</span>' + hot.map(function (t) { return '<button type="button" data-hot-q="' + esc(t) + '">' + esc(t) + '</button>'; }).join('') + '</div></div>';
       if (tax) {
         var leaves = [];
@@ -1017,8 +1017,9 @@
     if (!mounts.length) return;
     api('/api/discover/taxonomy').then(function (t) {
       mounts.forEach(function (m) {
-        var h = '<div class="hub-strip-inner"><a class="hub-strip-cta" href="' + siteUrl('topics.html') + '">' + esc(L('按领域 / 分支浏览：内容地图 →', 'Browse by domain / branch: Content map →')) + '</a>';
-        h += '<span>' + esc(L('10 大领域 · 45 分支 · 0 个项目（空白站点）', '10 domains · 45 branches · 0 projects (empty site)')) + '</span><div class="hub-strip-links">';
+        var l1s = (t && t.l1) || [];
+        var h = '<div class="hub-strip-inner"><a class="hub-strip-cta" href="' + siteUrl('topics.html') + '">' + esc(L('开源项目目录 →', 'Project directory →')) + '</a>';
+        h += '<span>' + esc(l1s.length ? (l1s.length + L(' 个分类', ' categories')) : L('目录由后台创建', 'Directory built in admin')) + '</span><div class="hub-strip-links">';
         (t.l1 || []).forEach(function (a) { h += '<a href="' + siteUrl('topics.html?l1=' + encodeURIComponent(a.id)) + '">' + esc(isEn() ? a.name_en : a.name_zh) + '<i>' + fmtNum(a.count || 0) + '</i></a>'; });
         h += '<a href="' + siteUrl('search.html') + '"><b>' + esc(L('全站搜索', 'Full-site search')) + ' →</b></a></div></div>';
         m.innerHTML = h;

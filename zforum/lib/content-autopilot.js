@@ -969,7 +969,7 @@ class ContentAutopilot {
             }) : []),
             Array.isArray(payload.categories) ? payload.categories : []
           ),
-          author: rawProject.author || 'Z-Studio 运营', author_en: 'Z-Studio Ops'
+          author: rawProject.author || '星栈开发平台 运营', author_en: '星栈开发平台 Ops'
         }, this.webRoot);
         feed = { id: r.id, time: r.time, link: 'project.html?id=' + encodeURIComponent(slug) };
       } catch (e) { feed = { error: String(e && e.message || e) }; }

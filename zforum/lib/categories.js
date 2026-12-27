@@ -76,19 +76,19 @@ const L1_TO_CATEGORY = {
 const DERIVE_RULES = [
   ['codec', /编解码|编码|解码|转码|\bcodecs?\b|h\.?26[45]|hevc|av1|ffmpeg|mp3|aac|flac|opus|图像格式|音视频格式/i],
   ['voice', /语音|语音合成|语音识别|朗读|转写|\btts\b|\basr\b|whisper|cosyvoice|kokoro|voxcpm|indextts|melotts|sovits|spark[- ]?tts|chatterbox|火红|sherpa|vosk|sensevoice|qwen3-asr|speech/i],
-  ['language', /自然语言|\bnlp\b|翻译|translate|translation|分词|词性|语料|多语言|中文处理|文本处理|ctranslate|lingofuse|zchinese|z-nlp|caption|字幕/i],
-  ['vision', /视觉|图像|图形|渲染|光栅|截图|分割|检测|\bocr\b|chart|图表|可视化|raster|render|sam3|sam3\.pascal|cvtool|zvision|drawengine|canvas|像素|绘图|着色/i],
+  ['language', /自然语言|\bnlp\b|翻译|translate|translation|分词|词性|语料|多语言|中文处理|文本处理|ctranslate|caption|字幕/i],
+  ['vision', /视觉|图像|图形|渲染|光栅|截图|分割|检测|\bocr\b|chart|图表|可视化|raster|render|canvas|像素|绘图|着色/i],
   ['media', /音频|视频|流媒体|播放器|播放|录音|麦克风|ffmpeg|rtsp|rtmp|multimedia|\bmedia\b|stream|player|miniaudio|mediakit|视频归档|mp4|mp3|aac|flac|opus/i],
-  ['agents', /智能体|\bagent\b|\bmcp\b|lingofuse|工具调用|多智能体|编排|workflow|z-agenthub|agenthub|agentchat|\ba2a\b|子智能体/i],
+  ['agents', /智能体|\bagent\b|\bmcp\b|工具调用|多智能体|编排|workflow|\ba2a\b|子智能体/i],
   ['inference', /推理|llama(?:\.cpp|-server)?|cuda|vulkan|gguf|量化|vllm|模型(?:管理|下载|运行|加载|权重|库)|modelscope|sdcpp|stable[- ]diffusion|本地模型|inference/i],
-  ['data', /数据库|sqlite|\bsql\b|数据(?:库|采集|清洗|分析|科学|面板|统计|处理)?|图表|统计|采集|爬虫|抓取|\betl\b|crawl|scrap|zdb|zchart|zanalysis|\bspc\b|earned.?value|报表|统计过程|质量分析/i],
-  ['systems', /\bmqtt\b|网络|socket|\btcp\b|\budp\b|\bftp\b|sftp|tunnel|隧道|反向代理|\bproxy\b|linux|windows|系统服务|运维|部署|daemon|端口|\btls\b|znetv2|zfiletunnel|zshell|filetunnel/i],
+  ['data', /数据库|sqlite|\bsql\b|数据(?:库|采集|清洗|分析|科学|面板|统计|处理)?|图表|统计|采集|爬虫|抓取|\betl\b|crawl|scrap|\bspc\b|报表|统计过程|质量分析/i],
+  ['systems', /\bmqtt\b|网络|socket|\btcp\b|\budp\b|\bftp\b|sftp|tunnel|隧道|反向代理|\bproxy\b|linux|windows|系统服务|运维|部署|daemon|端口|\btls\b/i],
   ['industry', /工业|制造|质检|产线|工程管理|行业|设备|仪器|仪表|\bspc\b|测量|质量检测/i],
   ['research', /科研|研究|论文|实验|benchmark|基准测试|算法验证|数据集验证/i],
   ['dev', /开发|编程|代码|编译|构建|表达式|脚本|pascal|lazarus|delphi|\bfpc\b|\bide\b|\blfm\b|编辑器|\bsdk\b|\bapi\b|工程|安装器|installer|安装包|桌面|控制台|工作台|desktop|\bcli\b|命令行|工具链/i],
   ['mobile', /移动端|手机|android|\bios\b|响应式|\bmobile\b|390\s*[×x*]\s*844|竖屏/i],
   ['web', /网站|网页|前端|浏览器|\bweb\b|html|css|javascript|\bwiki\b|在线文档|站点|\bforum\b|\bbbs\b/i],
-  ['platform', /社区|论坛|站点|公告|注册|邀请码|qq\s*群|群友|运营|投稿|审核|通知|账号|用户体系|推送|站内|消息|好友|联系站长|zsite/i],
+  ['platform', /社区|论坛|站点|公告|注册|邀请码|qq\s*群|群友|运营|投稿|审核|通知|账号|用户体系|推送|站内|消息|好友|联系管理员|zsite/i],
   ['tools', /工具|应用|套件|工具箱|tool|installer|studio|工作台|控制台|编辑器|查看器|播放器|管理器|\bcli\b|命令行|桌面应用|实用/i]
 ];
 
